@@ -392,6 +392,48 @@ body:fullscreen{width:100vw;height:100vh}
 #texResolution{min-width:170px;max-width:220px;background:#101d29;color:#e7f5ff;border:1px solid #31536a;border-radius:7px;padding:7px}
 #inspectorPanel .mat-row:has(#texResolution){padding:5px 0}
 </style>
+<style>
+/* ===== LS_INTERFACE_3_0 — workspace, docks e controles ===== */
+:root{--ls-ui-radius:9px;--ls-ui-shadow:0 12px 34px rgba(0,0,0,.34)}
+#ls3WorkspaceBar{position:absolute;top:9px;left:50%;transform:translateX(-50%);z-index:75;display:flex;align-items:center;gap:5px;padding:5px;background:rgba(13,18,27,.94);border:1px solid #2a394c;border-radius:11px;box-shadow:var(--ls-ui-shadow);max-width:calc(100% - 130px);overflow-x:auto;scrollbar-width:none;backdrop-filter:blur(12px)}
+#ls3WorkspaceBar::-webkit-scrollbar{display:none}
+.ls3-ui-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:32px;padding:7px 10px;border:1px solid #29384b;border-radius:7px;background:#172231;color:#dbe7f5;font-size:11px;font-weight:750;white-space:nowrap;cursor:pointer;transition:.16s}
+.ls3-ui-btn:hover{border-color:var(--accent);color:#fff;background:#203247}
+.ls3-ui-btn[aria-pressed=true],.ls3-ui-btn.active{background:var(--accent);border-color:var(--accent);color:#061018}
+.ls3-ui-btn i{font-size:12px}
+.ls3-ui-sep{width:1px;height:22px;background:#344255;flex:0 0 1px}
+#ls3WorkspaceBar .ls3-layout-label{color:#91a3b8;font-size:10px;font-weight:800;padding:0 4px}
+#ls3StatusDock{position:absolute;z-index:70;left:50%;bottom:8px;transform:translateX(-50%);display:flex;gap:12px;align-items:center;max-width:calc(100% - 20px);overflow:auto;white-space:nowrap;padding:6px 11px;border:1px solid #2a394c;border-radius:9px;background:rgba(10,15,22,.9);backdrop-filter:blur(10px);font-size:10px;color:#a9b9ca;box-shadow:var(--ls-ui-shadow);pointer-events:none}
+#ls3StatusDock b{color:#eaf5ff;font-variant-numeric:tabular-nums}
+#ls3OutlinerTools{display:flex;gap:5px;padding:7px 8px;border-bottom:1px solid var(--border-color);background:#101720;flex-wrap:wrap}
+#ls3OutlinerSearch{min-width:0;flex:1;background:#080d14;border:1px solid #2a394c;border-radius:6px;color:#fff;padding:7px 8px;font-size:11px;outline:none}
+#ls3OutlinerSearch:focus{border-color:var(--accent)}
+.ls3-mini-btn{width:29px;height:29px;display:grid;place-items:center;background:#1a2634;border:1px solid #2b3b50;color:#c6d6e8;border-radius:6px;cursor:pointer}
+.ls3-mini-btn:hover{color:var(--accent);border-color:var(--accent)}
+#outlinerDrawer,#outlinerDrawer.open,.outliner-drawer{transition:transform .2s,width .16s}
+#inspectorDrawer,#inspectorDrawer.open,.inspector-drawer{transition:transform .2s,width .16s}
+.ls3-resize-handle{position:absolute;top:0;bottom:0;width:6px;z-index:90;cursor:col-resize;touch-action:none;background:transparent}
+.ls3-resize-handle:hover,.ls3-resize-handle.dragging{background:rgba(0,210,255,.32)}
+.outliner-drawer .ls3-resize-handle{right:-2px}.inspector-drawer .ls3-resize-handle{left:-2px}
+.ls3-panel-collapsed .drawer-content,.ls3-panel-collapsed .parts-list,#outlinerDrawer.ls3-panel-collapsed #ls3OutlinerTools{display:none!important}
+.ls3-panel-collapsed{width:42px!important}
+.ls3-panel-collapsed .drawer-header{padding:0 5px;justify-content:center}
+.ls3-panel-collapsed .drawer-title{display:none}
+.ls3-panel-collapsed .close-icon-btn{font-size:15px}
+body[data-ls-layout="modelagem"] .face-panel{display:none}
+body[data-ls-layout="terrenos"] #lsTerrainPanel{width:min(390px,94vw)}
+body[data-ls-layout="materiais"] .inspector-drawer{width:min(350px,94vw)}
+body[data-ls-layout="iluminacao"] #lightPanel{display:flex}
+body[data-ls-layout="desenvolvimento"] #v14Panel{display:flex}
+body[data-ls-theme="midnight"]{--bg-dark:#05070c;--bg-header:#0b1019;--bg-panel:#101827;--accent:#8b9dff}
+body[data-ls-theme="graphite"]{--bg-dark:#151719;--bg-header:#202326;--bg-panel:#292e33;--accent:#61d6b4;--border-color:#3c454d}
+body[data-ls-theme="ocean"]{--bg-dark:#06131b;--bg-header:#0b202b;--bg-panel:#102a36;--accent:#36d9e8;--border-color:#214451}
+#ls3ThemeMenu{position:absolute;z-index:180;top:48px;right:12px;display:none;gap:5px;padding:8px;background:#101923;border:1px solid #304257;border-radius:9px;box-shadow:var(--ls-ui-shadow)}
+#ls3ThemeMenu.open{display:flex}
+#ls3WorkspaceBar button:focus-visible,#ls3ThemeMenu button:focus-visible,#ls3OutlinerTools button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:760px){#ls3WorkspaceBar{top:7px;max-width:calc(100% - 76px);left:50%;gap:3px;padding:4px}.ls3-ui-btn{min-height:34px;padding:7px 9px}.ls3-ui-btn .ls3-long{display:none}#ls3StatusDock{bottom:5px;gap:8px;font-size:9px}.inspector-drawer{width:min(82vw,320px)}.outliner-drawer{width:min(76vw,280px)}}
+@media(max-height:520px){#ls3WorkspaceBar{top:4px}.ls3-ui-btn{min-height:28px;padding:5px 8px}#ls3StatusDock{bottom:3px}}
+</style>
 </head>
 <body>
 
@@ -3688,5 +3730,55 @@ const lsPreviousSyncTextureQualityUI=syncTextureQualityUI;
 syncTextureQualityUI=function(){lsPreviousSyncTextureQualityUI();syncTextureResolutionUI();};
 </script>
 
+
+<div id="ls3WorkspaceBar" role="toolbar" aria-label="Ferramentas e espaços de trabalho">
+ <button class="ls3-ui-btn" id="ls3ToggleOutliner" title="Hierarquia (O)" aria-label="Abrir hierarquia"><i class="fa-solid fa-list-tree"></i><span class="ls3-long">Hierarquia</span></button>
+ <button class="ls3-ui-btn" id="ls3ToggleInspector" title="Inspector (I)" aria-label="Abrir inspector"><i class="fa-solid fa-sliders"></i><span class="ls3-long">Inspector</span></button>
+ <span class="ls3-ui-sep"></span><span class="ls3-layout-label">WORKSPACE</span>
+ <button class="ls3-ui-btn" data-ls-layout="modelagem" aria-pressed="true" title="Layout de modelagem"><i class="fa-solid fa-cubes"></i><span class="ls3-long">Modelagem</span></button>
+ <button class="ls3-ui-btn" data-ls-layout="terrenos" aria-pressed="false" title="Layout de terrenos"><i class="fa-solid fa-mountain"></i><span class="ls3-long">Terrenos</span></button>
+ <button class="ls3-ui-btn" data-ls-layout="materiais" aria-pressed="false" title="Layout de materiais"><i class="fa-solid fa-palette"></i><span class="ls3-long">Materiais</span></button>
+ <button class="ls3-ui-btn" data-ls-layout="iluminacao" aria-pressed="false" title="Layout de iluminação"><i class="fa-solid fa-sun"></i><span class="ls3-long">Luz</span></button>
+ <button class="ls3-ui-btn" data-ls-layout="desenvolvimento" aria-pressed="false" title="Layout de desenvolvimento"><i class="fa-solid fa-code"></i><span class="ls3-long">Dev</span></button>
+ <span class="ls3-ui-sep"></span>
+ <button class="ls3-ui-btn" id="ls3ThemeToggle" title="Tema da interface"><i class="fa-solid fa-circle-half-stroke"></i><span class="ls3-long">Tema</span></button>
+ <button class="ls3-ui-btn" id="ls3ResetLayout" title="Restaurar layout padrão"><i class="fa-solid fa-arrows-rotate"></i><span class="ls3-long">Restaurar</span></button>
+</div>
+<div id="ls3ThemeMenu" aria-label="Temas">
+ <button class="ls3-ui-btn" data-ls-theme="default">Original</button><button class="ls3-ui-btn" data-ls-theme="midnight">Midnight</button><button class="ls3-ui-btn" data-ls-theme="graphite">Graphite</button><button class="ls3-ui-btn" data-ls-theme="ocean">Ocean</button>
+</div>
+<div id="ls3StatusDock" aria-live="polite"><span><i class="fa-solid fa-cube"></i> Objetos <b id="ls3StatObjects">—</b></span><span>Vértices <b id="ls3StatVertices">—</b></span><span>Triângulos <b id="ls3StatTriangles">—</b></span><span>FPS <b id="ls3StatFps">—</b></span><span id="ls3SelectionStat">Sem seleção</span></div>
+
+<script>
+/* ===== LS_INTERFACE_3_0: interface profissional sem substituir ações existentes ===== */
+(function(){
+ const $=id=>document.getElementById(id), store='ls3_interface_layout_v3';
+ const out=$('outlinerDrawer'),ins=$('inspectorDrawer'),parts=$('partsListContainer');
+ function openPanel(el,on){if(!el)return;el.classList.toggle('open',on);if(el.id==='outlinerDrawer')$('btnToggleOutliner')?.classList.toggle('on',on);if(el.id==='inspectorDrawer')$('btnToggleInspector')?.classList.toggle('on',on);}
+ $('ls3ToggleOutliner')?.addEventListener('click',()=>openPanel(out,!out?.classList.contains('open')));
+ $('ls3ToggleInspector')?.addEventListener('click',()=>openPanel(ins,!ins?.classList.contains('open')));
+ function addResize(el,side,key,min,max){if(!el||el.querySelector('.ls3-resize-handle'))return;const h=document.createElement('div');h.className='ls3-resize-handle';h.setAttribute('aria-label','Redimensionar painel');el.appendChild(h);let start=0,width=0;h.addEventListener('pointerdown',e=>{e.preventDefault();start=e.clientX;width=el.getBoundingClientRect().width;h.classList.add('dragging');h.setPointerCapture(e.pointerId);});h.addEventListener('pointermove',e=>{if(!h.hasPointerCapture(e.pointerId))return;const delta=(e.clientX-start)*(side==='right'?-1:1);el.style.width=Math.max(min,Math.min(max,width+delta))+'px';});const done=e=>{if(h.hasPointerCapture(e.pointerId))h.releasePointerCapture(e.pointerId);h.classList.remove('dragging');save();};h.addEventListener('pointerup',done);h.addEventListener('pointercancel',done);}
+ addResize(out,'left','outWidth',180,480);addResize(ins,'right','insWidth',220,520);
+ function addPanelCollapse(el){if(!el)return;const header=el.querySelector('.drawer-header');if(!header||header.querySelector('[data-ls-collapse]'))return;const btn=document.createElement('button');btn.className='close-icon-btn';btn.dataset.lsCollapse='1';btn.title='Recolher painel';btn.innerHTML='<i class="fa-solid fa-chevrons-left"></i>';btn.addEventListener('click',()=>{el.classList.toggle('ls3-panel-collapsed');btn.title=el.classList.contains('ls3-panel-collapsed')?'Expandir painel':'Recolher painel';save();});header.appendChild(btn);}
+ addPanelCollapse(out);addPanelCollapse(ins);
+ if(out&&parts&&!$('ls3OutlinerTools')){const tools=document.createElement('div');tools.id='ls3OutlinerTools';tools.innerHTML='<input id="ls3OutlinerSearch" type="search" placeholder="Buscar objeto…" aria-label="Buscar objeto na hierarquia"><button class="ls3-mini-btn" id="ls3OutlinerExpand" title="Mostrar todos"><i class="fa-solid fa-eye"></i></button>';parts.parentNode.insertBefore(tools,parts);$('ls3OutlinerSearch').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();parts.querySelectorAll('.part-item').forEach(n=>n.style.display=n.textContent.toLowerCase().includes(q)?'':'none');});$('ls3OutlinerExpand').addEventListener('click',()=>{parts.querySelectorAll('.part-item').forEach(n=>n.style.display='');$('ls3OutlinerSearch').value='';});}
+ // Cada item recebe ações locais de visibilidade e bloqueio, sem alterar a seleção original.
+ function enhanceItems(){parts?.querySelectorAll('.part-item').forEach(item=>{if(item.dataset.lsEnhanced)return;item.dataset.lsEnhanced='1';const name=item.querySelector('span')||item.firstElementChild;if(!name)return;const actions=document.createElement('span');actions.className='ls3-item-actions';actions.style.cssText='display:flex;gap:4px;align-items:center;margin-left:auto';actions.innerHTML='<button class="ls3-mini-btn" data-ls-eye title="Alternar visibilidade"><i class="fa-solid fa-eye"></i></button><button class="ls3-mini-btn" data-ls-lock title="Bloquear seleção"><i class="fa-solid fa-lock-open"></i></button>';item.appendChild(actions);actions.querySelector('[data-ls-eye]').addEventListener('click',e=>{e.stopPropagation();const obj=(window.sceneMeshes||[]).find(o=>o&&o.name===name.textContent.trim());if(obj){obj.visible=!obj.visible;e.currentTarget.innerHTML=obj.visible?'<i class="fa-solid fa-eye"></i>':'<i class="fa-solid fa-eye-slash"></i>';if(typeof commit==='function')commit();}});actions.querySelector('[data-ls-lock]').addEventListener('click',e=>{e.stopPropagation();const locked=item.dataset.lsLocked!=='1';item.dataset.lsLocked=locked?'1':'0';item.style.opacity=locked?'.55':'';e.currentTarget.innerHTML=locked?'<i class="fa-solid fa-lock"></i>':'<i class="fa-solid fa-lock-open"></i>';item.title=locked?'Item bloqueado na hierarquia':'Item desbloqueado';});});}
+ if(parts){new MutationObserver(enhanceItems).observe(parts,{childList:true,subtree:true});enhanceItems();}
+ function setLayout(name){document.body.dataset.lsLayout=name;document.querySelectorAll('[data-ls-layout]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lsLayout===name)));if(name==='terrenos'&&typeof lsTerrainToggle==='function')lsTerrainToggle(true);if(name==='materiais')openPanel(ins,true);if(name==='modelagem'){openPanel(out,true);openPanel(ins,true);}save();}
+ document.querySelectorAll('[data-ls-layout]').forEach(b=>b.addEventListener('click',()=>setLayout(b.dataset.lsLayout)));
+ $('ls3ThemeToggle')?.addEventListener('click',()=>$('ls3ThemeMenu')?.classList.toggle('open'));
+ document.querySelectorAll('[data-ls-theme]').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.lsTheme;if(t==='default')delete document.body.dataset.lsTheme;else document.body.dataset.lsTheme=t;$('ls3ThemeMenu')?.classList.remove('open');save();}));
+ function save(){try{localStorage.setItem(store,JSON.stringify({layout:document.body.dataset.lsLayout||'modelagem',theme:document.body.dataset.lsTheme||'default',outWidth:out?.style.width||'',insWidth:ins?.style.width||'',outCollapsed:out?.classList.contains('ls3-panel-collapsed')||false,insCollapsed:ins?.classList.contains('ls3-panel-collapsed')||false}));}catch(e){}}
+ function restore(){try{const s=JSON.parse(localStorage.getItem(store)||'{}');if(s.outWidth&&out)out.style.width=s.outWidth;if(s.insWidth&&ins)ins.style.width=s.insWidth;out?.classList.toggle('ls3-panel-collapsed',!!s.outCollapsed);ins?.classList.toggle('ls3-panel-collapsed',!!s.insCollapsed);if(s.theme&&s.theme!=='default')document.body.dataset.lsTheme=s.theme;setLayout(s.layout||'modelagem');}catch(e){}}
+ $('ls3ResetLayout')?.addEventListener('click',()=>{localStorage.removeItem(store);if(out){out.style.width='';out.classList.remove('ls3-panel-collapsed');}if(ins){ins.style.width='';ins.classList.remove('ls3-panel-collapsed');}delete document.body.dataset.lsTheme;setLayout('modelagem');if(typeof toast==='function')toast('Layout padrão restaurado');});
+ // Métricas leves atualizadas sem acessar APIs externas.
+ let frames=0,last=performance.now(),fps=0;function metrics(){frames++;const now=performance.now();if(now-last>=1000){fps=Math.round(frames*1000/(now-last));frames=0;last=now;}const meshes=Array.isArray(window.sceneMeshes)?window.sceneMeshes.filter(Boolean):[];let vertices=0,triangles=0;meshes.forEach(o=>{const p=o.geometry?.attributes?.position;if(p)vertices+=p.count;const idx=o.geometry?.index;triangles+=idx?idx.count/3:(p?Math.max(0,p.count-2):0);});$('ls3StatObjects').textContent=String(meshes.length);$('ls3StatVertices').textContent=vertices.toLocaleString('pt-BR');$('ls3StatTriangles').textContent=Math.round(triangles).toLocaleString('pt-BR');$('ls3StatFps').textContent=String(fps||'—');const selected=window.selectedMesh?.name||'';$('ls3SelectionStat').textContent=selected?('Selecionado: '+selected):'Sem seleção';requestAnimationFrame(metrics);} 
+ // Atalhos de painel sem interceptar campos de texto ou atalhos do editor.
+ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target?.tagName||''))return;if(e.key.toLowerCase()==='o')openPanel(out,!out?.classList.contains('open'));if(e.key.toLowerCase()==='i')openPanel(ins,!ins?.classList.contains('open'));if(e.key==='Escape')$('ls3ThemeMenu')?.classList.remove('open');});
+ window.addEventListener('resize',()=>{if(out?.classList.contains('open')&&innerWidth<560)out.style.maxWidth='85vw';if(ins?.classList.contains('open')&&innerWidth<560)ins.style.maxWidth='88vw';});
+ restore();requestAnimationFrame(metrics);
+})();
+</script>
 </body>
 </html>
