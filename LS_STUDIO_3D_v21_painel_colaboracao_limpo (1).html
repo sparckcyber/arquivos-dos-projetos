@@ -366,10 +366,10 @@ body.v14-presentation header,body.v14-presentation .left-tools,body.v14-presenta
       <button class="btn-action-top" onclick="document.getElementById('modelUploadInput').click()" title="Abrir arquivo 3D">
         <i class="fa-solid fa-folder-open"></i> <span class="btn-label-hide">Abrir</span>
       </button>
-      <button class="btn-action-top highlight" id="btnDeviceWorkspace" onclick="openDeviceWorkspace()" title="Abrir uma pasta do celular para trabalhar nela">
+      <button class="btn-action-top highlight" id="btnDeviceWorkspace" onclick="toggleDeviceWorkspace()" title="Abrir uma pasta do celular para trabalhar nela">
         <i class="fa-solid fa-folder-tree"></i> <span class="btn-label-hide">Pasta do aparelho</span>
       </button>
-      <button class="btn-action-top" id="btnCollab" onclick="openCollabPanel()" title="Editar este projeto com outras pessoas"><i class="fa-solid fa-users"></i> Colaborar</button>
+      <button class="btn-action-top" id="btnCollab" onclick="toggleCollabPanel()" title="Editar este projeto com outras pessoas"><i class="fa-solid fa-users"></i> Colaborar</button>
 
       <button class="btn-action-top" id="btnSpawnDropdown" onclick="toggleDropdown('primitivesDropdown')" title="Criar formas 3D">
         <i class="fa-solid fa-plus"></i> <span class="btn-label-hide">Criar</span> <i class="fa-solid fa-caret-down" style="font-size:0.55rem;"></i>
@@ -3179,13 +3179,22 @@ let deviceWorkspaceLastSave = 0;
 
 function openDeviceWorkspace() {
   const p = document.getElementById('deviceWorkspacePanel');
+  if (!p) return;
   p.classList.add('open');
-  document.getElementById('btnDeviceWorkspace').classList.add('on');
+  const btn = document.getElementById('btnDeviceWorkspace');
+  if (btn) btn.classList.add('on');
   updateDeviceWorkspaceUI();
 }
 function closeDeviceWorkspace() {
-  document.getElementById('deviceWorkspacePanel').classList.remove('open');
-  document.getElementById('btnDeviceWorkspace').classList.remove('on');
+  const p = document.getElementById('deviceWorkspacePanel');
+  if (p) p.classList.remove('open');
+  const btn = document.getElementById('btnDeviceWorkspace');
+  if (btn) btn.classList.remove('on');
+}
+function toggleDeviceWorkspace() {
+  const p = document.getElementById('deviceWorkspacePanel');
+  if (p && p.classList.contains('open')) closeDeviceWorkspace();
+  else openDeviceWorkspace();
 }
 function updateDeviceWorkspaceUI() {
   const status = document.getElementById('deviceFolderStatus');
@@ -3359,8 +3368,28 @@ let ls3dRoomIsHost = false;
 const LS3D_CLOUD_URL='https://sbaofmqxicjonmwsfqeg.supabase.co';
 const LS3D_CLOUD_KEY='sb_publishable_U-VbNKympezBMAntZHUqKg__5Y2ZnxF';
 
-function openCollabPanel(){const p=document.getElementById('collabPanel');p.classList.add('open');document.getElementById('btnCollab').classList.add('on');try{document.getElementById('collabName').value=localStorage.getItem('ls3d_collab_name')||'';}catch(e){}}
-function closeCollabPanel(){document.getElementById('collabPanel').classList.remove('open');document.getElementById('btnCollab').classList.remove('on');}
+function openCollabPanel(){
+  const p = document.getElementById('collabPanel');
+  if (!p) return;
+  p.classList.add('open');
+  const btn = document.getElementById('btnCollab');
+  if (btn) btn.classList.add('on');
+  try {
+    const name = document.getElementById('collabName');
+    if (name) name.value = localStorage.getItem('ls3d_collab_name') || '';
+  } catch(e) {}
+}
+function closeCollabPanel(){
+  const p = document.getElementById('collabPanel');
+  if (p) p.classList.remove('open');
+  const btn = document.getElementById('btnCollab');
+  if (btn) btn.classList.remove('on');
+}
+function toggleCollabPanel(){
+  const p = document.getElementById('collabPanel');
+  if (p && p.classList.contains('open')) closeCollabPanel();
+  else openCollabPanel();
+}
 function ls3dCollabStatus(t){const e=document.getElementById('collabStatus');if(e)e.textContent=t;}
 function ls3dCollabLog(t){const e=document.getElementById('collabLog');if(e)e.textContent=t;}
 
