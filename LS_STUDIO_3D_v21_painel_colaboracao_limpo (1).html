@@ -2,7 +2,8 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#080d14"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="/ls-icon.svg" type="image/svg+xml">
   <title>LS 3D Studio Online v21 — Collaborative 3D Workshop</title>
   
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -352,7 +353,27 @@ body.v14-presentation header,body.v14-presentation .left-tools,body.v14-presenta
 #lsTerrainPanel{position:fixed;z-index:10030;top:66px;left:12px;width:min(360px,calc(100vw - 24px));max-height:calc(100dvh - 82px);overflow:auto;background:#101923;border:1px solid #2c4355;border-radius:14px;padding:14px;color:#e8f2f8;box-shadow:0 18px 50px #0009;display:none;font:13px system-ui}
 #lsTerrainPanel.open{display:block}#lsTerrainPanel h3{font-size:16px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}#lsTerrainPanel .lt-row{display:flex;gap:8px;align-items:center;margin:8px 0}#lsTerrainPanel label{display:block;color:#a9bdca;font-size:11px;margin:8px 0 4px}#lsTerrainPanel input,#lsTerrainPanel select{width:100%;min-width:0;background:#0a1119;color:#eef;border:1px solid #344b5d;border-radius:7px;padding:8px}#lsTerrainPanel input[type=range]{padding:0;accent-color:#29d4ff}#lsTerrainPanel button{background:#1a2a38;color:#eaf7ff;border:1px solid #38566b;border-radius:8px;padding:9px;cursor:pointer}#lsTerrainPanel button.primary{background:#087da0;border-color:#22c8f0}#lsTerrainPanel button.active{outline:2px solid #29d4ff}#lsTerrainPanel .lt-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}#lsTerrainPanel .lt-note{color:#91a6b5;font-size:11px;line-height:1.45;margin-top:8px}#lsTerrainPanel .lt-close{background:transparent;border:0;font-size:20px;padding:2px 7px}
 @media(max-width:600px){#lsTerrainPanel{top:60px;left:6px;width:min(340px,calc(100vw - 12px));max-height:calc(100dvh - 70px)}}
-</style>
+
+/* LS Terrain Lab v2 — painel adaptável e profissional */
+#lsTerrainPanel{top:max(58px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));width:min(390px,calc(100vw - 16px));max-height:calc(var(--app-h,100dvh) - 70px - env(safe-area-inset-bottom));padding:12px;border-radius:13px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#29d4ff #101923}
+#lsTerrainPanel h3{position:sticky;top:-12px;z-index:3;background:#101923;padding:8px 0 10px;border-bottom:1px solid #263b4c}
+#lsTerrainPanel .lt-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:8px 0}
+#lsTerrainPanel .lt-tabs button{padding:8px 3px;font-size:11px}
+#lsTerrainPanel .lt-tabs button.active{background:#087da0;border-color:#29d4ff;color:white}
+#lsTerrainPanel .lt-tab-page{display:none;background:#0c141d;border:1px solid #263b4c;border-radius:9px;padding:9px;margin:8px 0}
+#lsTerrainPanel .lt-tab-page.active{display:block}
+#lsTerrainPanel .lt-section-title{font-weight:800;color:#29d4ff;font-size:12px;margin-bottom:8px}
+#lsTerrainPanel .lt-grid button{min-height:38px;font-size:11px;font-weight:700}
+#lsTerrainPanel button:active{transform:scale(.98)}
+#lsTerrainPanel .lt-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;padding-top:9px;border-top:1px solid #263b4c;color:#9eb4c3;font-size:10px}
+#lsTerrainPanel .lt-footer button{padding:6px 10px;font-size:10px}
+#lsTerrainPanel .lt-note{line-height:1.5}
+@media(max-width:600px){#lsTerrainPanel{top:max(54px,env(safe-area-inset-top));left:5px;width:min(370px,calc(100vw - 10px));max-height:calc(var(--app-h,100dvh) - 62px - env(safe-area-inset-bottom));padding:10px}#lsTerrainPanel .lt-grid button{min-height:42px}}
+html,body{overscroll-behavior:none}
+body{padding-bottom:env(safe-area-inset-bottom)}
+body:fullscreen{width:100vw;height:100vh}
+
+  </style>
 </head>
 <body>
 
@@ -375,6 +396,7 @@ body.v14-presentation header,body.v14-presentation .left-tools,body.v14-presenta
         <i class="fa-solid fa-folder-tree"></i> <span class="btn-label-hide">Pasta do aparelho</span>
       </button>
 
+      <button class="btn-action-top" id="btnLSFullscreen" onclick="lsRequestFullscreen()" title="Tela cheia"><i class="fa-solid fa-expand"></i><span class="btn-label-hide">Tela cheia</span></button>
       <button class="btn-action-top" id="btnTerrainLab" onclick="lsTerrainToggle()" title="Criar e editar terrenos"><i class="fa-solid fa-mountain-sun"></i> <span class="btn-label-hide">Terreno</span></button>
       <button class="btn-action-top" id="btnCollab" onclick="toggleCollabPanel()" title="Editar este projeto com outras pessoas"><i class="fa-solid fa-users"></i> Colaborar</button>
 
@@ -624,6 +646,39 @@ body.v14-presentation header,body.v14-presentation .left-tools,body.v14-presenta
     <label>Escultura no terreno</label><div class="lt-grid"><button data-lt-tool="raise" onclick="lsTerrainTool('raise')">＋ Elevar</button><button data-lt-tool="lower" onclick="lsTerrainTool('lower')">－ Baixar</button><button data-lt-tool="smooth" onclick="lsTerrainTool('smooth')">◉ Suavizar</button><button data-lt-tool="flatten" onclick="lsTerrainTool('flatten')">▬ Nivelar</button></div>
     <label for="ltBrush">Força do pincel: <b id="ltBrushVal">5</b></label><input id="ltBrush" type="range" min="1" max="20" value="5" oninput="document.getElementById('ltBrushVal').textContent=this.value">
     <div class="lt-grid" style="margin-top:10px"><button onclick="lsTerrainAddWater()">＋ Lago</button><button onclick="lsTerrainAddTrees()">＋ Vegetação</button><button onclick="lsTerrainClearExtras()">Limpar extras</button><button onclick="lsTerrainFocus()">Focar terreno</button></div>
+
+    <div class="lt-advanced">
+      <div class="lt-tabs"><button class="active" onclick="lsTerrainTab('world',this)">Mundo</button><button onclick="lsTerrainTab('hydro',this)">Água</button><button onclick="lsTerrainTab('detail',this)">Detalhes</button><button onclick="lsTerrainTab('export',this)">Dados</button></div>
+      <div class="lt-tab-page active" data-lt-page="world">
+        <div class="lt-section-title">Construção do mundo</div>
+        <div class="lt-grid"><button onclick="lsTerrainAddRoad()">＋ Estrada</button><button onclick="lsTerrainAddRiver()">＋ Rio</button><button onclick="lsTerrainAddCave()">＋ Caverna</button><button onclick="lsTerrainErode()">⌁ Erosão</button></div>
+        <label>Material do terreno</label><select id="ltMaterial" onchange="lsTerrainApplyMaterial()"><option value="natural">Natural fosco</option><option value="rock">Rocha</option><option value="wet">Solo úmido</option><option value="snow">Neve</option><option value="stylized">Estilizado</option></select>
+        <label>Brilho / rugosidade: <b id="ltMatVal">94%</b></label><input id="ltMatRough" type="range" min="10" max="100" value="94" oninput="document.getElementById('ltMatVal').textContent=this.value+'%';lsTerrainApplyMaterial()">
+        <label>Detalhe e distância</label><div class="lt-grid"><button onclick="lsTerrainOptimize()">Otimizar LOD</button><button onclick="lsTerrainRestoreLOD()">LOD completo</button></div>
+      </div>
+      <div class="lt-tab-page" data-lt-page="hydro">
+        <div class="lt-section-title">Sistema hídrico</div>
+        <div class="lt-grid"><button onclick="lsTerrainAddWater()">＋ Lago</button><button onclick="lsTerrainAddRiver()">＋ Rio sinuoso</button></div>
+        <label>Volume visual da água</label><input id="ltWaterLevel" type="range" min="-5" max="20" value="1" oninput="lsTerrainSetWaterLevel(this.value)">
+        <div class="lt-note">Rios e lagos são objetos independentes, editáveis e removíveis na cena.</div>
+      </div>
+      <div class="lt-tab-page" data-lt-page="detail">
+        <div class="lt-section-title">Vegetação e relevo</div>
+        <div class="lt-grid"><button onclick="lsTerrainAddTrees()">＋ Vegetação</button><button onclick="lsTerrainScatter()">Distribuir melhor</button><button onclick="lsTerrainClearExtras()">Limpar extras</button><button onclick="lsTerrainErode()">Erosão natural</button></div>
+        <label>Densidade da vegetação</label><input id="ltTreeDensity" type="range" min="50" max="1200" value="450">
+        <label>Raio de escultura</label><input id="ltBrush" type="range" min="1" max="20" value="5" oninput="document.getElementById('ltBrushVal').textContent=this.value">
+        <div class="lt-note">Use os pincéis Elevar, Baixar, Suavizar e Nivelar na aba principal. Arraste sobre o terreno para aplicar continuamente.</div>
+      </div>
+      <div class="lt-tab-page" data-lt-page="export">
+        <div class="lt-section-title">Heightmap e projeto</div>
+        <input id="ltHeightImport" type="file" accept="image/png,image/jpeg,image/webp" style="display:none" onchange="lsTerrainImportHeightmap(this)">
+        <div class="lt-grid"><button onclick="document.getElementById('ltHeightImport').click()">Importar heightmap</button><button onclick="lsTerrainExportHeightmap()">Exportar heightmap</button></div>
+        <button style="width:100%;margin-top:7px" onclick="lsTerrainExportData()">Exportar dados do terreno (JSON)</button>
+        <div class="lt-note">Heightmap em escala de cinza. Preto representa áreas baixas e branco áreas altas. A importação substitui o relevo atual, preservando as configurações de bioma.</div>
+      </div>
+    </div>
+    <div class="lt-footer"><span id="ltStats">Sem terreno carregado</span><button onclick="lsTerrainFocus()">Centralizar</button></div>
+
     <div class="lt-note" id="ltStatus" role="status">Pronto. Gere um terreno para começar.</div>
   </section>
 
@@ -3469,6 +3524,36 @@ function lsTerrainAddTrees(){if(!lsTerrainMesh){lsTerrainStatus('Gere um terreno
 function lsTerrainHeightAt(x,z){if(!lsTerrainMesh)return 0;const pos=lsTerrainMesh.geometry.attributes.position,n=lsTerrainState.res+1,ix=Math.max(0,Math.min(n-1,Math.round((x/lsTerrainState.size+.5)*lsTerrainState.res))),iz=Math.max(0,Math.min(n-1,Math.round((z/lsTerrainState.size+.5)*lsTerrainState.res)));return pos.getY(iz*n+ix);}
 function lsTerrainClearExtras(){lsTerrainExtras.forEach(o=>{scene.remove(o);if(o.geometry)o.geometry.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose();}});lsTerrainExtras=[];}
 window.addEventListener('load',()=>{const b=document.getElementById('btnTerrainLab');if(b)b.classList.remove('on');});
+</script>
+
+
+<script>
+/* ===== LS TERRAIN LAB v2 — oito sistemas avançados ===== */
+let lsTerrainLOD=null,lsTerrainLODOriginal=null,lsTerrainWaterObjects=[];
+function lsTerrainTab(name,btn){document.querySelectorAll('#lsTerrainPanel .lt-tabs button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('#lsTerrainPanel .lt-tab-page').forEach(x=>x.classList.toggle('active',x.dataset.ltPage===name));if(btn)btn.classList.add('active');}
+function lsTerrainTrack(o){if(!o)return;o.userData.lsTerrainExtra=true;lsTerrainExtras.push(o);scene.add(o);if(typeof updateOutliner==='function')updateOutliner();if(typeof commit==='function')commit();return o;}
+function lsTerrainCurvePoints(kind){const size=lsTerrainState.size,pts=[];for(let i=0;i<7;i++){const x=(-.42+i*.14)*size,z=(kind==='river'?Math.sin(i*.9)*.19:Math.sin(i*.45)*.055)*size;pts.push(new THREE.Vector3(x,lsTerrainHeightAt(x,z)+.22,z));}return pts;}
+function lsTerrainAddRoad(){if(!lsTerrainMesh)return lsTerrainStatus('Gere um terreno primeiro.');const pts=lsTerrainCurvePoints('road');const curve=new THREE.CatmullRomCurve3(pts);const geo=new THREE.TubeGeometry(curve,Math.max(48,lsTerrainState.res),.85,6,false);const mat=new THREE.MeshStandardMaterial({color:0x55565a,roughness:.98});const road=new THREE.Mesh(geo,mat);road.name='LS Terrain — Estrada';road.receiveShadow=true;lsTerrainTrack(road);lsTerrainStatus('Estrada sinuosa criada. Selecione-a para mover ou redimensionar.');}
+function lsTerrainAddRiver(){if(!lsTerrainMesh)return lsTerrainStatus('Gere um terreno primeiro.');const pts=lsTerrainCurvePoints('river').map(p=>new THREE.Vector3(p.x,p.y+.25,p.z));const curve=new THREE.CatmullRomCurve3(pts);const geo=new THREE.TubeGeometry(curve,Math.max(64,lsTerrainState.res),.62,8,false);const mat=new THREE.MeshPhysicalMaterial({color:0x168fc4,roughness:.12,metalness:.08,transparent:true,opacity:.9,clearcoat:.8});const river=new THREE.Mesh(geo,mat);river.name='LS Terrain — Rio';lsTerrainTrack(river);lsTerrainWaterObjects.push(river);lsTerrainStatus('Rio sinuoso adicionado ao terreno.');}
+function lsTerrainAddCave(){if(!lsTerrainMesh)return lsTerrainStatus('Gere um terreno primeiro.');const x=0,z=0,y=lsTerrainHeightAt(x,z);const group=new THREE.Group();group.name='LS Terrain — Entrada de caverna';const arch=new THREE.Mesh(new THREE.TorusGeometry(3.2,1.15,10,32,Math.PI),new THREE.MeshStandardMaterial({color:0x35383b,roughness:1}));arch.position.set(x,y+1.4,z);arch.rotation.y=Math.PI;group.add(arch);const dark=new THREE.Mesh(new THREE.CircleGeometry(2.5,32),new THREE.MeshBasicMaterial({color:0x050608,side:THREE.DoubleSide}));dark.position.set(x,y+1.3,z-.18);group.add(dark);const tunnel=new THREE.Mesh(new THREE.CylinderGeometry(2.45,2.45,7,24,1,true),new THREE.MeshStandardMaterial({color:0x202326,side:THREE.BackSide,roughness:1}));tunnel.rotation.x=Math.PI/2;tunnel.position.set(x,y+1.3,z-3.5);group.add(tunnel);lsTerrainTrack(group);lsTerrainStatus('Entrada visual de caverna criada.');}
+function lsTerrainErode(){if(!lsTerrainMesh)return lsTerrainStatus('Gere um terreno primeiro.');const geo=lsTerrainMesh.geometry,pos=geo.attributes.position,n=lsTerrainState.res+1,src=Float32Array.from(pos.array);for(let pass=0;pass<3;pass++){const next=Float32Array.from(src);for(let z=1;z<n-1;z++)for(let x=1;x<n-1;x++){const i=z*n+x, y=src[i*3+1];let sum=0,c=0;for(let dz=-1;dz<=1;dz++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dz)continue;sum+=src[((z+dz)*n+x+dx)*3+1];c++;}const avg=sum/c,delta=y-avg;if(delta>lsTerrainState.height*.006)next[i*3+1]-=Math.min(delta*.13,lsTerrainState.height*.025);}}src.set(next);}for(let i=0;i<pos.count;i++)pos.setY(i,src[i*3+1]);pos.needsUpdate=true;geo.computeVertexNormals();geo.computeBoundingSphere();if(typeof commit==='function')commit();lsTerrainStatus('Erosão simulada aplicada ao relevo.');}
+function lsTerrainApplyMaterial(){if(!lsTerrainMesh)return;const kind=document.getElementById('ltMaterial')?.value||'natural',rough=+(document.getElementById('ltMatRough')?.value||94)/100;const presets={natural:{metalness:.02,roughness:rough},rock:{metalness:.04,roughness:Math.max(.72,rough)},wet:{metalness:.12,roughness:Math.min(.42,rough)},snow:{metalness:0,roughness:.78},stylized:{metalness:0,roughness:.88}};Object.assign(lsTerrainMesh.material,presets[kind]||presets.natural);lsTerrainMesh.material.needsUpdate=true;if(typeof commit==='function')commit();}
+function lsTerrainOptimize(){if(!lsTerrainMesh)return lsTerrainStatus('Gere um terreno primeiro.');const src=lsTerrainMesh.geometry,pos=src.attributes.position,n=lsTerrainState.res+1,step=Math.max(2,Math.floor(lsTerrainState.res/32)),g=new THREE.PlaneGeometry(lsTerrainState.size,lsTerrainState.size,Math.ceil(lsTerrainState.res/step),Math.ceil(lsTerrainState.res/step));g.rotateX(-Math.PI/2);const p=g.attributes.position,c=[];for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),ix=Math.max(0,Math.min(n-1,Math.round((x/lsTerrainState.size+.5)*lsTerrainState.res))),iz=Math.max(0,Math.min(n-1,Math.round((z/lsTerrainState.size+.5)*lsTerrainState.res))),j=iz*n+ix;p.setY(i,pos.getY(j));const col=lsTerrainPalette(p.getY(i)/lsTerrainState.height,lsTerrainState.biome);c.push(...col);}g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));g.computeVertexNormals();if(lsTerrainLODOriginal)lsTerrainLODOriginal.dispose();lsTerrainLODOriginal=src.clone();lsTerrainMesh.geometry.dispose();lsTerrainMesh.geometry=g;lsTerrainMesh.userData.lsTerrainOptimized=true;lsTerrainStatus('LOD leve aplicado: '+p.count+' vértices. Use LOD completo para restaurar.');if(typeof commit==='function')commit();}
+function lsTerrainRestoreLOD(){if(!lsTerrainMesh||!lsTerrainLODOriginal)return;lsTerrainMesh.geometry.dispose();lsTerrainMesh.geometry=lsTerrainLODOriginal;lsTerrainLODOriginal=null;lsTerrainMesh.userData.lsTerrainOptimized=false;lsTerrainStatus('Resolução original restaurada.');if(typeof commit==='function')commit();}
+function lsTerrainSetWaterLevel(v){lsTerrainWaterObjects.forEach(o=>{o.position.y=+v*.1;});}
+function lsTerrainExportHeightmap(){if(!lsTerrainMesh)return lsTerrainStatus('Gere um terreno primeiro.');const n=lsTerrainState.res+1,pos=lsTerrainMesh.geometry.attributes.position,vals=[];let lo=Infinity,hi=-Infinity;for(let i=0;i<pos.count;i++){lo=Math.min(lo,pos.getY(i));hi=Math.max(hi,pos.getY(i));vals.push(pos.getY(i));}const can=document.createElement('canvas');can.width=n;can.height=n;const ctx=can.getContext('2d'),im=ctx.createImageData(n,n);for(let i=0;i<vals.length;i++){const v=Math.round((vals[i]-lo)/(hi-lo||1)*255),j=i*4;im.data[j]=im.data[j+1]=im.data[j+2]=v;im.data[j+3]=255;}ctx.putImageData(im,0,0);const a=document.createElement('a');a.href=can.toDataURL('image/png');a.download='ls-terrain-heightmap.png';a.click();lsTerrainStatus('Heightmap PNG exportado.');}
+function lsTerrainImportHeightmap(input){const file=input.files?.[0];if(!file)return;const img=new Image();img.onload=()=>{if(!lsTerrainMesh){lsTerrainGenerate();}const n=lsTerrainState.res+1,can=document.createElement('canvas');can.width=n;can.height=n;const ctx=can.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,n,n);const data=ctx.getImageData(0,0,n,n).data,pos=lsTerrainMesh.geometry.attributes.position;for(let i=0;i<pos.count;i++){const v=data[i*4]/255;pos.setY(i,(v-.5)*2*lsTerrainState.height);}pos.needsUpdate=true;lsTerrainMesh.geometry.computeVertexNormals();lsTerrainMesh.geometry.computeBoundingSphere();URL.revokeObjectURL(img.src);if(typeof commit==='function')commit();lsTerrainStatus('Heightmap importado e aplicado ao terreno.');};img.src=URL.createObjectURL(file);input.value='';}
+function lsTerrainExportData(){if(!lsTerrainMesh)return lsTerrainStatus('Gere um terreno primeiro.');const p=lsTerrainMesh.geometry.attributes.position,heights=[];for(let i=0;i<p.count;i++)heights.push(+p.getY(i).toFixed(3));const data={format:'LS-TERRAIN-1',settings:lsTerrainState,vertices:heights,createdAt:new Date().toISOString()};const blob=new Blob([JSON.stringify(data)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ls-terrain-data.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+function lsTerrainScatter(){if(!lsTerrainMesh)return lsTerrainStatus('Gere um terreno primeiro.');const input=document.getElementById('ltTreeDensity');if(input)input.value=Math.min(1200,(+input.value||450)+150);lsTerrainAddTrees();}
+const lsTerrainOldTrees=lsTerrainAddTrees;
+lsTerrainAddTrees=function(){if(!lsTerrainMesh)return lsTerrainStatus('Gere um terreno primeiro.');const count=Math.min(1600,Math.max(50,+(document.getElementById('ltTreeDensity')?.value||450))),geo=new THREE.ConeGeometry(.72,3.5,5),mat=new THREE.MeshStandardMaterial({color:lsTerrainState.biome==='snow'?0x68838a:0x286b3c,roughness:1}),inst=new THREE.InstancedMesh(geo,mat,count),dummy=new THREE.Object3D(),seed=lsTerrainState.seed.length*92821;let placed=0;for(let i=0;i<count*4&&placed<count;i++){const x=(lsTerrainHash(i,3,seed)-.5)*lsTerrainState.size*.94,z=(lsTerrainHash(i,7,seed+1)-.5)*lsTerrainState.size*.94,y=lsTerrainHeightAt(x,z);if(y<lsTerrainState.height*.04)continue;dummy.position.set(x,y+1.5,z);const sc=.55+lsTerrainHash(i,11,seed+2)*1.2;dummy.scale.set(sc,sc,sc);dummy.rotation.y=lsTerrainHash(i,13,seed+3)*Math.PI*2;dummy.updateMatrix();inst.setMatrixAt(placed++,dummy.matrix);}inst.count=placed;inst.name='LS Terrain — Vegetação';lsTerrainTrack(inst);lsTerrainStatus(placed+' instâncias de vegetação distribuídas.');};
+function lsTerrainUpdateStats(){const e=document.getElementById('ltStats');if(e)e.textContent=lsTerrainMesh?(lsTerrainMesh.geometry.attributes.position.count+' vértices · '+lsTerrainExtras.length+' extras'):'Sem terreno carregado';}
+const lsTerrainOriginalGenerate=lsTerrainGenerate;
+lsTerrainGenerate=function(){lsTerrainOriginalGenerate();lsTerrainUpdateStats();};
+function lsRequestFullscreen(){const el=document.documentElement;if(document.fullscreenElement){document.exitFullscreen?.();return;}if(el.requestFullscreen){el.requestFullscreen({navigationUI:'hide'}).then(()=>{document.getElementById('btnLSFullscreen')?.classList.add('on');}).catch(()=>{lsTerrainStatus('O navegador bloqueou a tela cheia. Instale como app para abrir sem a barra de endereço.');});}else{lsTerrainStatus('Tela cheia não suportada neste navegador. Instale o app pelo menu do navegador.');}}
+function lsAppHeight(){document.documentElement.style.setProperty('--app-h',(window.visualViewport?.height||window.innerHeight)+'px');}
+window.addEventListener('resize',lsAppHeight);window.addEventListener('orientationchange',()=>setTimeout(lsAppHeight,180));document.addEventListener('fullscreenchange',()=>{document.getElementById('btnLSFullscreen')?.classList.toggle('on',!!document.fullscreenElement);lsAppHeight();});
+window.addEventListener('load',()=>{lsAppHeight();if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(e=>console.warn('PWA SW:',e));});
 </script>
 
 </body>
