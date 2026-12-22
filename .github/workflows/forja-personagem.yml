@@ -1,0 +1,29 @@
+name: Integrar personagem branco no Mapa Forja
+on:
+  push:
+    branches:
+      - feature/mapa-forja-personagem-branco-20261222
+    paths:
+      - 'assets/personagem-branco-*.b64'
+      - 'scripts/forja-personagem.py'
+      - '.github/workflows/forja-personagem.yml'
+jobs:
+  patch:
+    if: github.event.head_commit.message != 'Mapa Forja: personagem branco integrado [patch-complete]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pillow
+      - run: python scripts/forja-personagem.py
+      - name: Commit final HTML
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Mapa Forja: personagem branco integrado [patch-complete]"
+          git push origin HEAD:$GITHUB_REF_NAME
