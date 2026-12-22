@@ -385,6 +385,9 @@ body:fullscreen{width:100vw;height:100vh}
 .texture-dropzone{border:1px dashed #3d718b!important;background:linear-gradient(135deg,#0c1a26,#122333)!important}
 #texRot,#texSX,#texSY,#texOX,#texOY{accent-color:#29d4ff}
 
+
+/* Texture quality controls */
+#texQuality,#texFilter,#texAniso{min-width:138px;max-width:180px;background:#101d29;color:#e7f5ff;border:1px solid #31536a;border-radius:7px;padding:7px}#texMipmaps{min-width:82px}#inspectorPanel .mat-row:has(#texQuality),#inspectorPanel .mat-row:has(#texFilter),#inspectorPanel .mat-row:has(#texAniso){padding:4px 0}
 </style>
 </head>
 <body>
@@ -847,6 +850,20 @@ body:fullscreen{width:100vw;height:100vh}
           <div class="mat-row"><span>Ambient occlusion:</span><button class="chip" onclick="document.getElementById('matAOFile').click()"><i class="fa-solid fa-circle-half-stroke"></i> Carregar</button><input id="matAOFile" type="file" accept="image/*" hidden onchange="loadMaterialMap(this,'ao')"></div>
           <div class="mat-row"><span>Emissão:</span><input type="range" id="matEmissionStrength" min="0" max="5" step="0.1" value="0" oninput="setMaterialEmission(this.value)"></div>
           <div class="lt-note">PBR usa mapas separados para relevo, rugosidade, metal e oclusão. Simple e Unlit são opções mais leves.</div>
+
+
+          <div class="sec-label" style="margin-top:12px;">Qualidade da textura</div>
+          <div class="mat-row"><span>Predefinição:</span><select id="texQuality" class="coord-input" onchange="setTextureQuality(this.value)">
+            <option value="performance">Desempenho</option><option value="balanced" selected>Balanceada</option><option value="high">Alta</option><option value="ultra">Ultra</option><option value="pixel">Pixel art</option>
+          </select></div>
+          <div class="mat-row"><span>Filtro:</span><select id="texFilter" class="coord-input" onchange="setTextureFilter(this.value)">
+            <option value="linear">Suave (Linear)</option><option value="nearest">Nítido (Nearest)</option>
+          </select></div>
+          <div class="mat-row"><span>Anisotropia:</span><select id="texAniso" class="coord-input" onchange="setTextureAnisotropy(this.value)">
+            <option value="1">1x — Econômica</option><option value="2">2x</option><option value="4">4x</option><option value="8">8x</option><option value="16">16x — Máxima</option><option value="max">Máxima do dispositivo</option>
+          </select></div>
+          <div class="mat-row"><span>Mipmaps:</span><button class="chip on" id="texMipmaps" onclick="toggleTextureMipmaps()">Ligado</button></div>
+          <div class="lt-note">A qualidade afeta a nitidez, o filtragem em ângulos e o desempenho. Ultra usa mais memória de GPU; Pixel art preserva pixels sem suavização.</div>
 
           <div class="sec-label" style="margin-top:10px;">Ajustes da imagem</div>
           <div class="mat-row"><span>Tamanho X:</span><input type="range" id="texSX" min="0.1" max="5" step="0.05" value="1" oninput="texSet('sx', this.value)"></div>
@@ -3612,6 +3629,23 @@ function texRotStep(d){texEdit(f=>{f.rot=((f.rot+d)%360+360)%360;});}
 function texFlip(axis){texEdit(f=>{if(axis==='x')f.fx=!f.fx;else f.fy=!f.fy;});}
 function texReset(){texEdit(f=>Object.assign(f,TF_DEF()));}
 function texWrapSet(v){const w={repeat:THREE.RepeatWrapping,mirror:THREE.MirroredRepeatWrapping,clamp:THREE.ClampToEdgeWrapping}[v];texEdit((f,tx)=>{tx.wrapS=tx.wrapT=w;});}
+</script>
+
+
+<script>
+/* Texture Quality Controls — presets de filtragem, mipmaps e anisotropia */
+function textureMapsOf(mat){if(!mat)return [];return ['map','normalMap','roughnessMap','metalnessMap','aoMap','emissiveMap','bumpMap','alphaMap','lightMap','envMap'].map(k=>mat[k]).filter((v,i,a)=>v&&a.indexOf(v)===i);}
+function eachSelectedTexture(fn){const mats=texTargets();let count=0;mats.forEach(m=>textureMapsOf(m).forEach(tx=>{fn(tx,m);count++;}));return count;}
+function applyTextureSampling(tx,settings){const max=renderer?.capabilities?.getMaxAnisotropy?.()||1;tx.generateMipmaps=settings.mipmaps;tx.anisotropy=Math.min(settings.anisotropy==='max'?max:Number(settings.anisotropy)||1,max);if(settings.filter==='nearest'){tx.magFilter=THREE.NearestFilter;tx.minFilter=settings.mipmaps?THREE.NearestMipmapNearestFilter:THREE.NearestFilter;}else{tx.magFilter=THREE.LinearFilter;tx.minFilter=settings.mipmaps?THREE.LinearMipmapLinearFilter:THREE.LinearFilter;}tx.needsUpdate=true;tx.userData=tx.userData||{};tx.userData.lsQuality={...settings};}
+function currentTextureSettings(){const m=peekTargetMat(),tx=m&&m.map;return tx?.userData?.lsQuality||{preset:'balanced',filter:tx&&tx.magFilter===THREE.NearestFilter?'nearest':'linear',anisotropy:String(tx?.anisotropy||1),mipmaps:tx?.generateMipmaps!==false};}
+function applyTexturePreset(preset){const presets={performance:{preset,filter:'linear',anisotropy:'1',mipmaps:false},balanced:{preset,filter:'linear',anisotropy:'4',mipmaps:true},high:{preset,filter:'linear',anisotropy:'8',mipmaps:true},ultra:{preset,filter:'linear',anisotropy:'max',mipmaps:true},pixel:{preset,filter:'nearest',anisotropy:'1',mipmaps:false}};const settings=presets[preset]||presets.balanced;const count=eachSelectedTexture(tx=>applyTextureSampling(tx,settings));if(!count)return toast('Selecione um objeto com textura primeiro');syncTextureQualityUI();commitSoon();toast('Qualidade '+preset+' aplicada em '+count+' mapa(s)');}
+function setTextureQuality(v){applyTexturePreset(v);}
+function setTextureFilter(v){const c=currentTextureSettings();c.preset='custom';c.filter=v;const n=eachSelectedTexture(tx=>applyTextureSampling(tx,c));if(!n)return toast('Selecione um objeto com textura');syncTextureQualityUI();commitSoon();}
+function setTextureAnisotropy(v){const c=currentTextureSettings();c.preset='custom';c.anisotropy=v;const n=eachSelectedTexture(tx=>applyTextureSampling(tx,c));if(!n)return toast('Selecione um objeto com textura');syncTextureQualityUI();commitSoon();}
+function toggleTextureMipmaps(){const c=currentTextureSettings();c.preset='custom';c.mipmaps=!c.mipmaps;const n=eachSelectedTexture(tx=>applyTextureSampling(tx,c));if(!n)return toast('Selecione um objeto com textura');syncTextureQualityUI();commitSoon();}
+function syncTextureQualityUI(){const s=currentTextureSettings();if($id('texQuality'))$id('texQuality').value=s.preset||'custom';if($id('texFilter'))$id('texFilter').value=s.filter||'linear';if($id('texAniso'))$id('texAniso').value=String(s.anisotropy||1);if($id('texMipmaps')){$id('texMipmaps').classList.toggle('on',s.mipmaps!==false);$id('texMipmaps').textContent=s.mipmaps===false?'Desligado':'Ligado';}}
+const lsOldSyncTexUI=syncTexUI;
+syncTexUI=function(){lsOldSyncTexUI();syncTextureQualityUI();};
 </script>
 
 </body>
