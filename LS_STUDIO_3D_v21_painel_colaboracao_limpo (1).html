@@ -1755,6 +1755,12 @@ body.v14-presentation header,body.v14-presentation .left-tools,body.v14-presenta
     }
     function closePanels() {
       document.querySelectorAll('.tool-panel, .dropdown-modal').forEach(e => { e.style.display = 'none'; });
+      // Fecha também os painéis da versão 14, controlados pela classe .open.
+      document.querySelectorAll('.v14-panel.open').forEach(e => e.classList.remove('open'));
+      ['btnCollab', 'btnDeviceWorkspace'].forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) btn.classList.remove('on');
+      });
     }
     function applyShadowFlags() {
       sceneMeshes.forEach(m => { m.castShadow = !m.userData.isEmpty; m.receiveShadow = !m.userData.isEmpty; });
