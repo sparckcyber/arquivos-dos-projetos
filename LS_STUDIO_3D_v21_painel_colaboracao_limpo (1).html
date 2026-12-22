@@ -373,7 +373,19 @@ html,body{overscroll-behavior:none}
 body{padding-bottom:env(safe-area-inset-bottom)}
 body:fullscreen{width:100vw;height:100vh}
 
-  </style>
+  
+/* Inspector Material Lab UI */
+#lsTerrainPanel .lt-grid button,#lsTerrainPanel .lt-tabs button{display:flex;align-items:center;justify-content:center;gap:7px;font-weight:750;letter-spacing:.1px;box-shadow:inset 0 1px #ffffff0a;transition:background .15s,border-color .15s,transform .15s}
+#lsTerrainPanel .lt-grid button:hover,#lsTerrainPanel .lt-tabs button:hover{background:#24445a;border-color:#29d4ff}
+#lsTerrainPanel button i{color:#48d9ff;font-size:13px}
+#lsTerrainPanel .lt-tabs button.active{background:linear-gradient(135deg,#087da0,#10506c);box-shadow:0 3px 12px #009bc533}
+#lsTerrainPanel .lt-footer button{display:flex;align-items:center;gap:6px}
+#inspectorPanel .mat-row select,#inspectorPanel .mat-row button{min-height:34px}
+#matWorkflow{max-width:170px}
+.texture-dropzone{border:1px dashed #3d718b!important;background:linear-gradient(135deg,#0c1a26,#122333)!important}
+#texRot,#texSX,#texSY,#texOX,#texOY{accent-color:#29d4ff}
+
+</style>
 </head>
 <body>
 
@@ -823,6 +835,18 @@ body:fullscreen{width:100vw;height:100vh}
             <span>Aspereza:</span>
             <input type="range" id="matRoughnessInput" min="0" max="1" step="0.05" value="0.5" oninput="changeMaterialRoughness(this.value)">
           </div>
+
+
+          <div class="sec-label" style="margin-top:12px;">Shader / fluxo de material</div>
+          <div class="mat-row"><span>Modelo:</span><select id="matWorkflow" class="coord-input" onchange="applyMaterialWorkflow(this.value)">
+            <option value="pbr">PBR Standard</option><option value="simple">Simple (leve)</option><option value="physical">PBR Physical</option><option value="phong">Phong</option><option value="lambert">Lambert</option><option value="toon">Toon</option><option value="unlit">Unlit</option>
+          </select></div>
+          <div class="mat-row"><span>Normal map:</span><button class="chip" onclick="document.getElementById('matNormalFile').click()"><i class="fa-solid fa-mountain"></i> Carregar</button><input id="matNormalFile" type="file" accept="image/*" hidden onchange="loadMaterialMap(this,'normal')"></div>
+          <div class="mat-row"><span>Roughness map:</span><button class="chip" onclick="document.getElementById('matRoughFile').click()"><i class="fa-solid fa-grip"></i> Carregar</button><input id="matRoughFile" type="file" accept="image/*" hidden onchange="loadMaterialMap(this,'roughness')"></div>
+          <div class="mat-row"><span>Metalness map:</span><button class="chip" onclick="document.getElementById('matMetalFile').click()"><i class="fa-solid fa-gem"></i> Carregar</button><input id="matMetalFile" type="file" accept="image/*" hidden onchange="loadMaterialMap(this,'metalness')"></div>
+          <div class="mat-row"><span>Ambient occlusion:</span><button class="chip" onclick="document.getElementById('matAOFile').click()"><i class="fa-solid fa-circle-half-stroke"></i> Carregar</button><input id="matAOFile" type="file" accept="image/*" hidden onchange="loadMaterialMap(this,'ao')"></div>
+          <div class="mat-row"><span>Emissão:</span><input type="range" id="matEmissionStrength" min="0" max="5" step="0.1" value="0" oninput="setMaterialEmission(this.value)"></div>
+          <div class="lt-note">PBR usa mapas separados para relevo, rugosidade, metal e oclusão. Simple e Unlit são opções mais leves.</div>
 
           <div class="sec-label" style="margin-top:10px;">Ajustes da imagem</div>
           <div class="mat-row"><span>Tamanho X:</span><input type="range" id="texSX" min="0.1" max="5" step="0.05" value="1" oninput="texSet('sx', this.value)"></div>
@@ -3569,6 +3593,25 @@ const lsTerrainWaterOld=lsTerrainAddWater;
 lsTerrainAddWater=function(){const before=lsTerrainExtras.length;lsTerrainWaterOld();const o=lsTerrainExtras[before];if(o){lsTerrainWaterObjects.push(o);if(typeof updateOutliner==='function')updateOutliner();if(typeof commit==='function')commit();}};
 lsTerrainOptimize=function(){if(!lsTerrainMesh)return lsTerrainStatus('Gere um terreno primeiro.');const src=lsTerrainMesh.geometry,pos=src.attributes.position,n=lsTerrainState.res+1,step=Math.max(2,Math.floor(lsTerrainState.res/32)),seg=Math.ceil(lsTerrainState.res/step),g=new THREE.PlaneGeometry(lsTerrainState.size,lsTerrainState.size,seg,seg);g.rotateX(-Math.PI/2);const p=g.attributes.position,c=[];for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),ix=Math.max(0,Math.min(n-1,Math.round((x/lsTerrainState.size+.5)*lsTerrainState.res))),iz=Math.max(0,Math.min(n-1,Math.round((z/lsTerrainState.size+.5)*lsTerrainState.res))),j=iz*n+ix;p.setY(i,pos.getY(j));c.push(...lsTerrainPalette(pos.getY(j)/lsTerrainState.height,lsTerrainState.biome));}g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));g.computeVertexNormals();lsTerrainLODHigh=src;lsTerrainLODLow=g;lsTerrainLODOriginal=src;const update=()=>{if(!lsTerrainMesh||!lsTerrainLODLow||!camera)return;const d=camera.position.distanceTo(orbitControls?.target||new THREE.Vector3());const target=d>lsTerrainState.size*1.7?lsTerrainLODLow:lsTerrainLODHigh;if(lsTerrainMesh.geometry!==target)lsTerrainMesh.geometry=target;};if(lsTerrainLODHandler&&orbitControls)orbitControls.removeEventListener('change',lsTerrainLODHandler);lsTerrainLODHandler=update;if(orbitControls)orbitControls.addEventListener('change',update);update();lsTerrainStatus('LOD automático ativado: alta definição perto e malha leve à distância.');if(typeof commit==='function')commit();};
 lsTerrainRestoreLOD=function(){if(!lsTerrainMesh||!lsTerrainLODHigh)return;if(lsTerrainLODHandler&&orbitControls)orbitControls.removeEventListener('change',lsTerrainLODHandler);if(lsTerrainMesh.geometry!==lsTerrainLODHigh)lsTerrainMesh.geometry=lsTerrainLODHigh;if(lsTerrainLODLow)lsTerrainLODLow.dispose();lsTerrainLODLow=null;lsTerrainLODHigh=null;lsTerrainLODOriginal=null;lsTerrainLODHandler=null;lsTerrainMesh.userData.lsTerrainOptimized=false;lsTerrainStatus('LOD automático desligado. Resolução original restaurada.');if(typeof commit==='function')commit();};
+</script>
+
+
+<script>
+/* Inspector Material Lab — correções de UV e workflows PBR */
+function texTargets(){if(faceMode&&selFace&&selFace.tris.size)return [faceOwnMaterial()];const list=(selectedMeshes||[]).flatMap(m=>Array.isArray(m.material)?m.material:[m.material]).filter(Boolean);if(!list.length&&selectedMesh){return (Array.isArray(selectedMesh.material)?selectedMesh.material:[selectedMesh.material]).filter(Boolean);}return list;}
+function ownTex(mat){let tx=mat&&mat.map;if(!tx)return null;if(!tx.userData)tx.userData={};if(tx.userData.owner&&tx.userData.owner!==mat.uuid){const old=tx;tx=old.clone();tx.userData={...old.userData,tf:Object.assign(TF_DEF(),old.userData.tf||{}),owner:mat.uuid};mat.map=tx;mat.needsUpdate=true;}else{tx.userData={...tx.userData,tf:Object.assign(TF_DEF(),tx.userData.tf||{}),owner:mat.uuid};}return tx;}
+function applyTf(tx){if(!tx)return;const f=tx.userData.tf||TF_DEF();tx.wrapS=tx.wrapS||THREE.RepeatWrapping;tx.wrapT=tx.wrapT||THREE.RepeatWrapping;tx.repeat.set((f.fx?-1:1)/Math.max(.01,f.sx),(f.fy?-1:1)/Math.max(.01,f.sy));tx.offset.set(f.ox,f.oy);tx.center.set(.5,.5);tx.rotation=THREE.MathUtils.degToRad(f.rot||0);tx.matrixAutoUpdate=true;tx.updateMatrix();tx.needsUpdate=true;}
+function texEdit(fn){const targets=texTargets().filter(m=>m&&m.map);if(!targets.length)return toast('Selecione uma peça com textura Base Color');targets.forEach(m=>{const tx=ownTex(m);if(!tx)return;fn(tx.userData.tf,tx,m);applyTf(tx);['bumpMap','normalMap','roughnessMap','metalnessMap','aoMap','emissiveMap'].forEach(k=>{const map=m[k];if(map&&map!==tx){map.wrapS=tx.wrapS;map.wrapT=tx.wrapT;map.repeat.copy(tx.repeat);map.offset.copy(tx.offset);map.center.copy(tx.center);map.rotation=tx.rotation;map.updateMatrix();map.needsUpdate=true;}});m.needsUpdate=true;});syncTexUI();commitSoon();}
+function texSet(k,v){v=parseFloat(v);if(!Number.isFinite(v))return;const both=texProp&&(k==='sx'||k==='sy');texEdit(f=>{f[k]=v;if(both)f.sx=f.sy=v;});if(both){if($id('texSX'))$id('texSX').value=v;if($id('texSY'))$id('texSY').value=v;}}
+function syncTexUI(){if(!$id('texSX'))return;const m=peekTargetMat(),has=!!(m&&m.map),tf=has?Object.assign(TF_DEF(),m.map.userData?.tf||{}):TF_DEF();[['texSX',tf.sx],['texSY',tf.sy],['texRot',tf.rot],['texOX',tf.ox],['texOY',tf.oy]].forEach(([id,v])=>{if($id(id))$id(id).value=v;});if($id('texWrap'))$id('texWrap').value=!has?'repeat':m.map.wrapS===THREE.ClampToEdgeWrapping?'clamp':m.map.wrapS===THREE.MirroredRepeatWrapping?'mirror':'repeat';if($id('matWorkflow')&&m)$id('matWorkflow').value=m.isMeshPhysicalMaterial?'physical':m.isMeshStandardMaterial?'pbr':m.isMeshPhongMaterial?'phong':m.isMeshLambertMaterial?'lambert':m.isMeshToonMaterial?'toon':m.isMeshBasicMaterial?'unlit':'simple';}
+function applyMaterialWorkflow(kind){const constructors={pbr:THREE.MeshStandardMaterial,simple:THREE.MeshLambertMaterial,physical:THREE.MeshPhysicalMaterial,phong:THREE.MeshPhongMaterial,lambert:THREE.MeshLambertMaterial,toon:THREE.MeshToonMaterial,unlit:THREE.MeshBasicMaterial};const C=constructors[kind]||THREE.MeshStandardMaterial;const mats=texTargets();if(!mats.length)return toast('Selecione uma peça primeiro');mats.forEach(old=>{const next=new C();['color','map','alphaMap','aoMap','lightMap','emissive','emissiveMap','normalMap','bumpMap','roughnessMap','metalnessMap','envMap','wireframe','transparent','opacity','side','vertexColors'].forEach(k=>{if(old[k]!==undefined&&k in next){const v=old[k];next[k]=v&&v.clone&&['color','emissive'].includes(k)?v.clone():v;}});if('roughness'in next)next.roughness=old.roughness??.7;if('metalness'in next)next.metalness=old.metalness??0;if('bumpScale'in next)next.bumpScale=old.bumpScale??1;next.name=old.name||'Material';next.needsUpdate=true;const meshes=selectedMeshes.length?selectedMeshes:[selectedMesh];meshes.filter(Boolean).forEach(mesh=>{if(Array.isArray(mesh.material)){const ix=mesh.material.indexOf(old);if(ix>=0)mesh.material[ix]=next;}else if(mesh.material===old)mesh.material=next;});});if(selectedMesh)syncInspectorFields(selectedMesh);syncTexUI();commit();toast('Workflow '+kind.toUpperCase()+' aplicado');}
+function loadMaterialMap(input,kind){const file=input.files?.[0];if(!file)return;const url=URL.createObjectURL(file);new THREE.TextureLoader().load(url,tx=>{URL.revokeObjectURL(url);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.colorSpace=THREE.NoColorSpace;const key={normal:'normalMap',roughness:'roughnessMap',metalness:'metalnessMap',ao:'aoMap'}[kind];const mats=texTargets();if(!mats.length){toast('Selecione uma peça primeiro');return;}mats.forEach(m=>{m[key]=tx.clone();if(kind==='normal'&&m.normalScale)m.normalScale.set(1,1);m.needsUpdate=true;});commit();toast(kind+' map aplicado');},undefined,e=>{URL.revokeObjectURL(url);toast('Não foi possível carregar este mapa');});input.value='';}
+function setMaterialEmission(v){const value=parseFloat(v)||0;matEdit(m=>{if(m.emissive){m.emissive.setHex(0xffffff);m.emissiveIntensity=value;}});}
+function texToggleProp(){texProp=!texProp;const b=$id('texProp');if(b){b.classList.toggle('on',texProp);b.innerText=texProp?'Ligado':'Desligado';}}
+function texRotStep(d){texEdit(f=>{f.rot=((f.rot+d)%360+360)%360;});}
+function texFlip(axis){texEdit(f=>{if(axis==='x')f.fx=!f.fx;else f.fy=!f.fy;});}
+function texReset(){texEdit(f=>Object.assign(f,TF_DEF()));}
+function texWrapSet(v){const w={repeat:THREE.RepeatWrapping,mirror:THREE.MirroredRepeatWrapping,clamp:THREE.ClampToEdgeWrapping}[v];texEdit((f,tx)=>{tx.wrapS=tx.wrapT=w;});}
 </script>
 
 </body>
