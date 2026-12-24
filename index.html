@@ -391,6 +391,27 @@ body:fullscreen{width:100vw;height:100vh}
 
 #texResolution{min-width:170px;max-width:220px;background:#101d29;color:#e7f5ff;border:1px solid #31536a;border-radius:7px;padding:7px}
 #inspectorPanel .mat-row:has(#texResolution){padding:5px 0}
+
+/* LS ROAD STUDIO 2.0 */
+#btnRoadStudio{border-color:#276b85;background:linear-gradient(135deg,#12364a,#102332)}#btnRoadStudio.active{background:#00b9dc;color:#03141b;border-color:#53e5ff}
+#lsRoadStudio{position:absolute;z-index:175;top:54px;right:10px;bottom:10px;width:min(390px,calc(100vw - 20px));max-height:calc(100% - 64px);display:none;flex-direction:column;background:linear-gradient(160deg,#101e2b,#0a111a 72%);border:1px solid #2a526b;border-radius:15px;box-shadow:0 18px 55px #000b;color:#eaf6ff;overflow:hidden}
+#lsRoadStudio.open{display:flex}#lsRoadStudio .rs-head{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;background:linear-gradient(110deg,#12394d,#102231);border-bottom:1px solid #2c5369}
+#lsRoadStudio .rs-head strong{display:flex;align-items:center;gap:9px;font-size:14px}#lsRoadStudio .rs-head i{color:#55e3ff}#lsRoadStudio .rs-close{border:0;background:#ffffff12;color:#d9f3ff;border-radius:8px;width:32px;height:32px;font-size:20px}
+#lsRoadStudio .rs-body{overflow:auto;min-height:0;padding:12px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+#lsRoadStudio .rs-card{padding:11px;border:1px solid #263e50;background:#0c1721;border-radius:11px;display:flex;flex-direction:column;gap:8px}
+#lsRoadStudio .rs-card h4{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:#63dfff;display:flex;gap:7px}
+#lsRoadStudio label{font-size:11px;color:#b6c9d7;display:flex;justify-content:space-between;gap:8px;align-items:center}
+#lsRoadStudio label output{color:#61e0ff;font-weight:800}#lsRoadStudio select,#lsRoadStudio input[type=number]{width:100%;background:#101f2b;border:1px solid #345066;color:#f0f8ff;border-radius:7px;padding:8px;font-size:12px}
+#lsRoadStudio input[type=range]{width:100%;accent-color:#25c9f1}#lsRoadStudio .rs-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#lsRoadStudio button.rs-btn{min-height:38px;border:1px solid #34546a;background:linear-gradient(180deg,#1a3446,#142635);color:#eaf7ff;border-radius:8px;padding:8px;font-size:11px;font-weight:800}
+#lsRoadStudio button.rs-btn.primary{background:linear-gradient(135deg,#00c99a,#008c7d);border-color:#43edc4;color:#031a16}#lsRoadStudio button.rs-btn.danger{background:#38232b;border-color:#764451;color:#ffc3cc}#lsRoadStudio button.rs-btn.selected{background:#087d9c;border-color:#4bdfff}
+#lsRoadStudio .rs-status{font-size:10px;line-height:1.45;color:#a6bfd0;background:#102536;border-radius:8px;padding:9px}
+#lsRoadStudio .rs-points{display:flex;flex-direction:column;gap:5px;max-height:140px;overflow:auto}
+#lsRoadStudio .rs-point{display:grid;grid-template-columns:1fr auto auto;gap:5px;align-items:center;background:#101f2b;border:1px solid #263e50;border-radius:7px;padding:5px}
+#lsRoadStudio .rs-point button{border:0;border-radius:5px;background:#20384a;color:#dff7ff;padding:6px 8px;font-size:10px}
+#lsRoadStudio .rs-point span{font-size:10px;color:#d9edf8}#lsRoadStudio .rs-check{display:flex;align-items:center;gap:7px;font-size:11px;color:#c1d2df}#lsRoadStudio .rs-check input{accent-color:#20c9ee}
+#lsRoadStudio .rs-foot{padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#0c1721;border-top:1px solid #263e50;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:600px){#lsRoadStudio{top:50px;right:5px;bottom:5px;width:calc(100vw - 10px);max-height:calc(100% - 55px)}#lsRoadStudio .rs-body{padding:9px}}#ltRoadBuilder{display:none!important}
 </style>
 <style>
 /* ===== LS_INTERFACE_3_0 — workspace, docks e controles ===== */
@@ -496,6 +517,7 @@ body[data-ls-theme="ocean"]{--bg-dark:#06131b;--bg-header:#0b202b;--bg-panel:#10
 
       <button class="btn-action-top" id="btnLSFullscreen" onclick="lsRequestFullscreen()" title="Tela cheia"><i class="fa-solid fa-expand"></i><span class="btn-label-hide">Tela cheia</span></button>
       <button class="btn-action-top" id="btnTerrainLab" onclick="lsTerrainToggle()" title="Criar e editar terrenos"><i class="fa-solid fa-mountain-sun"></i> <span class="btn-label-hide">Terreno</span></button>
+      <button class="btn-action-top" id="btnRoadStudio" onclick="lsRoadStudioToggle()" title="Abrir LS Road Studio"><i class="fa-solid fa-road"></i> <span class="btn-label-hide">Estradas</span></button>
       <button class="btn-action-top" id="btnCollab" onclick="toggleCollabPanel()" title="Editar este projeto com outras pessoas"><i class="fa-solid fa-users"></i> Colaborar</button>
 
       <button class="btn-action-top" id="btnSpawnDropdown" onclick="toggleDropdown('primitivesDropdown')" title="Criar formas 3D">
@@ -3827,75 +3849,59 @@ syncTextureQualityUI=function(){lsPreviousSyncTextureQualityUI();syncTextureReso
 </script>
 
 <script>
-/* LS_TERRAIN_ROAD_POINTS_V1 — seleção de percurso por toque e malha de estrada */
-let lsTerrainRoadMode=false,lsTerrainRoadPoints=[],lsTerrainRoadMarkers=null,lsTerrainRoadPreview=null;
-function lsTerrainRoadStatus(){
- const el=document.getElementById('ltRoadCount');if(el)el.textContent=lsTerrainRoadPoints.length+(lsTerrainRoadPoints.length===1?' ponto':' pontos');
- const b=document.getElementById('ltRoadMode');if(b){b.classList.toggle('active',lsTerrainRoadMode);b.setAttribute('aria-pressed',String(lsTerrainRoadMode));b.innerHTML=lsTerrainRoadMode?'<i class="fa-solid fa-location-dot"></i> Modo ON':'<i class="fa-solid fa-location-crosshairs"></i> Modo OFF';}
-}
-function lsTerrainRoadToggle(force){
- if(!lsTerrainMesh){lsTerrainStatus('Gere um terreno antes de marcar uma estrada.');return;}
- lsTerrainRoadMode=typeof force==='boolean'?force:!lsTerrainRoadMode;
- if(lsTerrainRoadMode){lsTerrainToolName='road';lsTerrainStatus('Modo estrada ativo: toque no terreno para adicionar pontos.');}
- else lsTerrainStatus('Modo estrada desativado. Ferramentas normais liberadas.');
- lsTerrainRoadStatus();
-}
-function lsTerrainRoadEnsureMarkers(){
- if(!lsTerrainRoadMarkers){lsTerrainRoadMarkers=new THREE.Group();lsTerrainRoadMarkers.name='LS Road — pontos de marcação';scene.add(lsTerrainRoadMarkers);}
-}
-function lsTerrainRoadPointFromEvent(e){
- const rect=renderer.domElement.getBoundingClientRect(),v=new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-((e.clientY-rect.top)/rect.height)*2+1),rc=new THREE.Raycaster();
- rc.setFromCamera(v,activeCamera||camera);const hit=rc.intersectObject(lsTerrainMesh,false)[0];return hit?hit.point.clone():null;
-}
-function lsTerrainRoadAddPoint(p){
- const last=lsTerrainRoadPoints[lsTerrainRoadPoints.length-1];if(last&&last.distanceTo(p)<1.5){lsTerrainStatus('Ponto muito próximo do anterior.');return;}
- lsTerrainRoadPoints.push(p);lsTerrainRoadEnsureMarkers();
- const marker=new THREE.Mesh(new THREE.SphereGeometry(.72,14,10),new THREE.MeshBasicMaterial({color:0x35e5ff,depthTest:false}));
- marker.position.copy(p).add(new THREE.Vector3(0,.42,0));marker.renderOrder=999;marker.userData.lsRoadMarker=true;lsTerrainRoadMarkers.add(marker);
- if(lsTerrainRoadPreview){scene.remove(lsTerrainRoadPreview);lsTerrainRoadPreview.geometry.dispose();lsTerrainRoadPreview.material.dispose();lsTerrainRoadPreview=null;}
- if(lsTerrainRoadPoints.length>1){const curve=new THREE.CatmullRomCurve3(lsTerrainRoadPoints);const geo=new THREE.BufferGeometry().setFromPoints(curve.getPoints(Math.max(24,lsTerrainRoadPoints.length*12)));lsTerrainRoadPreview=new THREE.Line(geo,new THREE.LineBasicMaterial({color:0x35e5ff,depthTest:false,transparent:true,opacity:.9}));lsTerrainRoadPreview.renderOrder=998;scene.add(lsTerrainRoadPreview);}
- lsTerrainRoadStatus();lsTerrainStatus('Ponto '+lsTerrainRoadPoints.length+' marcado. Continue tocando no terreno.');
-}
-function lsTerrainRoadClear(){
- lsTerrainRoadPoints=[];if(lsTerrainRoadMarkers){scene.remove(lsTerrainRoadMarkers);lsTerrainRoadMarkers.traverse(o=>{o.geometry?.dispose();if(o.material)o.material.dispose();});lsTerrainRoadMarkers=null;}
- if(lsTerrainRoadPreview){scene.remove(lsTerrainRoadPreview);lsTerrainRoadPreview.geometry.dispose();lsTerrainRoadPreview.material.dispose();lsTerrainRoadPreview=null;}
- lsTerrainRoadStatus();lsTerrainStatus('Marcações da estrada limpas.');
-}
-function lsTerrainRoadStrip(points,width,offset){
- const curve=new THREE.CatmullRomCurve3(points,false,'centripetal'),steps=Math.max(48,points.length*18),verts=[],idx=[];
- for(let i=0;i<=steps;i++){const t=i/steps,p=curve.getPointAt(t),tan=curve.getTangentAt(t).setY(0).normalize(),side=new THREE.Vector3(-tan.z,0,tan.x),y=lsTerrainHeightAt(p.x,p.z)+offset;
- const l=p.clone().addScaledVector(side,width/2);const r=p.clone().addScaledVector(side,-width/2);
- verts.push(l.x,y,l.z,r.x,y,r.z);if(i<steps){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2);}
- }
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));g.setIndex(idx);g.computeVertexNormals();return g;
-}
-function lsTerrainRoadGenerate(){
- if(!lsTerrainMesh)return lsTerrainStatus('Gere um terreno primeiro.');
- if(lsTerrainRoadPoints.length<2)return lsTerrainStatus('Marque pelo menos 2 pontos para gerar a estrada.');
- const width=+(document.getElementById('ltRoadWidth')?.value||7),pts=lsTerrainRoadPoints.map(p=>new THREE.Vector3(p.x,lsTerrainHeightAt(p.x,p.z),p.z));
- const group=new THREE.Group();group.name='LS Terrain — Estrada por pontos';
- const shoulder=new THREE.Mesh(lsTerrainRoadStrip(pts,width+1.2,.12),new THREE.MeshStandardMaterial({color:0x8b806b,roughness:1,side:THREE.DoubleSide}));
- shoulder.name='Acostamento';shoulder.receiveShadow=true;group.add(shoulder);
- const asphalt=new THREE.Mesh(lsTerrainRoadStrip(pts,width,.2),new THREE.MeshStandardMaterial({color:0x343a40,roughness:.96,metalness:.01,side:THREE.DoubleSide}));
- asphalt.name='Pista asfaltada';asphalt.receiveShadow=true;asphalt.castShadow=false;group.add(asphalt);
- group.userData.lsTerrainExtra=true;group.userData.lsRoadPoints=pts.map(p=>({x:p.x,y:p.y,z:p.z}));group.userData.lsRoadWidth=width;
- scene.add(group);lsTerrainExtras.push(group);if(typeof updateOutliner==='function')updateOutliner();if(typeof commit==='function')commit();
- lsTerrainRoadClear();lsTerrainRoadToggle(false);lsTerrainStatus('Estrada criada com '+pts.length+' pontos · largura '+width+' m.'); 
-}
-function lsTerrainRoadCaptureDown(e){
- if(!lsTerrainRoadMode||e.target!==renderer?.domElement)return;
- e.preventDefault();e.stopImmediatePropagation();
-}
-function lsTerrainRoadCaptureUp(e){
- if(!lsTerrainRoadMode||e.target!==renderer?.domElement)return;
- e.preventDefault();e.stopImmediatePropagation();if(!lsTerrainMesh)return;
- const p=lsTerrainRoadPointFromEvent(e);if(p)lsTerrainRoadAddPoint(p);else lsTerrainStatus('Toque em uma área do terreno para marcar o ponto.');
-}
-window.addEventListener('load',()=>{setTimeout(()=>{
- if(renderer?.domElement){renderer.domElement.addEventListener('pointerdown',lsTerrainRoadCaptureDown,true);renderer.domElement.addEventListener('pointerup',lsTerrainRoadCaptureUp,true);}
- lsTerrainRoadStatus();
-},250);});
+/* LS ROAD STUDIO 2.0 */
+let lsRoadPoints=[],lsRoadMode='add',lsRoadSelected=-1,lsRoadDrag=-1,lsRoadPreview=null,lsRoadMarkers=[],lsRoadEditing='',lsRoadExisting='',lsRoadRecords=new Map(),lsRoadSeq=0;
+const lsRoadProfiles={urban:[7,1.5,'asphalt','#34383d'],avenue:[14,2.5,'asphalt','#34383d'],highway:[18,3,'asphalt','#30343a'],rural:[5,1,'dirt','#806746'],gravel:[6,1,'gravel','#77736a'],cobble:[6,.8,'cobble','#777b7d'],race:[12,1,'race','#292d32'],industrial:[10,2,'concrete','#55595c']};
+function lsRoadE(id){return document.getElementById(id)}
+function lsRoadStudioToggle(force){const p=lsRoadE('lsRoadStudio'),on=typeof force==='boolean'?force:!p.classList.contains('open');p.classList.toggle('open',on);p.setAttribute('aria-hidden',String(!on));lsRoadE('btnRoadStudio')?.classList.toggle('active',on);if(on)lsRoadRefresh();}
+function lsRoadSay(t){const e=lsRoadE('rsHelp');if(e)e.textContent=t;if(typeof lsTerrainStatus==='function')lsTerrainStatus(t)}
+function lsRoadSetMode(m){lsRoadMode=m;lsRoadE('rsModeAdd').classList.toggle('selected',m==='add');lsRoadE('rsModeEdit').classList.toggle('selected',m==='edit');lsRoadSay(m==='add'?'Toque no terreno para marcar o percurso.':'Arraste os pontos ciano para ajustar a curva.')}
+function lsRoadCurve(p){return new THREE.CatmullRomCurve3(p,false,'centripetal',Math.max(.01,+lsRoadE('rsCurve').value))}
+function lsRoadGround(x,z){return lsRoadE('rsConform').checked&&lsTerrainMesh?lsTerrainHeightAt(x,z):0}
+function lsRoadRay(e){if(!renderer?.domElement)return null;const r=renderer.domElement.getBoundingClientRect(),v=new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),ray=new THREE.Raycaster();ray.setFromCamera(v,activeCamera||camera);return lsTerrainMesh?ray.intersectObject(lsTerrainMesh,false)[0]?.point.clone():null}
+function lsRoadClearVisual(){if(lsRoadPreview){scene.remove(lsRoadPreview);lsRoadPreview.geometry.dispose();lsRoadPreview.material.dispose();lsRoadPreview=null}lsRoadMarkers.forEach(m=>{scene.remove(m);m.geometry.dispose();m.material.dispose()});lsRoadMarkers=[]}
+function lsRoadRender(){lsRoadClearVisual();lsRoadPoints.forEach((p,i)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(i===lsRoadSelected?.9:.62,12,10),new THREE.MeshBasicMaterial({color:i===lsRoadSelected?0xffc857:0x29d9ff,depthTest:false}));m.position.copy(p).add(new THREE.Vector3(0,.65,0));m.renderOrder=999;m.userData.roadPoint=i;scene.add(m);lsRoadMarkers.push(m)});if(lsRoadPoints.length>1){const g=new THREE.BufferGeometry().setFromPoints(lsRoadCurve(lsRoadPoints).getPoints(Math.max(40,lsRoadPoints.length*20)));lsRoadPreview=new THREE.Line(g,new THREE.LineBasicMaterial({color:0x39dfff,depthTest:false}));lsRoadPreview.renderOrder=998;scene.add(lsRoadPreview)}const box=lsRoadE('rsPointList');box.innerHTML='';if(!lsRoadPoints.length){box.innerHTML='<div class="rs-status">Nenhum ponto marcado.</div>';return}lsRoadPoints.forEach((p,i)=>{const row=document.createElement('div');row.className='rs-point';const label=document.createElement('span');label.textContent='Ponto '+(i+1)+' · '+p.x.toFixed(1)+', '+p.z.toFixed(1);const sel=document.createElement('button');sel.textContent='Selecionar';sel.onclick=()=>{lsRoadSelected=i;lsRoadRender()};const wid=document.createElement('button');wid.textContent=(p.userData?.width||'Padrão')+' m';wid.onclick=()=>{const v=prompt('Largura deste ponto (m):',p.userData?.width||lsRoadE('rsWidth').value);if(v!==null){p.userData=p.userData||{};p.userData.width=Math.max(2,Math.min(40,+v||7));lsRoadSelected=i;lsRoadRender()}};row.append(label,sel,wid);box.append(row)})}
+function lsRoadAddPoint(p){if(lsRoadPoints.length&&lsRoadPoints.at(-1).distanceTo(p)<1)return;lsRoadPoints.push(p.clone());lsRoadSelected=lsRoadPoints.length-1;lsRoadRender();lsRoadSay('Ponto '+lsRoadPoints.length+' marcado. Continue tocando ou altere para Editar pontos.')}
+function lsRoadClearPoints(){lsRoadPoints=[];lsRoadSelected=-1;lsRoadEditing='';lsRoadRender();lsRoadSay('Percurso limpo.')}
+function lsRoadUndoPoint(){lsRoadPoints.pop();lsRoadSelected=Math.min(lsRoadSelected,lsRoadPoints.length-1);lsRoadRender()}
+function lsRoadDeletePoint(){if(lsRoadSelected<0)return lsRoadSay('Selecione um ponto na lista.');lsRoadPoints.splice(lsRoadSelected,1);lsRoadSelected=Math.min(lsRoadSelected,lsRoadPoints.length-1);lsRoadRender()}
+function lsRoadInsertPoint(){if(lsRoadPoints.length<2)return lsRoadSay('Marque pelo menos dois pontos.');const i=Math.max(0,Math.min(lsRoadPoints.length-2,lsRoadSelected<0?lsRoadPoints.length-2:lsRoadSelected)),p=lsRoadPoints[i].clone().lerp(lsRoadPoints[i+1],.5);lsRoadPoints.splice(i+1,0,p);lsRoadSelected=i+1;lsRoadRender()}
+function lsRoadRefresh(){const s=lsRoadE('rsExisting');if(!s)return;const keep=s.value;s.innerHTML='<option value="">Nova estrada</option>';lsRoadRecords.forEach((r,id)=>{const o=document.createElement('option');o.value=id;o.textContent=r.name;s.append(o)});if(lsRoadRecords.has(keep))s.value=keep}
+function lsRoadSettings(){return {type:rsType.value,width:+rsWidth.value,shoulder:+rsShoulder.value,walk:+rsWalk.value,curb:+rsCurb.value,lift:+rsLift.value,conform:rsConform.checked,variable:rsVariable.checked,sidewalk:rsSidewalk.checked,surface:rsSurface.value,color:rsColor.value,rough:+rsRough.value,mark:rsMarkings.checked,center:rsCenter.checked,edges:rsEdges.checked,cross:rsCross.checked}}
+function lsRoadWidthFn(p,d){return t=>{if(!d.variable)return d.width;const n=p.length-1,k=Math.min(n-1,Math.floor(t*n)),f=t*n-k;return THREE.MathUtils.lerp(p[k]?.userData?.width||d.width,p[k+1]?.userData?.width||d.width,f)}}
+function lsRoadRibbon(p,widthFn,offset,sideShift=0){const curve=lsRoadCurve(p),steps=Math.max(64,p.length*24),v=[],uv=[],ix=[];for(let i=0;i<=steps;i++){const t=i/steps,c=curve.getPointAt(t),tan=curve.getTangentAt(t).setY(0).normalize(),side=new THREE.Vector3(-tan.z,0,tan.x),w=widthFn(t),center=c.clone().addScaledVector(side,sideShift),y=lsRoadGround(c.x,c.z)+offset;const l=center.clone().addScaledVector(side,w/2),r=center.clone().addScaledVector(side,-w/2);v.push(l.x,y,l.z,r.x,y,r.z);uv.push(0,t*steps/12,1,t*steps/12);if(i<steps){const a=i*2;ix.push(a,a+1,a+2,a+1,a+3,a+2)}}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();return g}
+function lsRoadMat(d){const c=new THREE.Color(d.color);if(d.surface==='dirt')c.set('#806746');if(d.surface==='gravel')c.set('#77736a');if(d.surface==='cobble')c.set('#73777a');if(d.surface==='concrete')c.set('#777b7e');if(d.surface==='race')c.set('#292d32');return new THREE.MeshStandardMaterial({color:c,roughness:d.rough,metalness:d.surface==='asphalt'?.025:0,side:THREE.DoubleSide})}
+function lsRoadRegister(mesh,id,role,meta){mesh.userData.lsRoadStudio=true;mesh.userData.lsRoadId=id;mesh.userData.lsRoadRole=role;mesh.userData.lsRoadData=meta;mesh.userData.lsTerrainExtra=true;scene.add(mesh);sceneMeshes.push(mesh);if(Array.isArray(lsTerrainExtras))lsTerrainExtras.push(mesh);return mesh}
+function lsRoadRibbonMesh(id,name,role,p,w,offset,shift,material,meta){const m=new THREE.Mesh(lsRoadRibbon(p,w,offset,shift),material);m.name=name;m.receiveShadow=true;return lsRoadRegister(m,id,role,meta)}
+function lsRoadBuild(id,name,p,d){const width=lsRoadWidthFn(p,d),meta={name,points:p.map((v,i)=>({x:v.x,y:v.y,z:v.z,width:v.userData?.width||null})),settings:d};lsRoadRibbonMesh(id,name+' — acostamento','shoulder',p,t=>width(t)+2*d.shoulder,d.lift*.55,0,new THREE.MeshStandardMaterial({color:d.surface==='dirt'?0x806746:0x77766f,roughness:1,side:THREE.DoubleSide}),meta);lsRoadRibbonMesh(id,name+' — pista','surface',p,width,d.lift,0,lsRoadMat(d),meta);
+if(d.sidewalk){for(const sign of [-1,1]){const shift=sign*(d.width/2+d.walk/2),sw=lsRoadRibbonMesh(id,name+(sign<0?' — calçada esquerda':' — calçada direita'),'sidewalk',p,()=>d.walk,d.lift+d.curb+.03,shift,new THREE.MeshStandardMaterial({color:0x999b9b,roughness:.9,side:THREE.DoubleSide}),meta);const curb=lsRoadRibbonMesh(id,name+(sign<0?' — meio-fio esquerdo':' — meio-fio direito'),'curb',p,()=>.22,d.lift+d.curb/2,sign*(d.width/2),new THREE.MeshStandardMaterial({color:0xc4c5c2,roughness:.86,side:THREE.DoubleSide}),meta)}}
+if(d.mark){const curve=lsRoadCurve(p),steps=Math.max(50,p.length*22);function line(name,shift,color,dash){const v=[],ix=[];for(let i=0;i<=steps;i++){if(dash&&Math.floor(i/8)%2)continue;const t=i/steps,c=curve.getPointAt(t),tan=curve.getTangentAt(t).setY(0).normalize(),side=new THREE.Vector3(-tan.z,0,tan.x),q=c.clone().addScaledVector(side,shift),y=lsRoadGround(c.x,c.z)+d.lift+.04;v.push(q.x-.07,y,q.z,q.x+.07,y,q.z);if(i<steps-1){const a=v.length/3-2;ix.push(a,a+1,a+2,a+1,a+3,a+2)}}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setIndex(ix);g.computeVertexNormals();const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color,side:THREE.DoubleSide}));m.name=name;lsRoadRegister(m,id,'marking',meta)}if(d.center)line(name+' — faixa central',0,0xf3ce54,true);if(d.edges){line(name+' — faixa lateral E',-d.width/2+.3,0xf4f1e7,false);line(name+' — faixa lateral D',d.width/2-.3,0xf4f1e7,false)}}
+lsRoadRecords.set(id,{id,name,points:p.map(v=>{const q=v.clone();if(v.userData?.width)q.userData={width:v.userData.width};return q}),data:JSON.parse(JSON.stringify(d)),meta});lsRoadRefresh();if(typeof updateOutliner==='function')updateOutliner();if(typeof commit==='function')commit()}
+function lsRoadGenerate(){if(!lsTerrainMesh)return lsRoadSay('Gere um terreno no Terrain Lab antes de criar estradas.');if(lsRoadPoints.length<2)return lsRoadSay('Marque pelo menos dois pontos no terreno.');const id=lsRoadEditing||'lsroad_'+(++lsRoadSeq)+'_'+Date.now().toString(36),name=lsRoadEditing?(lsRoadRecords.get(lsRoadEditing)?.name||'Estrada'):'Estrada '+(lsRoadSeq+1);if(lsRoadEditing)lsRoadRemove(lsRoadEditing);const d=lsRoadSettings(),p=lsRoadPoints.map(v=>{const q=v.clone();q.y=d.conform?lsRoadGround(q.x,q.z):q.y;return q});lsRoadBuild(id,name,p,d);lsRoadEditing=id;lsRoadSay(name+' criada com '+p.length+' pontos.')}
+function lsRoadRemove(id){sceneMeshes.filter(m=>m.userData?.lsRoadId===id).slice().forEach(m=>{m.parent?.remove(m);sceneMeshes.splice(sceneMeshes.indexOf(m),1);if(Array.isArray(lsTerrainExtras)){const i=lsTerrainExtras.indexOf(m);if(i>=0)lsTerrainExtras.splice(i,1)}m.geometry?.dispose();m.material?.dispose()});lsRoadRecords.delete(id);if(typeof updateOutliner==='function')updateOutliner()}
+function lsRoadUpdate(){if(!lsRoadEditing)return lsRoadGenerate();if(lsRoadPoints.length<2)return lsRoadSay('A estrada precisa de pelo menos dois pontos.');const id=lsRoadEditing,name=lsRoadRecords.get(id)?.name||'Estrada';lsRoadRemove(id);const d=lsRoadSettings(),p=lsRoadPoints.map(v=>new THREE.Vector3(v.x,d.conform?lsRoadGround(v.x,v.z):v.y,v.z));lsRoadBuild(id,name,p,d);lsRoadSay(name+' atualizada.')}
+function lsRoadLoad(){const id=rsExisting.value,r=lsRoadRecords.get(id);if(!r)return lsRoadSay('Selecione uma estrada existente criada nesta sessão.');lsRoadEditing=id;lsRoadPoints=r.points.map(v=>v.clone());const d=r.data;Object.entries({rsType:d.type,rsWidth:d.width,rsShoulder:d.shoulder,rsWalk:d.walk,rsCurb:d.curb,rsLift:d.lift,rsSurface:d.surface,rsColor:d.color,rsRough:d.rough}).forEach(([k,v])=>lsRoadE(k).value=v);Object.entries({rsConform:d.conform,rsVariable:d.variable,rsSidewalk:d.sidewalk,rsMarkings:d.mark,rsCenter:d.center,rsEdges:d.edges,rsCross:d.cross}).forEach(([k,v])=>lsRoadE(k).checked=v);lsRoadSelected=-1;lsRoadRender();lsRoadSay('Estrada carregada. Ajuste pontos e propriedades e clique Atualizar estrada.')}
+function lsRoadDuplicate(){if(!lsRoadPoints.length)return lsRoadSay('Carregue ou desenhe um percurso primeiro.');lsRoadEditing='';lsRoadPoints=lsRoadPoints.map(p=>p.clone().add(new THREE.Vector3(3,0,3)));lsRoadRender();lsRoadSay('Cópia do caminho preparada. Clique Gerar estrada.')}
+function lsRoadTypeChanged(){const p=lsRoadProfiles[rsType.value];rsWidth.value=p[0];rsWidthVal.textContent=p[0]+' m';rsShoulder.value=p[1];rsShoulderVal.textContent=p[1]+' m';rsSurface.value=p[2];rsColor.value=p[3]}
+function lsRoadJunction(kind){if(lsRoadPoints.length<2)return lsRoadSay('Desenhe pelo menos dois pontos primeiro.');const c=lsRoadCurve(lsRoadPoints).getPointAt(.5),id='junction_'+Date.now(),r=kind==='round'?+rsRound.value:Math.max(4,+rsWidth.value*.8),geo=new THREE.CircleGeometry(r,kind==='round'?64:4);geo.rotateX(-Math.PI/2);const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0x34383d,roughness:.95,side:THREE.DoubleSide}));m.position.set(c.x,lsRoadGround(c.x,c.z)+.2,c.z);m.name=kind==='round'?'Rotatória':'Área de cruzamento';lsRoadRegister(m,id,'junction',{kind,radius:r,center:{x:c.x,y:c.y,z:c.z}});if(kind==='round'){const island=new THREE.Mesh(new THREE.CircleGeometry(r*.55,48),new THREE.MeshStandardMaterial({color:0x527c42,side:THREE.DoubleSide}));island.geometry.rotateX(-Math.PI/2);island.position.set(c.x,lsRoadGround(c.x,c.z)+.24,c.z);island.name='Ilha central da rotatória';lsRoadRegister(island,id,'island',{kind,radius:r})}if(typeof commit==='function')commit();lsRoadSay(kind==='round'?'Rotatória criada no centro do percurso.':'Área de cruzamento criada no centro do percurso.')}
+function lsRoadCaptureDown(e){if(!lsRoadE('lsRoadStudio')?.classList.contains('open')||e.target!==renderer?.domElement)return;if(lsRoadMode==='add'){e.preventDefault();e.stopImmediatePropagation()}else if(lsRoadMode==='edit'&&lsRoadPoints.length){const r=renderer.domElement.getBoundingClientRect(),v=new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),ray=new THREE.Raycaster();ray.setFromCamera(v,activeCamera||camera);const hit=ray.intersectObjects(lsRoadMarkers)[0];if(hit){lsRoadDrag=hit.object.userData.roadPoint;lsRoadSelected=lsRoadDrag;lsRoadRender();e.preventDefault();e.stopImmediatePropagation()}}}
+function lsRoadCaptureMove(e){if(lsRoadDrag<0)return;const p=lsRoadRay(e);if(p){lsRoadPoints[lsRoadDrag].copy(p);lsRoadRender()}e.preventDefault();e.stopImmediatePropagation()}
+function lsRoadCaptureUp(e){if(lsRoadDrag>=0){lsRoadDrag=-1;if(typeof commit==='function')commit();return}if(!lsRoadE('lsRoadStudio')?.classList.contains('open')||lsRoadMode!=='add'||e.target!==renderer?.domElement)return;const p=lsRoadRay(e);if(p){e.preventDefault();e.stopImmediatePropagation();lsRoadAddPoint(p)}}
+window.addEventListener('load',()=>setTimeout(()=>{if(renderer?.domElement){renderer.domElement.addEventListener('pointerdown',lsRoadCaptureDown,true);renderer.domElement.addEventListener('pointermove',lsRoadCaptureMove,true);renderer.domElement.addEventListener('pointerup',lsRoadCaptureUp,true)}lsRoadRefresh()},350));
+
 </script>
 
+
+<div id="lsRoadStudio" aria-label="LS Road Studio" aria-hidden="true">
+ <div class="rs-head"><strong><i class="fa-solid fa-road"></i> LS ROAD STUDIO 2.0</strong><button class="rs-close" onclick="lsRoadStudioToggle(false)">×</button></div>
+ <div class="rs-body">
+ <section class="rs-card"><h4>① Percurso e edição</h4><div class="rs-grid"><button class="rs-btn selected" id="rsModeAdd" onclick="lsRoadSetMode('add')">＋ Adicionar pontos</button><button class="rs-btn" id="rsModeEdit" onclick="lsRoadSetMode('edit')">✥ Editar pontos</button></div><div class="rs-status" id="rsHelp">Gere um terreno, ative Adicionar pontos e toque no mapa. Em Editar, arraste os marcadores.</div><div class="rs-grid"><button class="rs-btn" onclick="lsRoadInsertPoint()">＋ Inserir ponto</button><button class="rs-btn danger" onclick="lsRoadDeletePoint()">− Excluir ponto</button></div><div class="rs-points" id="rsPointList"></div><label>Suavidade da curva <output id="rsCurveVal">0.50</output></label><input id="rsCurve" type="range" min="0" max="1" step=".05" value=".5" oninput="rsCurveVal.textContent=this.value"><div class="rs-grid"><button class="rs-btn" onclick="lsRoadUndoPoint()">↶ Desfazer</button><button class="rs-btn" onclick="lsRoadClearPoints()">Limpar percurso</button></div></section>
+ <section class="rs-card"><h4>② Tipo, largura e acostamento</h4><label>Tipo de estrada</label><select id="rsType" onchange="lsRoadTypeChanged()"><option value="urban">Rua urbana / residencial</option><option value="avenue">Avenida</option><option value="highway">Rodovia</option><option value="rural">Estrada rural</option><option value="gravel">Cascalho</option><option value="cobble">Paralelepípedo</option><option value="race">Pista de corrida</option><option value="industrial">Via industrial</option></select><label>Largura da pista <output id="rsWidthVal">7 m</output></label><input id="rsWidth" type="range" min="2.5" max="30" step=".5" value="7" oninput="rsWidthVal.textContent=this.value+' m'"><label>Acostamento <output id="rsShoulderVal">1.5 m</output></label><input id="rsShoulder" type="range" min="0" max="6" step=".25" value="1.5" oninput="rsShoulderVal.textContent=this.value+' m'"><label>Elevação <output id="rsLiftVal">0.18 m</output></label><input id="rsLift" type="range" min=".05" max=".6" step=".01" value=".18" oninput="rsLiftVal.textContent=this.value+' m'"><label class="rs-check"><input id="rsConform" type="checkbox" checked> Adaptar ao relevo</label><label class="rs-check"><input id="rsVariable" type="checkbox" checked> Largura variável por ponto</label><div class="rs-status">Na lista de pontos, use a largura individual para criar alargamentos e estreitamentos.</div></section>
+ <section class="rs-card"><h4>③ Calçadas e meio-fios</h4><label class="rs-check"><input id="rsSidewalk" type="checkbox" checked> Calçadas nos dois lados</label><label>Largura da calçada <output id="rsWalkVal">2 m</output></label><input id="rsWalk" type="range" min=".5" max="6" step=".25" value="2" oninput="rsWalkVal.textContent=this.value+' m'"><label>Altura do meio-fio <output id="rsCurbVal">0.18 m</output></label><input id="rsCurb" type="range" min=".05" max=".4" step=".01" value=".18" oninput="rsCurbVal.textContent=this.value+' m'"></section>
+ <section class="rs-card"><h4>④ Materiais e sinalização</h4><label>Material da pista</label><select id="rsSurface"><option value="asphalt">Asfalto PBR</option><option value="asphaltOld">Asfalto desgastado</option><option value="concrete">Concreto</option><option value="dirt">Terra compactada</option><option value="gravel">Cascalho</option><option value="cobble">Paralelepípedo</option><option value="race">Asfalto de corrida</option></select><label>Cor do pavimento</label><input id="rsColor" type="color" value="#34383d" style="width:100%;height:32px"><label>Rugosidade <output id="rsRoughVal">0.92</output></label><input id="rsRough" type="range" min=".2" max="1" step=".02" value=".92" oninput="rsRoughVal.textContent=this.value"><label class="rs-check"><input id="rsMarkings" type="checkbox" checked> Sinalização horizontal</label><label class="rs-check"><input id="rsCenter" type="checkbox" checked> Faixa central</label><label class="rs-check"><input id="rsEdges" type="checkbox" checked> Faixas laterais</label><label class="rs-check"><input id="rsCross" type="checkbox"> Faixa de pedestres nas extremidades</label></section>
+ <section class="rs-card"><h4>⑤ Cruzamentos e rotatórias</h4><div class="rs-grid"><button class="rs-btn" onclick="lsRoadJunction('cross')">＋ Cruzamento</button><button class="rs-btn" onclick="lsRoadJunction('round')">＋ Rotatória</button></div><label>Raio da rotatória <output id="rsRoundVal">9 m</output></label><input id="rsRound" type="range" min="3" max="24" step=".5" value="9" oninput="rsRoundVal.textContent=this.value+' m'"><div class="rs-status">O elemento será colocado no centro do caminho desenhado.</div></section>
+ <section class="rs-card"><h4>⑥ Salvar e editar estradas existentes</h4><select id="rsExisting" onchange="lsRoadExisting=this.value"><option value="">Nova estrada</option></select><div class="rs-grid"><button class="rs-btn" onclick="lsRoadLoad()">Carregar para editar</button><button class="rs-btn" onclick="lsRoadDuplicate()">Duplicar percurso</button></div><div class="rs-status">A geometria gerada entra na cena e no histórico. Salve o projeto para guardar a estrada junto com o restante da cena.</div></section>
+ </div><div class="rs-foot"><button class="rs-btn" onclick="lsRoadUpdate()">↻ Atualizar estrada</button><button class="rs-btn primary" onclick="lsRoadGenerate()">✦ Gerar estrada</button></div>
+</div>
 </body>
 </html>
