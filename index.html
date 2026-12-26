@@ -4232,12 +4232,15 @@ window.addEventListener('load',()=>{const s=document.getElementById('ls3PrefabSt
 </script>
 
 <script id="ls3-distance-culling">
-let ls3DistanceCullActive=false;
-const ls3RendererRender=renderer.render.bind(renderer);
-renderer.render=function(sceneArg,cameraArg){
- if(ls3DistanceCullActive&&cameraArg){const limit=+(document.getElementById('ls3CullDistance')?.value||180),wp=new THREE.Vector3();sceneMeshes.forEach(m=>{if(!m||m.userData.isLSTerrain)return;if(m.userData.ls3DistanceBaseVisible===undefined)m.userData.ls3DistanceBaseVisible=m.visible;m.getWorldPosition(wp);m.visible=!!m.userData.ls3DistanceBaseVisible&&cameraArg.position.distanceTo(wp)<=limit;});}
- return ls3RendererRender(sceneArg,cameraArg);
-};
+let ls3DistanceCullActive=false,ls3RendererRender=null;
+window.addEventListener('load',()=>{
+ if(!renderer||!renderer.render)return;
+ ls3RendererRender=renderer.render.bind(renderer);
+ renderer.render=function(sceneArg,cameraArg){
+  if(ls3DistanceCullActive&&cameraArg){const limit=+(document.getElementById('ls3CullDistance')?.value||180),wp=new THREE.Vector3();sceneMeshes.forEach(m=>{if(!m||m.userData.isLSTerrain)return;if(m.userData.ls3DistanceBaseVisible===undefined)m.userData.ls3DistanceBaseVisible=m.visible;m.getWorldPosition(wp);m.visible=!!m.userData.ls3DistanceBaseVisible&&cameraArg.position.distanceTo(wp)<=limit;});}
+  return ls3RendererRender(sceneArg,cameraArg);
+ };
+});
 function ls3DistanceCullSet(enabled){ls3DistanceCullActive=!!enabled;if(!enabled)sceneMeshes.forEach(m=>{if(m.userData.ls3DistanceBaseVisible!==undefined){m.visible=m.userData.ls3DistanceBaseVisible;delete m.userData.ls3DistanceBaseVisible;}});toast(enabled?'Corte por distância ativado. Objetos distantes serão ocultados temporariamente.':'Visibilidade original dos objetos restaurada.');}
 const ls3ToggleMeshVisibilityBase=toggleMeshVisibility;
 toggleMeshVisibility=function(id,btn){if(!ls3DistanceCullActive)return ls3ToggleMeshVisibilityBase(id,btn);const m=sceneMeshes.find(x=>x.id===id);if(!m)return;m.userData.ls3DistanceBaseVisible=!(m.userData.ls3DistanceBaseVisible??m.visible);m.visible=m.userData.ls3DistanceBaseVisible;commit();btn.innerHTML=m.visible?'<i class="fa-solid fa-eye"></i>':'<i class="fa-solid fa-eye-slash" style="color:#ff6b77;"></i>';};
