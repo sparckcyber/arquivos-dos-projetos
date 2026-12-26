@@ -4026,7 +4026,7 @@ lsTerrainBrushDown=function(e){
   else if(tool==='paint'&&colorAttr){const old=new THREE.Color(colorAttr.getX(i),colorAttr.getY(i),colorAttr.getZ(i));old.lerp(paintColor,w*paintMix);colorAttr.setXYZ(i,old.r,old.g,old.b);colorAttr.needsUpdate=true;}
   changed=true;
  }
- if(changed){pos.needsUpdate=true;if(tool!=='paint'&&colorAttr)colorAttr.needsUpdate=true;geo.computeVertexNormals();geo.computeBoundingSphere();if(typeof commit==='function')commit();}
+ if(changed){pos.needsUpdate=true;if(tool!=='paint'&&colorAttr)colorAttr.needsUpdate=true;geo.computeVertexNormals();geo.computeBoundingSphere();if(typeof commitSoon==='function')commitSoon();else if(typeof commit==='function')commit();}
 };
 /* Road Studio: curvas Bézier cúbicas por trechos, preservando os pontos editáveis existentes. */
 class LS3BezierCurve extends THREE.Curve{
@@ -4084,5 +4084,26 @@ function ls3RefreshDiagnostics(){const info=renderer?.info,mem=info?.memory||{},
 window.addEventListener('load',()=>{if(renderer?.domElement){renderer.domElement.addEventListener('pointerdown',ls3ScatterPointer,true);}ls3RefreshLayerSelect();setTimeout(ls3RefreshDiagnostics,900);});
 </script>
 
+
+<script id="ls3-suite-integration">
+/* Drag contínuo no pincel do terreno, com commit agrupado para o Undo não ficar poluído. */
+if(renderer?.domElement){
+ renderer.domElement.addEventListener('pointermove',e=>{
+  if(!lsTerrainSculptPointer||!e.buttons)return;
+  e.preventDefault();e.stopImmediatePropagation();lsTerrainBrushDown(e);
+ },true);
+}
+/* A camada e o bloqueio também fazem parte do estado de Undo/Redo. */
+const ls3BaseSnapshot=snapshot;
+snapshot=function(){return ls3BaseSnapshot().map(o=>Object.assign(o,{lsLayer:o.m.userData.lsLayer||'Geral',locked:!!o.m.userData.locked}));};
+const ls3BaseSigOf=sigOf;
+sigOf=function(s){return ls3BaseSigOf(s)+'#'+s.map(o=>(o.lsLayer||'Geral')+':'+(o.locked?1:0)).join(';');};
+const ls3BaseRestore=restore;
+restore=function(i){ls3BaseRestore(i);hist[i].s.forEach(o=>{o.m.userData.lsLayer=o.lsLayer||'Geral';o.m.userData.locked=!!o.locked;});selectedMeshes=selectedMeshes.filter(m=>!m.userData.locked);refreshSelection();ls3RefreshLayerSelect();};
+const ls3BaseRefreshLayers=ls3RefreshLayerSelect;
+ls3RefreshLayerSelect=function(){if(Array.isArray(sceneMeshes))sceneMeshes.forEach(m=>{const n=m.userData.lsLayer||'Geral';if(!ls3SceneLayers.includes(n))ls3SceneLayers.push(n);if(ls3LayerVisibility[n]===undefined)ls3LayerVisibility[n]=true;});ls3BaseRefreshLayers();};
+const curveType=document.getElementById('ls3RoadCurveType');
+if(curveType)curveType.addEventListener('change',()=>{if(typeof lsRoadRender==='function')lsRoadRender();});
+</script>
 </body>
 </html>
