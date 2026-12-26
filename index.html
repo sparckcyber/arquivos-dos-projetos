@@ -4019,7 +4019,7 @@ window.addEventListener('load',()=>setTimeout(()=>{if(renderer?.domElement){rend
   </div>
   <div class="suite-card"><h4>OTIMIZAÇÃO DA CENA</h4>
    <label>Distância de referência <input id="ls3CullDistance" type="range" min="50" max="500" value="180"><span id="ls3CullDistanceVal">180 m</span></label>
-   <div class="suite-grid"><button class="suite-action" onclick="ls3SetFrustum(true)">Ativar frustum culling</button><button class="suite-action" onclick="ls3SetFrustum(false)">Restaurar visibilidade</button></div>
+   <div class="suite-grid"><button class="suite-action" onclick="ls3SetFrustum(true)">Frustum culling</button><button class="suite-action" onclick="ls3SetFrustum(false)">Desativar frustum</button><button class="suite-action primary" onclick="ls3DistanceCullSet(true)">LOD por distância</button><button class="suite-action" onclick="ls3DistanceCullSet(false)">Restaurar objetos</button></div>
    <div class="suite-note">Usa os limites geométricos da Three.js para evitar desenhar objetos fora da câmera. Não reduz a geometria original nem altera a exportação.</div>
   </div>
   <div class="suite-card"><h4>DIAGNÓSTICO DE DESEMPENHO</h4><button class="suite-action primary" onclick="ls3RefreshDiagnostics()">Atualizar estatísticas</button><div class="suite-stat" id="ls3SuiteStats">Aguardando leitura da cena…</div></div>
@@ -4173,6 +4173,18 @@ function ls3SpawnPrefab(){
 function ls3SetFrustum(enabled){sceneMeshes.forEach(m=>{if(m.geometry){m.frustumCulled=!!enabled;m.userData.ls3Frustum=!!enabled;}});toast(enabled?'Frustum culling ativado nas malhas.':'Frustum culling restaurado.');}
 const cullSlider=document.getElementById('ls3CullDistance');if(cullSlider)cullSlider.addEventListener('input',()=>document.getElementById('ls3CullDistanceVal').textContent=cullSlider.value+' m');
 window.addEventListener('load',()=>{const s=document.getElementById('ls3PrefabStatus');if(s)s.textContent=Object.keys(ls3PrefabStore).length+' prefab(s) disponíveis neste navegador.';});
+</script>
+
+<script id="ls3-distance-culling">
+let ls3DistanceCullActive=false;
+const ls3RendererRender=renderer.render.bind(renderer);
+renderer.render=function(sceneArg,cameraArg){
+ if(ls3DistanceCullActive&&cameraArg){const limit=+(document.getElementById('ls3CullDistance')?.value||180),wp=new THREE.Vector3();sceneMeshes.forEach(m=>{if(!m||m.userData.isLSTerrain)return;if(m.userData.ls3DistanceBaseVisible===undefined)m.userData.ls3DistanceBaseVisible=m.visible;m.getWorldPosition(wp);m.visible=!!m.userData.ls3DistanceBaseVisible&&cameraArg.position.distanceTo(wp)<=limit;});}
+ return ls3RendererRender(sceneArg,cameraArg);
+};
+function ls3DistanceCullSet(enabled){ls3DistanceCullActive=!!enabled;if(!enabled)sceneMeshes.forEach(m=>{if(m.userData.ls3DistanceBaseVisible!==undefined){m.visible=m.userData.ls3DistanceBaseVisible;delete m.userData.ls3DistanceBaseVisible;}});toast(enabled?'Corte por distância ativado. Objetos distantes serão ocultados temporariamente.':'Visibilidade original dos objetos restaurada.');}
+const ls3ToggleMeshVisibilityBase=toggleMeshVisibility;
+toggleMeshVisibility=function(id,btn){if(!ls3DistanceCullActive)return ls3ToggleMeshVisibilityBase(id,btn);const m=sceneMeshes.find(x=>x.id===id);if(!m)return;m.userData.ls3DistanceBaseVisible=!(m.userData.ls3DistanceBaseVisible??m.visible);m.visible=m.userData.ls3DistanceBaseVisible;commit();btn.innerHTML=m.visible?'<i class="fa-solid fa-eye"></i>':'<i class="fa-solid fa-eye-slash" style="color:#ff6b77;"></i>';};
 </script>
 </body>
 </html>
