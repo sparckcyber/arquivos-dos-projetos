@@ -2,8 +2,9 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>LS 3D Studio Online v18 — Collaborative 3D Workshop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#080d14"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="/ls-icon.svg" type="image/svg+xml">
+  <title>LS 3D Studio Online v21 — Collaborative 3D Workshop</title>
   
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
@@ -347,8 +348,182 @@ body.v14-presentation header,body.v14-presentation .left-tools,body.v14-presenta
 
 /* ===== v16 PRO OBJECT EDITING ===== */
 .v16-panel{position:absolute;left:12px;top:54px;width:min(340px,calc(100% - 24px));max-height:calc(100% - 66px);overflow:auto;z-index:160;background:rgba(12,17,25,.98);border:1px solid #38506c;border-radius:10px;padding:10px;box-shadow:0 16px 42px #000b;display:none;gap:8px}.v16-panel.open{display:flex;flex-direction:column}.v16-head{display:flex;align-items:center;justify-content:space-between;font-size:.8rem;font-weight:800;color:#fff}.v16-sec{background:#111a26;border:1px solid #263448;border-radius:7px;padding:8px;display:flex;flex-direction:column;gap:6px}.v16-sec strong{font-size:.68rem;color:var(--accent)}.v16-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.v16-grid button,.v16-row button{background:#202c3c;color:#fff;border:1px solid #34445a;border-radius:5px;padding:6px 5px;font-size:.64rem;font-weight:700;cursor:pointer}.v16-grid button:hover,.v16-row button:hover,.v16-grid button.on{border-color:var(--accent);color:var(--accent)}.v16-row{display:flex;gap:5px;flex-wrap:wrap}.v16-row button{flex:1;min-width:76px}.v16-field{display:flex;align-items:center;justify-content:space-between;color:#b9c8d8;font-size:.66rem}.v16-field input,.v16-field select{width:120px;background:#0a1018;color:#fff;border:1px solid #334258;border-radius:5px;padding:5px;font-size:.66rem}.v16-note{font-size:.61rem;color:var(--text-muted);line-height:1.35}
+
+/* ===== LS TERRAIN LAB v1 — módulo procedural nativo ===== */
+#lsTerrainPanel{position:fixed;z-index:10030;top:66px;left:12px;width:min(360px,calc(100vw - 24px));max-height:calc(100dvh - 82px);overflow:auto;background:#101923;border:1px solid #2c4355;border-radius:14px;padding:14px;color:#e8f2f8;box-shadow:0 18px 50px #0009;display:none;font:13px system-ui}
+#lsTerrainPanel.open{display:block}#lsTerrainPanel h3{font-size:16px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}#lsTerrainPanel .lt-row{display:flex;gap:8px;align-items:center;margin:8px 0}#lsTerrainPanel label{display:block;color:#a9bdca;font-size:11px;margin:8px 0 4px}#lsTerrainPanel input,#lsTerrainPanel select{width:100%;min-width:0;background:#0a1119;color:#eef;border:1px solid #344b5d;border-radius:7px;padding:8px}#lsTerrainPanel input[type=range]{padding:0;accent-color:#29d4ff}#lsTerrainPanel button{background:#1a2a38;color:#eaf7ff;border:1px solid #38566b;border-radius:8px;padding:9px;cursor:pointer}#lsTerrainPanel button.primary{background:#087da0;border-color:#22c8f0}#lsTerrainPanel button.active{outline:2px solid #29d4ff}#lsTerrainPanel .lt-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}#lsTerrainPanel .lt-note{color:#91a6b5;font-size:11px;line-height:1.45;margin-top:8px}#lsTerrainPanel .lt-close{background:transparent;border:0;font-size:20px;padding:2px 7px}
+@media(max-width:600px){#lsTerrainPanel{top:60px;left:6px;width:min(340px,calc(100vw - 12px));max-height:calc(100dvh - 70px)}}
+
+/* LS Terrain Lab v2 — painel adaptável e profissional */
+#lsTerrainPanel{top:max(58px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));width:min(390px,calc(100vw - 16px));max-height:calc(var(--app-h,100dvh) - 70px - env(safe-area-inset-bottom));padding:12px;border-radius:13px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#29d4ff #101923}
+#lsTerrainPanel h3{position:sticky;top:-12px;z-index:3;background:#101923;padding:8px 0 10px;border-bottom:1px solid #263b4c}
+#lsTerrainPanel .lt-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:8px 0}
+#lsTerrainPanel .lt-tabs button{padding:8px 3px;font-size:11px}
+#lsTerrainPanel .lt-tabs button.active{background:#087da0;border-color:#29d4ff;color:white}
+#lsTerrainPanel .lt-tab-page{display:none;background:#0c141d;border:1px solid #263b4c;border-radius:9px;padding:9px;margin:8px 0}
+#lsTerrainPanel .lt-tab-page.active{display:block}
+#lsTerrainPanel .lt-section-title{font-weight:800;color:#29d4ff;font-size:12px;margin-bottom:8px}
+#lsTerrainPanel .lt-grid button{min-height:38px;font-size:11px;font-weight:700}
+#lsTerrainPanel button:active{transform:scale(.98)}
+#lsTerrainPanel .lt-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;padding-top:9px;border-top:1px solid #263b4c;color:#9eb4c3;font-size:10px}
+#lsTerrainPanel .lt-footer button{padding:6px 10px;font-size:10px}
+#lsTerrainPanel .lt-note{line-height:1.5}
+@media(max-width:600px){#lsTerrainPanel{top:max(54px,env(safe-area-inset-top));left:5px;width:min(370px,calc(100vw - 10px));max-height:calc(var(--app-h,100dvh) - 62px - env(safe-area-inset-bottom));padding:10px}#lsTerrainPanel .lt-grid button{min-height:42px}}
+html,body{overscroll-behavior:none}
+body{padding-bottom:env(safe-area-inset-bottom)}
+body:fullscreen{width:100vw;height:100vh}
+
+  
+/* Inspector Material Lab UI */
+#lsTerrainPanel .lt-grid button,#lsTerrainPanel .lt-tabs button{display:flex;align-items:center;justify-content:center;gap:7px;font-weight:750;letter-spacing:.1px;box-shadow:inset 0 1px #ffffff0a;transition:background .15s,border-color .15s,transform .15s}
+#lsTerrainPanel .lt-grid button:hover,#lsTerrainPanel .lt-tabs button:hover{background:#24445a;border-color:#29d4ff}
+#lsTerrainPanel button i{color:#48d9ff;font-size:13px}
+#lsTerrainPanel .lt-tabs button.active{background:linear-gradient(135deg,#087da0,#10506c);box-shadow:0 3px 12px #009bc533}
+#lsTerrainPanel .lt-footer button{display:flex;align-items:center;gap:6px}
+#inspectorPanel .mat-row select,#inspectorPanel .mat-row button{min-height:34px}
+#matWorkflow{max-width:170px}
+.texture-dropzone{border:1px dashed #3d718b!important;background:linear-gradient(135deg,#0c1a26,#122333)!important}
+#texRot,#texSX,#texSY,#texOX,#texOY{accent-color:#29d4ff}
+
+
+/* Texture quality controls */
+#texQuality,#texFilter,#texAniso{min-width:138px;max-width:180px;background:#101d29;color:#e7f5ff;border:1px solid #31536a;border-radius:7px;padding:7px}#texMipmaps{min-width:82px}#inspectorPanel .mat-row:has(#texQuality),#inspectorPanel .mat-row:has(#texFilter),#inspectorPanel .mat-row:has(#texAniso){padding:4px 0}
+
+#texResolution{min-width:170px;max-width:220px;background:#101d29;color:#e7f5ff;border:1px solid #31536a;border-radius:7px;padding:7px}
+#inspectorPanel .mat-row:has(#texResolution){padding:5px 0}
+
+/* LS ROAD STUDIO 2.0 */
+#btnRoadStudio{border-color:#276b85;background:linear-gradient(135deg,#12364a,#102332)}#btnRoadStudio.active{background:#00b9dc;color:#03141b;border-color:#53e5ff}
+#lsRoadStudio{position:absolute;z-index:175;top:54px;right:10px;bottom:10px;width:min(390px,calc(100vw - 20px));max-height:calc(100% - 64px);display:none;flex-direction:column;background:linear-gradient(160deg,#101e2b,#0a111a 72%);border:1px solid #2a526b;border-radius:15px;box-shadow:0 18px 55px #000b;color:#eaf6ff;overflow:hidden}
+#lsRoadStudio.open{display:flex}#lsRoadStudio .rs-head{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;background:linear-gradient(110deg,#12394d,#102231);border-bottom:1px solid #2c5369}
+#lsRoadStudio .rs-head strong{display:flex;align-items:center;gap:9px;font-size:14px}#lsRoadStudio .rs-head i{color:#55e3ff}#lsRoadStudio .rs-close{border:0;background:#ffffff12;color:#d9f3ff;border-radius:8px;width:32px;height:32px;font-size:20px}
+#lsRoadStudio .rs-body{overflow:auto;min-height:0;padding:12px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+#lsRoadStudio .rs-card{padding:11px;border:1px solid #263e50;background:#0c1721;border-radius:11px;display:flex;flex-direction:column;gap:8px}
+#lsRoadStudio .rs-card h4{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:#63dfff;display:flex;gap:7px}
+#lsRoadStudio label{font-size:11px;color:#b6c9d7;display:flex;justify-content:space-between;gap:8px;align-items:center}
+#lsRoadStudio label output{color:#61e0ff;font-weight:800}#lsRoadStudio select,#lsRoadStudio input[type=number]{width:100%;background:#101f2b;border:1px solid #345066;color:#f0f8ff;border-radius:7px;padding:8px;font-size:12px}
+#lsRoadStudio input[type=range]{width:100%;accent-color:#25c9f1}#lsRoadStudio .rs-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#lsRoadStudio button.rs-btn{min-height:38px;border:1px solid #34546a;background:linear-gradient(180deg,#1a3446,#142635);color:#eaf7ff;border-radius:8px;padding:8px;font-size:11px;font-weight:800}
+#lsRoadStudio button.rs-btn.primary{background:linear-gradient(135deg,#00c99a,#008c7d);border-color:#43edc4;color:#031a16}#lsRoadStudio button.rs-btn.danger{background:#38232b;border-color:#764451;color:#ffc3cc}#lsRoadStudio button.rs-btn.selected{background:#087d9c;border-color:#4bdfff}
+#lsRoadStudio .rs-status{font-size:10px;line-height:1.45;color:#a6bfd0;background:#102536;border-radius:8px;padding:9px}
+#lsRoadStudio .rs-points{display:flex;flex-direction:column;gap:5px;max-height:140px;overflow:auto}
+#lsRoadStudio .rs-point{display:grid;grid-template-columns:1fr auto auto;gap:5px;align-items:center;background:#101f2b;border:1px solid #263e50;border-radius:7px;padding:5px}
+#lsRoadStudio .rs-point button{border:0;border-radius:5px;background:#20384a;color:#dff7ff;padding:6px 8px;font-size:10px}
+#lsRoadStudio .rs-point span{font-size:10px;color:#d9edf8}#lsRoadStudio .rs-check{display:flex;align-items:center;gap:7px;font-size:11px;color:#c1d2df}#lsRoadStudio .rs-check input{accent-color:#20c9ee}
+#lsRoadStudio .rs-foot{padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#0c1721;border-top:1px solid #263e50;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:600px){#lsRoadStudio{top:50px;right:5px;bottom:5px;width:calc(100vw - 10px);max-height:calc(100% - 55px)}#lsRoadStudio .rs-body{padding:9px}}#ltRoadBuilder{display:none!important}
+
+/* LS Terrain sculpt interaction lock */
+#lsTerrainPanel .lt-sculpt-mode{display:flex;flex-direction:column;gap:6px;margin:10px 0;padding:9px;border:1px solid #34566b;border-radius:9px;background:#0b1721}#lsTerrainPanel .lt-sculpt-toggle{width:100%;font-weight:800;background:#203445;border:1px solid #4b6578;color:#eaf7ff}#lsTerrainPanel .lt-sculpt-toggle.active{background:#087e70;border-color:#38e0bd;color:#fff}#lsTerrainPanel #ltSculptState{font-size:10px;color:#9eb6c5;text-align:center;letter-spacing:.4px}
 </style>
-</head>
+<style>
+/* ===== LS_INTERFACE_3_0 — workspace, docks e controles ===== */
+:root{--ls-ui-radius:9px;--ls-ui-shadow:0 12px 34px rgba(0,0,0,.34)}
+#ls3WorkspaceBar{position:absolute;top:9px;left:50%;transform:translateX(-50%);z-index:75;display:flex;align-items:center;gap:5px;padding:5px;background:rgba(13,18,27,.94);border:1px solid #2a394c;border-radius:11px;box-shadow:var(--ls-ui-shadow);max-width:calc(100% - 130px);overflow-x:auto;scrollbar-width:none;backdrop-filter:blur(12px)}
+#ls3WorkspaceBar::-webkit-scrollbar{display:none}
+.ls3-ui-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:32px;padding:7px 10px;border:1px solid #29384b;border-radius:7px;background:#172231;color:#dbe7f5;font-size:11px;font-weight:750;white-space:nowrap;cursor:pointer;transition:.16s}
+.ls3-ui-btn:hover{border-color:var(--accent);color:#fff;background:#203247}
+.ls3-ui-btn[aria-pressed=true],.ls3-ui-btn.active{background:var(--accent);border-color:var(--accent);color:#061018}
+.ls3-ui-btn i{font-size:12px}
+.ls3-ui-sep{width:1px;height:22px;background:#344255;flex:0 0 1px}
+#ls3WorkspaceBar .ls3-layout-label{color:#91a3b8;font-size:10px;font-weight:800;padding:0 4px}
+#ls3StatusDock{position:absolute;z-index:70;left:50%;bottom:8px;transform:translateX(-50%);display:flex;gap:12px;align-items:center;max-width:calc(100% - 20px);overflow:auto;white-space:nowrap;padding:6px 11px;border:1px solid #2a394c;border-radius:9px;background:rgba(10,15,22,.9);backdrop-filter:blur(10px);font-size:10px;color:#a9b9ca;box-shadow:var(--ls-ui-shadow);pointer-events:none}
+#ls3StatusDock b{color:#eaf5ff;font-variant-numeric:tabular-nums}
+#ls3OutlinerTools{display:flex;gap:5px;padding:7px 8px;border-bottom:1px solid var(--border-color);background:#101720;flex-wrap:wrap}
+#ls3OutlinerSearch{min-width:0;flex:1;background:#080d14;border:1px solid #2a394c;border-radius:6px;color:#fff;padding:7px 8px;font-size:11px;outline:none}
+#ls3OutlinerSearch:focus{border-color:var(--accent)}
+.ls3-mini-btn{width:29px;height:29px;display:grid;place-items:center;background:#1a2634;border:1px solid #2b3b50;color:#c6d6e8;border-radius:6px;cursor:pointer}
+.ls3-mini-btn:hover{color:var(--accent);border-color:var(--accent)}
+#outlinerDrawer,#outlinerDrawer.open,.outliner-drawer{transition:transform .2s,width .16s}
+#inspectorDrawer,#inspectorDrawer.open,.inspector-drawer{transition:transform .2s,width .16s}
+.ls3-resize-handle{position:absolute;top:0;bottom:0;width:6px;z-index:90;cursor:col-resize;touch-action:none;background:transparent}
+.ls3-resize-handle:hover,.ls3-resize-handle.dragging{background:rgba(0,210,255,.32)}
+.outliner-drawer .ls3-resize-handle{right:-2px}.inspector-drawer .ls3-resize-handle{left:-2px}
+.ls3-panel-collapsed .drawer-content,.ls3-panel-collapsed .parts-list,#outlinerDrawer.ls3-panel-collapsed #ls3OutlinerTools{display:none!important}
+.ls3-panel-collapsed{width:42px!important}
+.ls3-panel-collapsed .drawer-header{padding:0 5px;justify-content:center}
+.ls3-panel-collapsed .drawer-title{display:none}
+.ls3-panel-collapsed .close-icon-btn{font-size:15px}
+body[data-ls-layout="modelagem"] .face-panel{display:none}
+body[data-ls-layout="terrenos"] #lsTerrainPanel{width:min(390px,94vw)}
+body[data-ls-layout="materiais"] .inspector-drawer{width:min(350px,94vw)}
+body[data-ls-layout="iluminacao"] #lightPanel{display:flex}
+body[data-ls-layout="desenvolvimento"] #v14Panel{display:flex}
+body[data-ls-theme="midnight"]{--bg-dark:#05070c;--bg-header:#0b1019;--bg-panel:#101827;--accent:#8b9dff}
+body[data-ls-theme="graphite"]{--bg-dark:#151719;--bg-header:#202326;--bg-panel:#292e33;--accent:#61d6b4;--border-color:#3c454d}
+body[data-ls-theme="ocean"]{--bg-dark:#06131b;--bg-header:#0b202b;--bg-panel:#102a36;--accent:#36d9e8;--border-color:#214451}
+#ls3ThemeMenu{position:absolute;z-index:180;top:48px;right:12px;display:none;gap:5px;padding:8px;background:#101923;border:1px solid #304257;border-radius:9px;box-shadow:var(--ls-ui-shadow)}
+#ls3ThemeMenu.open{display:flex}
+#ls3WorkspaceBar button:focus-visible,#ls3ThemeMenu button:focus-visible,#ls3OutlinerTools button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:760px){#ls3WorkspaceBar{top:7px;max-width:calc(100% - 76px);left:50%;gap:3px;padding:4px}.ls3-ui-btn{min-height:34px;padding:7px 9px}.ls3-ui-btn .ls3-long{display:none}#ls3StatusDock{bottom:5px;gap:8px;font-size:9px}.inspector-drawer{width:min(82vw,320px)}.outliner-drawer{width:min(76vw,280px)}}
+@media(max-height:520px){#ls3WorkspaceBar{top:4px}.ls3-ui-btn{min-height:28px;padding:5px 8px}#ls3StatusDock{bottom:3px}}
+
+/* LS TERRAIN LAB — interface renovada e modo estrada por pontos */
+#lsTerrainPanel{background:linear-gradient(160deg,#111e2b 0%,#0b121b 100%);border:1px solid #31516a;box-shadow:0 22px 60px #000b,0 0 0 1px #29d4ff12;backdrop-filter:blur(16px)}
+#lsTerrainPanel h3{display:flex;align-items:center;gap:10px;font-size:16px;letter-spacing:.2px}
+#lsTerrainPanel h3>span{display:flex;align-items:center;gap:9px}
+#lsTerrainPanel h3>span i{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#12384b;color:#4bdcff}
+#lsTerrainPanel .lt-note{background:#0c1b28;border:1px solid #203b50;border-radius:9px;padding:9px 10px;color:#a9c1d1}
+#lsTerrainPanel label{font-size:11px;font-weight:750;letter-spacing:.25px;color:#b9ccdc;margin-top:11px}
+#lsTerrainPanel input:not([type=range]),#lsTerrainPanel select{min-height:37px;background:#09131e;border:1px solid #2a4358;border-radius:8px;color:#edf8ff}
+#lsTerrainPanel input:focus,#lsTerrainPanel select:focus{outline:2px solid #29d4ff55;border-color:#29d4ff}
+#lsTerrainPanel .lt-grid{gap:8px;margin-top:8px}
+#lsTerrainPanel .lt-grid button,#lsTerrainPanel .lt-tabs button{min-height:40px;border-radius:9px;background:linear-gradient(180deg,#1b3042,#142434);border:1px solid #2d4a60;color:#dcecf7;font-size:11px}
+#lsTerrainPanel .lt-grid button:hover{background:#20435a;border-color:#29d4ff}
+#lsTerrainPanel .lt-grid button.primary{background:linear-gradient(135deg,#087da0,#07516e);border-color:#35d5ff;color:white}
+#lsTerrainPanel .lt-advanced{margin-top:13px;padding-top:10px;border-top:1px solid #243d51}
+#lsTerrainPanel .lt-tabs button.active{background:linear-gradient(135deg,#087da0,#0d6688);border-color:#39d8ff;color:#fff}
+#lsTerrainPanel .lt-tab-page{background:#0b1722;border-color:#263f53;border-radius:11px;padding:11px}
+#lsTerrainPanel .lt-section-title{font-size:12px;letter-spacing:.35px;text-transform:uppercase}
+#lsTerrainPanel .lt-footer{position:sticky;bottom:-12px;background:#0c1722;padding:10px 0 calc(8px + env(safe-area-inset-bottom));border-top:1px solid #294256}
+#ltRoadBuilder{margin:12px 0;padding:12px;border:1px solid #27617a;border-radius:12px;background:linear-gradient(145deg,#102a3b,#0b1825);box-shadow:inset 0 1px #ffffff0b}
+#ltRoadBuilder .road-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#ltRoadBuilder .road-head strong{display:flex;align-items:center;gap:8px;color:#e9f8ff;font-size:12px}
+#ltRoadBuilder .road-head strong i{color:#43d9ff}
+#ltRoadBuilder .road-switch{min-height:34px;padding:7px 11px;border-radius:8px;font-weight:800;background:#26394a;border:1px solid #476176;color:#d6e5f0}
+#ltRoadBuilder .road-switch.active{background:#00b7df;color:#06131b;border-color:#55e4ff;box-shadow:0 0 16px #00b7df44}
+#ltRoadBuilder .road-meta{display:flex;justify-content:space-between;gap:8px;margin:9px 0;color:#a8c0d1;font-size:10px}
+#ltRoadBuilder .road-meta b{color:#5ee1ff;font-variant-numeric:tabular-nums}
+#ltRoadBuilder .road-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
+#ltRoadBuilder .road-actions button{min-height:40px;border-radius:8px;font-size:11px;font-weight:800}
+#ltRoadBuilder .road-actions .generate{background:linear-gradient(135deg,#00c98a,#009c75);color:#04150f;border-color:#35efb4}
+#ltRoadBuilder .road-actions .clear{background:#2a2028;border-color:#71404b;color:#ffb9c2}
+#ltRoadBuilder .road-hint{font-size:10px;line-height:1.45;color:#9db5c7;margin-top:9px}
+#ltRoadBuilder .road-width{display:flex;align-items:center;gap:10px;margin-top:8px}
+#ltRoadBuilder .road-width label{margin:0;white-space:nowrap}
+#ltRoadBuilder .road-width input{flex:1;min-width:0}
+#ltRoadBuilder .road-width b{min-width:35px;text-align:right;color:#63dcff;font-size:11px}
+@media(max-width:600px){#lsTerrainPanel{width:min(390px,calc(100vw - 10px));left:5px;padding:10px}#ltRoadBuilder{padding:10px}#lsTerrainPanel .lt-grid button{min-height:43px}}
+
+</style>
+
+<style id="ls3-suite-toolbar-fix">
+#ls3SuiteLaunch{position:relative!important;top:auto!important;right:auto!important;z-index:auto!important;box-shadow:none!important;margin:0!important}
+@media(max-width:760px){#ls3SuiteLaunch{top:auto!important;right:auto!important;padding:inherit!important}}
+</style>
+
+
+<style id="ls3-suite-complete-css">
+#ls3Suite .suite-tabs{grid-template-columns:repeat(4,minmax(0,1fr));}
+#ls3Suite .suite-component-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:260px;overflow:auto}
+#ls3Suite .suite-component{background:#0b1722;border:1px solid #2b435a;border-radius:7px;padding:8px;color:#d8e7f4;text-align:left;font-size:10px;min-width:0}
+#ls3Suite .suite-component.active{border-color:#29d4ff;background:#153044}
+#ls3Suite .suite-component small{display:block;color:#89a5ba;margin-top:3px;overflow-wrap:anywhere}
+#ls3Suite input[type=file]{width:100%;font-size:10px}
+#ls3Suite .suite-content{padding-bottom:28px}
+</style>
+<style id="ls3-permanent-library-css">
+#ls3Suite .ls3-library-toolbar{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+#ls3Suite .ls3-library-toolbar input{grid-column:1/-1}
+#ls3Suite .suite-component-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:45vh;overflow:auto;padding:2px}
+#ls3Suite .suite-component{position:relative;display:flex;flex-direction:column;gap:5px;background:#0b1722;border:1px solid #2b435a;border-radius:9px;padding:7px;color:#d8e7f4;text-align:left;font-size:10px;min-width:0;touch-action:pan-y}
+#ls3Suite .suite-component.active{border-color:#29d4ff;background:#153044}
+#ls3Suite .suite-component img,#ls3Suite .suite-thumb{width:100%;height:78px;object-fit:contain;border-radius:6px;background:radial-gradient(ellipse,#263f52,#0a1119)}
+#ls3Suite .suite-component small{color:#89a5ba;overflow-wrap:anywhere}
+#ls3Suite .suite-component .ls3-fav{position:absolute;right:9px;top:8px;border:0;border-radius:20px;background:#07111dcc;color:#ffd45b;padding:4px 7px;z-index:2}
+#ls3Suite .suite-component[draggable=true]{cursor:grab}
+#threeCanvas.ls3-drop-target{outline:2px dashed #29d4ff;outline-offset:-5px}
+</style><style id="ls3-library-touch-css">#ls3Suite .ls3-insert{border:1px solid #23718a;background:#123448;color:#bcefff;border-radius:6px;padding:7px 4px;font-size:10px;font-weight:800}#ls3Suite .ls3-insert:active{background:#29d4ff;color:#061018}</style></head>
 <body>
 
   <!-- ================= FAIXA SUPERIOR ================= -->
@@ -369,6 +544,11 @@ body.v14-presentation header,body.v14-presentation .left-tools,body.v14-presenta
       <button class="btn-action-top highlight" id="btnDeviceWorkspace" onclick="toggleDeviceWorkspace()" title="Abrir uma pasta do celular para trabalhar nela">
         <i class="fa-solid fa-folder-tree"></i> <span class="btn-label-hide">Pasta do aparelho</span>
       </button>
+
+      <button class="btn-action-top" id="btnLSFullscreen" onclick="lsRequestFullscreen()" title="Tela cheia"><i class="fa-solid fa-expand"></i><span class="btn-label-hide">Tela cheia</span></button>
+      <button class="btn-action-top" id="btnTerrainLab" onclick="lsTerrainToggle()" title="Criar e editar terrenos"><i class="fa-solid fa-mountain-sun"></i> <span class="btn-label-hide">Terreno</span></button>
+      <button class="btn-action-top" id="btnRoadStudio" onclick="lsRoadStudioToggle()" title="Abrir LS Road Studio"><i class="fa-solid fa-road"></i> <span class="btn-label-hide">Estradas</span></button>
+      <button class="btn-action-top" id="ls3SuiteLaunch" type="button" onclick="ls3SuiteToggle()" title="Abrir ferramentas avançadas"><i class="fa-solid fa-screwdriver-wrench"></i> <span class="btn-label-hide">Avançadas</span></button>
       <button class="btn-action-top" id="btnCollab" onclick="toggleCollabPanel()" title="Editar este projeto com outras pessoas"><i class="fa-solid fa-users"></i> Colaborar</button>
 
       <button class="btn-action-top" id="btnSpawnDropdown" onclick="toggleDropdown('primitivesDropdown')" title="Criar formas 3D">
@@ -603,6 +783,63 @@ body.v14-presentation header,body.v14-presentation .left-tools,body.v14-presenta
     <div class="v14-note" id="deviceWorkspaceLog">As alterações feitas na cena permanecem no editor; salve para gerar o arquivo do projeto.</div>
   </div>
 
+
+  <!-- LS TERRAIN LAB: painel nativo do editor -->
+  <section id="lsTerrainPanel" aria-label="LS Terrain Lab">
+    <h3><span><i class="fa-solid fa-mountain-sun"></i> LS Terrain Lab</span><button class="lt-close" onclick="lsTerrainToggle(false)" aria-label="Fechar">×</button></h3>
+    <div class="lt-note">Gerador procedural novo, integrado à cena principal. O terreno criado pode ser selecionado e exportado como qualquer malha do editor.</div>
+    <section id="ltRoadBuilder" aria-label="Construtor de estradas por pontos">
+      <div class="road-head"><strong><i class="fa-solid fa-road"></i> Construtor de estradas</strong><button id="ltRoadMode" class="road-switch" type="button" onclick="lsTerrainRoadToggle()" aria-pressed="false"><i class="fa-solid fa-location-crosshairs"></i> Modo OFF</button></div>
+      <div class="road-meta"><span>Pontos marcados</span><b id="ltRoadCount">0 pontos</b></div>
+      <div class="road-width"><label for="ltRoadWidth">Largura</label><input id="ltRoadWidth" type="range" min="2" max="18" step=".5" value="7" oninput="document.getElementById('ltRoadWidthVal').textContent=this.value+' m'"><b id="ltRoadWidthVal">7 m</b></div>
+      <div class="road-actions"><button class="generate" type="button" onclick="lsTerrainRoadGenerate()"><i class="fa-solid fa-wand-magic-sparkles"></i> Gerar estrada</button><button class="clear" type="button" onclick="lsTerrainRoadClear()"><i class="fa-solid fa-trash-can"></i> Limpar pontos</button></div>
+      <div class="road-hint">Ative o modo e toque em vários locais do terreno para marcar o percurso. Os pontos serão conectados automaticamente; gere a estrada quando terminar. Desative o modo para voltar a editar normalmente.</div>
+    </section>
+    <label for="ltSeed">Semente do mundo</label><div class="lt-row"><input id="ltSeed" value="NEW-WORLD-01"><button onclick="lsTerrainRandomSeed()">Aleatória</button></div>
+    <div class="lt-grid"><div><label for="ltSize">Tamanho (m)</label><input id="ltSize" type="number" min="20" max="1000" value="160"></div><div><label for="ltRes">Resolução</label><select id="ltRes"><option value="64">64 × 64</option><option value="96" selected>96 × 96</option><option value="128">128 × 128</option><option value="192">192 × 192</option><option value="256">256 × 256</option></select></div></div>
+    <label for="ltHeight">Altura máxima: <b id="ltHeightVal">28 m</b></label><input id="ltHeight" type="range" min="2" max="100" value="28" oninput="document.getElementById('ltHeightVal').textContent=this.value+' m'">
+    <label for="ltRough">Rugosidade: <b id="ltRoughVal">55%</b></label><input id="ltRough" type="range" min="0" max="100" value="55" oninput="document.getElementById('ltRoughVal').textContent=this.value+'%'">
+    <label for="ltBiome">Bioma e paleta</label><select id="ltBiome"><option value="tropical">Tropical brasileiro</option><option value="temperate">Temperado</option><option value="desert">Deserto</option><option value="snow">Neve / alpino</option><option value="volcanic">Vulcânico</option></select>
+    <div class="lt-grid" style="margin-top:10px"><button class="primary" onclick="lsTerrainGenerate()">✦ Gerar terreno</button><button onclick="lsTerrainRegenerate()">↻ Recriar com mesma semente</button></div>
+    <div class="lt-sculpt-mode"><button id="ltSculptToggle" class="lt-sculpt-toggle" type="button" onclick="lsTerrainSculptToggle()">✋ Ativar edição do terreno</button><span id="ltSculptState">DESATIVADO · câmera livre</span></div><label>Escultura no terreno</label><div class="lt-grid"><button data-lt-tool="raise" onclick="lsTerrainTool('raise')">＋ Elevar</button><button data-lt-tool="lower" onclick="lsTerrainTool('lower')">－ Baixar</button><button data-lt-tool="smooth" onclick="lsTerrainTool('smooth')">◉ Suavizar</button><button data-lt-tool="flatten" onclick="lsTerrainTool('flatten')">▬ Nivelar</button></div>
+    <label for="ltBrush">Força do pincel: <b id="ltBrushVal">5</b></label><input id="ltBrush" type="range" min="1" max="20" value="5" oninput="document.getElementById('ltBrushVal').textContent=this.value">
+    <div class="lt-grid" style="margin-top:10px"><button onclick="lsTerrainAddWater()">＋ Lago</button><button onclick="lsTerrainAddTrees()">＋ Vegetação</button><button onclick="lsTerrainClearExtras()">Limpar extras</button><button onclick="lsTerrainFocus()">Focar terreno</button></div>
+
+    <div class="lt-advanced">
+      <div class="lt-tabs"><button class="active" onclick="lsTerrainTab('world',this)">Mundo</button><button onclick="lsTerrainTab('hydro',this)">Água</button><button onclick="lsTerrainTab('detail',this)">Detalhes</button><button onclick="lsTerrainTab('export',this)">Dados</button></div>
+      <div class="lt-tab-page active" data-lt-page="world">
+        <div class="lt-section-title">Construção do mundo</div>
+        <div class="lt-grid"><button onclick="lsTerrainAddRoad()">＋ Estrada</button><button onclick="lsTerrainAddRiver()">＋ Rio</button><button onclick="lsTerrainAddCave()">＋ Caverna</button><button onclick="lsTerrainErode()">⌁ Erosão</button></div>
+        <label>Material do terreno</label><select id="ltMaterial" onchange="lsTerrainApplyMaterial()"><option value="natural">Natural fosco</option><option value="rock">Rocha</option><option value="wet">Solo úmido</option><option value="snow">Neve</option><option value="stylized">Estilizado</option></select>
+        <label>Brilho / rugosidade: <b id="ltMatVal">94%</b></label><input id="ltMatRough" type="range" min="10" max="100" value="94" oninput="document.getElementById('ltMatVal').textContent=this.value+'%';lsTerrainApplyMaterial()">
+        <label>Detalhe e distância</label><div class="lt-grid"><button onclick="lsTerrainOptimize()">Otimizar LOD</button><button onclick="lsTerrainRestoreLOD()">LOD completo</button></div>
+      </div>
+      <div class="lt-tab-page" data-lt-page="hydro">
+        <div class="lt-section-title">Sistema hídrico</div>
+        <div class="lt-grid"><button onclick="lsTerrainAddWater()">＋ Lago</button><button onclick="lsTerrainAddRiver()">＋ Rio sinuoso</button></div>
+        <label>Volume visual da água</label><input id="ltWaterLevel" type="range" min="-5" max="20" value="1" oninput="lsTerrainSetWaterLevel(this.value)">
+        <div class="lt-note">Rios e lagos são objetos independentes, editáveis e removíveis na cena.</div>
+      </div>
+      <div class="lt-tab-page" data-lt-page="detail">
+        <div class="lt-section-title">Vegetação e relevo</div>
+        <div class="lt-grid"><button onclick="lsTerrainAddTrees()">＋ Vegetação</button><button onclick="lsTerrainScatter()">Distribuir melhor</button><button onclick="lsTerrainClearExtras()">Limpar extras</button><button onclick="lsTerrainErode()">Erosão natural</button></div>
+        <label>Densidade da vegetação</label><input id="ltTreeDensity" type="range" min="50" max="1200" value="450">
+        <label style="display:flex;align-items:center;gap:8px;margin:8px 0;padding:9px 10px;border:1px solid #31566b;border-radius:9px;background:#102433;color:#dff7ff"><input id="ltLockCamera" type="checkbox" checked onchange="lsTerrainCameraLockChanged()" style="accent-color:#20c9ee;width:17px;height:17px"> Travar rotação da câmera enquanto esculpe</label><div class="lt-note">Ativado: o arraste do dedo modifica somente o terreno. A rotação da câmera é restaurada ao soltar a tela.</div><label>Raio de escultura</label><input id="ltBrush" type="range" min="1" max="20" value="5" oninput="document.getElementById('ltBrushVal').textContent=this.value">
+        <div class="lt-note">Use os pincéis Elevar, Baixar, Suavizar e Nivelar na aba principal. Arraste sobre o terreno para aplicar continuamente.</div>
+      </div>
+      <div class="lt-tab-page" data-lt-page="export">
+        <div class="lt-section-title">Heightmap e projeto</div>
+        <input id="ltHeightImport" type="file" accept="image/png,image/jpeg,image/webp" style="display:none" onchange="lsTerrainImportHeightmap(this)">
+        <div class="lt-grid"><button onclick="document.getElementById('ltHeightImport').click()">Importar heightmap</button><button onclick="lsTerrainExportHeightmap()">Exportar heightmap</button></div>
+        <button style="width:100%;margin-top:7px" onclick="lsTerrainExportData()">Exportar dados do terreno (JSON)</button>
+        <div class="lt-note">Heightmap em escala de cinza. Preto representa áreas baixas e branco áreas altas. A importação substitui o relevo atual, preservando as configurações de bioma.</div>
+      </div>
+    </div>
+    <div class="lt-footer"><span id="ltStats">Sem terreno carregado</span><button onclick="lsTerrainFocus()">Centralizar</button></div>
+
+    <div class="lt-note" id="ltStatus" role="status">Pronto. Gere um terreno para começar.</div>
+  </section>
+
   <!-- PALCO 3D -->
   <div class="viewport-container" id="viewport">
     <canvas id="threeCanvas"></canvas>
@@ -744,6 +981,35 @@ body.v14-presentation header,body.v14-presentation .left-tools,body.v14-presenta
             <span>Aspereza:</span>
             <input type="range" id="matRoughnessInput" min="0" max="1" step="0.05" value="0.5" oninput="changeMaterialRoughness(this.value)">
           </div>
+
+
+          <div class="sec-label" style="margin-top:12px;">Shader / fluxo de material</div>
+          <div class="mat-row"><span>Modelo:</span><select id="matWorkflow" class="coord-input" onchange="applyMaterialWorkflow(this.value)">
+            <option value="pbr">PBR Standard</option><option value="simple">Simple (leve)</option><option value="physical">PBR Physical</option><option value="phong">Phong</option><option value="lambert">Lambert</option><option value="toon">Toon</option><option value="unlit">Unlit</option>
+          </select></div>
+          <div class="mat-row"><span>Normal map:</span><button class="chip" onclick="document.getElementById('matNormalFile').click()"><i class="fa-solid fa-mountain"></i> Carregar</button><input id="matNormalFile" type="file" accept="image/*" hidden onchange="loadMaterialMap(this,'normal')"></div>
+          <div class="mat-row"><span>Roughness map:</span><button class="chip" onclick="document.getElementById('matRoughFile').click()"><i class="fa-solid fa-grip"></i> Carregar</button><input id="matRoughFile" type="file" accept="image/*" hidden onchange="loadMaterialMap(this,'roughness')"></div>
+          <div class="mat-row"><span>Metalness map:</span><button class="chip" onclick="document.getElementById('matMetalFile').click()"><i class="fa-solid fa-gem"></i> Carregar</button><input id="matMetalFile" type="file" accept="image/*" hidden onchange="loadMaterialMap(this,'metalness')"></div>
+          <div class="mat-row"><span>Ambient occlusion:</span><button class="chip" onclick="document.getElementById('matAOFile').click()"><i class="fa-solid fa-circle-half-stroke"></i> Carregar</button><input id="matAOFile" type="file" accept="image/*" hidden onchange="loadMaterialMap(this,'ao')"></div>
+          <div class="mat-row"><span>Emissão:</span><input type="range" id="matEmissionStrength" min="0" max="5" step="0.1" value="0" oninput="setMaterialEmission(this.value)"></div>
+          <div class="lt-note">PBR usa mapas separados para relevo, rugosidade, metal e oclusão. Simple e Unlit são opções mais leves.</div>
+
+
+          <div class="sec-label" style="margin-top:12px;">Qualidade da textura</div>
+          <div class="mat-row"><span>Predefinição:</span><select id="texQuality" class="coord-input" onchange="setTextureQuality(this.value)">
+            <option value="performance">Desempenho</option><option value="balanced" selected>Balanceada</option><option value="high">Alta</option><option value="ultra">Ultra</option><option value="pixel">Pixel art</option>
+          </select></div>
+          <div class="mat-row"><span>Resolução:</span><select id="texResolution" class="coord-input" onchange="setTextureResolution(this.value)">
+            <option value="256">256 px — Muito leve</option><option value="512">512 px — Leve</option><option value="1024" selected>1024 px — Padrão</option><option value="2048">2048 px — Alta</option><option value="4096">4096 px — Muito alta</option><option value="original">Original — Sem redução</option>
+          </select></div>
+          <div class="mat-row"><span>Filtro:</span><select id="texFilter" class="coord-input" onchange="setTextureFilter(this.value)">
+            <option value="linear">Suave (Linear)</option><option value="nearest">Nítido (Nearest)</option>
+          </select></div>
+          <div class="mat-row"><span>Anisotropia:</span><select id="texAniso" class="coord-input" onchange="setTextureAnisotropy(this.value)">
+            <option value="1">1x — Econômica</option><option value="2">2x</option><option value="4">4x</option><option value="8">8x</option><option value="16">16x — Máxima</option><option value="max">Máxima do dispositivo</option>
+          </select></div>
+          <div class="mat-row"><span>Mipmaps:</span><button class="chip on" id="texMipmaps" onclick="toggleTextureMipmaps()">Ligado</button></div>
+          <div class="lt-note">A qualidade afeta a nitidez, o filtragem em ângulos e o desempenho. Ultra usa mais memória de GPU; Pixel art preserva pixels sem suavização.</div>
 
           <div class="sec-label" style="margin-top:10px;">Ajustes da imagem</div>
           <div class="mat-row"><span>Tamanho X:</span><input type="range" id="texSX" min="0.1" max="5" step="0.05" value="1" oninput="texSet('sx', this.value)"></div>
@@ -1755,6 +2021,12 @@ body.v14-presentation header,body.v14-presentation .left-tools,body.v14-presenta
     }
     function closePanels() {
       document.querySelectorAll('.tool-panel, .dropdown-modal').forEach(e => { e.style.display = 'none'; });
+      // Fecha também os painéis da versão 14, controlados pela classe .open.
+      document.querySelectorAll('.v14-panel.open').forEach(e => e.classList.remove('open'));
+      ['btnCollab', 'btnDeviceWorkspace'].forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) btn.classList.remove('on');
+      });
     }
     function applyShadowFlags() {
       sceneMeshes.forEach(m => { m.castShadow = !m.userData.isEmpty; m.receiveShadow = !m.userData.isEmpty; });
@@ -3414,5 +3686,609 @@ async function collabCopyInvite(){if(!ls3dRoomCode)return toast('Entre ou crie u
 window.addEventListener('load',()=>{try{ls3dEnsureClient();ls3dCollabStatus('Pronto para colaborar');const room=new URLSearchParams(location.search).get('ls3droom');if(room){document.getElementById('collabRoomCode').value=room.toUpperCase();openCollabPanel();}}catch(e){console.warn(e);}});
 </script>
 
-</body>
+
+<script>
+/* ===== LS TERRAIN LAB v1 — geração procedural independente ===== */
+let lsTerrainMesh=null,lsTerrainToolName='raise',lsTerrainExtras=[],lsTerrainPointerBound=false;
+const lsTerrainState={seed:'NEW-WORLD-01',size:160,res:96,height:28,rough:.55,biome:'tropical'};
+function lsTerrainToggle(force){const p=document.getElementById('lsTerrainPanel');if(!p)return;const on=typeof force==='boolean'?force:!p.classList.contains('open');p.classList.toggle('open',on);const b=document.getElementById('btnTerrainLab');if(b)b.classList.toggle('on',on);if(on)lsTerrainBindBrush();else lsTerrainDisableBrush();}
+function lsTerrainStatus(t){const e=document.getElementById('ltStatus');if(e)e.textContent=t;}
+function lsTerrainRandomSeed(){document.getElementById('ltSeed').value='WORLD-'+Math.random().toString(36).slice(2,9).toUpperCase();}
+function lsTerrainHash(x,y,seed){let n=Math.imul(x|0,374761393)+Math.imul(y|0,668265263)+seed;n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967295;}
+function lsTerrainNoise(x,y,seed){const ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy);const a=lsTerrainHash(ix,iy,seed),b=lsTerrainHash(ix+1,iy,seed),c=lsTerrainHash(ix,iy+1,seed),d=lsTerrainHash(ix+1,iy+1,seed);return (a+(b-a)*u)+((c+(d-c)*u)-(a+(b-a)*u))*v;}
+function lsTerrainFbm(x,y,seed,rough){let sum=0,amp=.56,freq=1,norm=0;for(let o=0;o<6;o++){sum+=(lsTerrainNoise(x*freq,y*freq,seed+o*971)*2-1)*amp;norm+=amp;amp*=rough*.72+.22;freq*=2.03;}return sum/norm;}
+function lsTerrainPalette(h,biome){const palettes={tropical:[[.12,.25,.16],[.18,.38,.2],[.38,.42,.22],[.42,.34,.23],[.56,.55,.48]],temperate:[[.2,.3,.18],[.3,.43,.24],[.45,.42,.28],[.5,.48,.4],[.72,.72,.68]],desert:[[.42,.29,.14],[.58,.42,.22],[.7,.55,.32],[.78,.67,.46],[.86,.79,.62]],snow:[[.18,.28,.22],[.34,.42,.36],[.5,.54,.52],[.72,.75,.76],[.92,.95,.98]],volcanic:[[.12,.12,.12],[.24,.2,.18],[.35,.27,.22],[.48,.42,.37],[.7,.68,.63]]};const p=palettes[biome]||palettes.tropical;const t=Math.max(0,Math.min(.999,(h+1)*.5))*4,i=Math.floor(t),f=t-i;return p[i].map((v,k)=>v+(p[i+1][k]-v)*f);}
+function lsTerrainReadSettings(){lsTerrainState.seed=document.getElementById('ltSeed').value||'terrain';lsTerrainState.size=Math.max(20,Math.min(1000,+document.getElementById('ltSize').value||160));lsTerrainState.res=+document.getElementById('ltRes').value;lsTerrainState.height=+document.getElementById('ltHeight').value;lsTerrainState.rough=+document.getElementById('ltRough').value/100;lsTerrainState.biome=document.getElementById('ltBiome').value;}
+function lsTerrainGenerate(){if(!scene||!window.THREE){lsTerrainStatus('Cena 3D ainda não está pronta.');return;}lsTerrainReadSettings();if(lsTerrainMesh){scene.remove(lsTerrainMesh);lsTerrainMesh.geometry.dispose();lsTerrainMesh.material.dispose();const ix=sceneMeshes.indexOf(lsTerrainMesh);if(ix>=0)sceneMeshes.splice(ix,1);}lsTerrainClearExtras();const st=lsTerrainState,seed=Array.from(st.seed).reduce((a,c)=>Math.imul(a^c.charCodeAt(0),16777619)>>>0,2166136261),n=st.res,geo=new THREE.PlaneGeometry(st.size,st.size,n,n);geo.rotateX(-Math.PI/2);const pos=geo.attributes.position,colors=[];for(let i=0;i<pos.count;i++){const x=pos.getX(i),z=pos.getZ(i),nx=x/st.size,nz=z/st.size;const broad=lsTerrainFbm(nx*2.4+7,nz*2.4-3,seed,st.rough),detail=lsTerrainFbm(nx*9,nz*9,seed+41,st.rough);const ridge=1-Math.abs(lsTerrainFbm(nx*3.4+20,nz*3.4+20,seed+83,st.rough));const fall=Math.max(0,1-Math.pow(Math.max(Math.abs(nx),Math.abs(nz))*1.15,5));let h=(broad*.72+detail*.2+(ridge-.5)*.16)*fall;h=Math.max(-.16,h);pos.setY(i,h*st.height);const col=lsTerrainPalette(h,st.biome);colors.push(...col);}geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geo.computeVertexNormals();const mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.94,metalness:.02,side:THREE.DoubleSide});lsTerrainMesh=new THREE.Mesh(geo,mat);lsTerrainMesh.name='LS Terrain — '+st.biome;lsTerrainMesh.receiveShadow=true;lsTerrainMesh.castShadow=false;lsTerrainMesh.userData.isLSTerrain=true;scene.add(lsTerrainMesh);if(Array.isArray(sceneMeshes))sceneMeshes.push(lsTerrainMesh);if(typeof updateOutliner==='function')updateOutliner();if(typeof commit==='function')commit();lsTerrainFocus();lsTerrainStatus('Terreno criado: '+n+' × '+n+' vértices · '+st.size+' m · '+st.biome+'.');}
+function lsTerrainRegenerate(){lsTerrainGenerate();}
+function lsTerrainFocus(){if(!lsTerrainMesh)return;const box=new THREE.Box3().setFromObject(lsTerrainMesh),center=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3()).length();if(orbitControls){orbitControls.target.copy(center);camera.position.set(center.x+size*.55,center.y+size*.45,center.z+size*.65);orbitControls.update();}else if(camera){camera.position.set(center.x+size*.55,center.y+size*.45,center.z+size*.65);camera.lookAt(center);}}
+let lsTerrainSculptEnabled=false,lsTerrainSculptPointer=false,lsTerrainOrbitWasEnabled=true;
+function lsTerrainSculptToggle(force){lsTerrainSculptEnabled=typeof force==='boolean'?force:!lsTerrainSculptEnabled;const b=document.getElementById('ltSculptToggle'),st=document.getElementById('ltSculptState');if(b){b.classList.toggle('active',lsTerrainSculptEnabled);b.textContent=lsTerrainSculptEnabled?'✓ Edição do terreno ativada':'✋ Ativar edição do terreno';}if(st)st.textContent=lsTerrainSculptEnabled?'ATIVADO · câmera bloqueada durante a edição':'DESATIVADO · câmera livre';if(!lsTerrainSculptEnabled){lsTerrainSculptPointer=false;if(orbitControls)orbitControls.enabled=lsTerrainOrbitWasEnabled;}lsTerrainStatus(lsTerrainSculptEnabled?'Modo de edição ativo. A câmera não vai girar ao usar os pincéis. Desative o botão para navegar.':'Modo de edição desativado. A câmera está livre novamente.');}
+function lsTerrainTool(t){lsTerrainToolName=t;document.querySelectorAll('[data-lt-tool]').forEach(b=>b.classList.toggle('active',b.dataset.ltTool===t));lsTerrainStatus('Pincel '+t+' selecionado. Ative “Edição do terreno” para usar o pincel sem mover a câmera.');}
+function lsTerrainBindBrush(){if(lsTerrainPointerBound||!renderer||!renderer.domElement)return;renderer.domElement.addEventListener('pointerdown',lsTerrainBrushCapture,true);renderer.domElement.addEventListener('pointerup',lsTerrainBrushRelease,true);renderer.domElement.addEventListener('pointercancel',lsTerrainBrushRelease,true);lsTerrainPointerBound=true;}
+function lsTerrainDisableBrush(){if(lsTerrainPointerBound&&renderer&&renderer.domElement){renderer.domElement.removeEventListener('pointerdown',lsTerrainBrushCapture,true);renderer.domElement.removeEventListener('pointerup',lsTerrainBrushRelease,true);renderer.domElement.removeEventListener('pointercancel',lsTerrainBrushRelease,true);lsTerrainPointerBound=false;}lsTerrainSculptPointer=false;if(orbitControls)orbitControls.enabled=lsTerrainOrbitWasEnabled;}
+function lsTerrainBrushCapture(e){if(!lsTerrainSculptEnabled||!lsTerrainMesh||!document.getElementById('lsTerrainPanel').classList.contains('open'))return;const rect=renderer.domElement.getBoundingClientRect(),mouse=new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-((e.clientY-rect.top)/rect.height)*2+1),ray=new THREE.Raycaster();ray.setFromCamera(mouse,activeCamera||camera);if(!ray.intersectObject(lsTerrainMesh).length)return;e.preventDefault();e.stopImmediatePropagation();lsTerrainSculptPointer=true;lsTerrainOrbitWasEnabled=orbitControls?orbitControls.enabled:true;if(orbitControls)orbitControls.enabled=false;lsTerrainBrushDown(e);}
+function lsTerrainBrushRelease(e){if(!lsTerrainSculptPointer)return;lsTerrainSculptPointer=false;if(orbitControls)orbitControls.enabled=lsTerrainOrbitWasEnabled;e.stopImmediatePropagation();}
+function lsTerrainBrushDown(e){if(!lsTerrainMesh||!document.getElementById('lsTerrainPanel').classList.contains('open'))return;const rect=renderer.domElement.getBoundingClientRect(),mouse=new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-((e.clientY-rect.top)/rect.height)*2+1),ray=new THREE.Raycaster();ray.setFromCamera(mouse,camera);const hit=ray.intersectObject(lsTerrainMesh);if(!hit.length)return;e.preventDefault();const p=hit[0].point,geo=lsTerrainMesh.geometry,pos=geo.attributes.position,r=+document.getElementById('ltBrush').value,worldRadius=lsTerrainState.size*r/100;for(let i=0;i<pos.count;i++){const dx=pos.getX(i)-p.x,dz=pos.getZ(i)-p.z,d=Math.hypot(dx,dz);if(d>worldRadius)continue;const w=1-d/worldRadius,idx=i;if(lsTerrainToolName==='raise')pos.setY(idx,pos.getY(idx)+w*lsTerrainState.height*.018);else if(lsTerrainToolName==='lower')pos.setY(idx,pos.getY(idx)-w*lsTerrainState.height*.018);else if(lsTerrainToolName==='flatten')pos.setY(idx,pos.getY(idx)+(p.y-pos.getY(idx))*w*.25);else if(lsTerrainToolName==='smooth'){let sum=0,count=0;for(let j=0;j<pos.count;j++){if(Math.abs(pos.getX(j)-pos.getX(i))<lsTerrainState.size/lsTerrainState.res*1.6&&Math.abs(pos.getZ(j)-pos.getZ(i))<lsTerrainState.size/lsTerrainState.res*1.6){sum+=pos.getY(j);count++;}}if(count)pos.setY(idx,pos.getY(idx)+(sum/count-pos.getY(idx))*w*.35);}}pos.needsUpdate=true;geo.computeVertexNormals();geo.computeBoundingSphere();if(typeof commit==='function')commit();}
+function lsTerrainAddWater(){if(!lsTerrainMesh){lsTerrainStatus('Gere um terreno primeiro.');return;}const g=new THREE.CircleGeometry(lsTerrainState.size*.11,48);g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,new THREE.MeshPhysicalMaterial({color:0x238fbd,roughness:.18,metalness:.05,transparent:true,opacity:.82}));m.position.set(0,1,0);m.name='LS Terrain — Lago';scene.add(m);lsTerrainExtras.push(m);lsTerrainStatus('Lago adicionado ao centro do terreno. Ajuste a altura pelo Inspector.');}
+function lsTerrainAddTrees(){if(!lsTerrainMesh){lsTerrainStatus('Gere um terreno primeiro.');return;}const count=Math.min(450,Math.floor(lsTerrainState.size*1.7)),geo=new THREE.ConeGeometry(.8,3.8,5),mat=new THREE.MeshStandardMaterial({color:lsTerrainState.biome==='snow'?0x526c70:0x286b3c,roughness:1}),inst=new THREE.InstancedMesh(geo,mat,count),dummy=new THREE.Object3D(),seed=lsTerrainState.seed.length*92821;let placed=0;for(let i=0;i<count*3&&placed<count;i++){const x=(lsTerrainHash(i,3,seed)-.5)*lsTerrainState.size*.9,z=(lsTerrainHash(i,7,seed+1)-.5)*lsTerrainState.size*.9,y=lsTerrainHeightAt(x,z);if(y<lsTerrainState.height*.06)continue;dummy.position.set(x,y+1.6,z);const sc=.65+lsTerrainHash(i,11,seed+2)*.9;dummy.scale.set(sc,sc,sc);dummy.rotation.y=lsTerrainHash(i,13,seed+3)*Math.PI*2;dummy.updateMatrix();inst.setMatrixAt(placed++,dummy.matrix);}inst.count=placed;inst.name='LS Terrain — Vegetação';scene.add(inst);lsTerrainExtras.push(inst);lsTerrainStatus(placed+' árvores/vegetação adicionadas.');}
+function lsTerrainHeightAt(x,z){if(!lsTerrainMesh)return 0;const pos=lsTerrainMesh.geometry.attributes.position,n=lsTerrainState.res+1,ix=Math.max(0,Math.min(n-1,Math.round((x/lsTerrainState.size+.5)*lsTerrainState.res))),iz=Math.max(0,Math.min(n-1,Math.round((z/lsTerrainState.size+.5)*lsTerrainState.res)));return pos.getY(iz*n+ix);}
+function lsTerrainClearExtras(){lsTerrainExtras.forEach(o=>{scene.remove(o);if(o.geometry)o.geometry.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose();}});lsTerrainExtras=[];}
+window.addEventListener('load',()=>{const b=document.getElementById('btnTerrainLab');if(b)b.classList.remove('on');});
+</script>
+
+
+<script>
+/* ===== LS TERRAIN LAB v2 — oito sistemas avançados ===== */
+let lsTerrainLOD=null,lsTerrainLODOriginal=null,lsTerrainWaterObjects=[];
+function lsTerrainTab(name,btn){document.querySelectorAll('#lsTerrainPanel .lt-tabs button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('#lsTerrainPanel .lt-tab-page').forEach(x=>x.classList.toggle('active',x.dataset.ltPage===name));if(btn)btn.classList.add('active');}
+function lsTerrainTrack(o){if(!o)return;o.userData.lsTerrainExtra=true;lsTerrainExtras.push(o);scene.add(o);if(typeof updateOutliner==='function')updateOutliner();if(typeof commit==='function')commit();return o;}
+function lsTerrainCurvePoints(kind){const size=lsTerrainState.size,pts=[];for(let i=0;i<7;i++){const x=(-.42+i*.14)*size,z=(kind==='river'?Math.sin(i*.9)*.19:Math.sin(i*.45)*.055)*size;pts.push(new THREE.Vector3(x,lsTerrainHeightAt(x,z)+.22,z));}return pts;}
+function lsTerrainAddRoad(){if(!lsTerrainMesh)return lsTerrainStatus('Gere um terreno primeiro.');const pts=lsTerrainCurvePoints('road');const curve=new THREE.CatmullRomCurve3(pts);const geo=new THREE.TubeGeometry(curve,Math.max(48,lsTerrainState.res),.85,6,false);const mat=new THREE.MeshStandardMaterial({color:0x55565a,roughness:.98});const road=new THREE.Mesh(geo,mat);road.name='LS Terrain — Estrada';road.receiveShadow=true;lsTerrainTrack(road);lsTerrainStatus('Estrada sinuosa criada. Selecione-a para mover ou redimensionar.');}
+function lsTerrainAddRiver(){if(!lsTerrainMesh)return lsTerrainStatus('Gere um terreno primeiro.');const pts=lsTerrainCurvePoints('river').map(p=>new THREE.Vector3(p.x,p.y+.25,p.z));const curve=new THREE.CatmullRomCurve3(pts);const geo=new THREE.TubeGeometry(curve,Math.max(64,lsTerrainState.res),.62,8,false);const mat=new THREE.MeshPhysicalMaterial({color:0x168fc4,roughness:.12,metalness:.08,transparent:true,opacity:.9,clearcoat:.8});const river=new THREE.Mesh(geo,mat);river.name='LS Terrain — Rio';lsTerrainTrack(river);lsTerrainWaterObjects.push(river);lsTerrainStatus('Rio sinuoso adicionado ao terreno.');}
+function lsTerrainAddCave(){if(!lsTerrainMesh)return lsTerrainStatus('Gere um terreno primeiro.');const x=0,z=0,y=lsTerrainHeightAt(x,z);const group=new THREE.Group();group.name='LS Terrain — Entrada de caverna';const arch=new THREE.Mesh(new THREE.TorusGeometry(3.2,1.15,10,32,Math.PI),new THREE.MeshStandardMaterial({color:0x35383b,roughness:1}));arch.position.set(x,y+1.4,z);arch.rotation.y=Math.PI;group.add(arch);const dark=new THREE.Mesh(new THREE.CircleGeometry(2.5,32),new THREE.MeshBasicMaterial({color:0x050608,side:THREE.DoubleSide}));dark.position.set(x,y+1.3,z-.18);group.add(dark);const tunnel=new THREE.Mesh(new THREE.CylinderGeometry(2.45,2.45,7,24,1,true),new THREE.MeshStandardMaterial({color:0x202326,side:THREE.BackSide,roughness:1}));tunnel.rotation.x=Math.PI/2;tunnel.position.set(x,y+1.3,z-3.5);group.add(tunnel);lsTerrainTrack(group);lsTerrainStatus('Entrada visual de caverna criada.');}
+function lsTerrainErode(){if(!lsTerrainMesh)return lsTerrainStatus('Gere um terreno primeiro.');const geo=lsTerrainMesh.geometry,pos=geo.attributes.position,n=lsTerrainState.res+1,src=Float32Array.from(pos.array);for(let pass=0;pass<3;pass++){const next=Float32Array.from(src);for(let z=1;z<n-1;z++)for(let x=1;x<n-1;x++){const i=z*n+x, y=src[i*3+1];let sum=0,c=0;for(let dz=-1;dz<=1;dz++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dz)continue;sum+=src[((z+dz)*n+x+dx)*3+1];c++;}const avg=sum/c,delta=y-avg;if(delta>lsTerrainState.height*.006)next[i*3+1]-=Math.min(delta*.13,lsTerrainState.height*.025);}src.set(next);}for(let i=0;i<pos.count;i++)pos.setY(i,src[i*3+1]);pos.needsUpdate=true;geo.computeVertexNormals();geo.computeBoundingSphere();if(typeof commit==='function')commit();lsTerrainStatus('Erosão simulada aplicada ao relevo.');}
+function lsTerrainApplyMaterial(){if(!lsTerrainMesh)return;const kind=document.getElementById('ltMaterial')?.value||'natural',rough=+(document.getElementById('ltMatRough')?.value||94)/100;const presets={natural:{metalness:.02,roughness:rough},rock:{metalness:.04,roughness:Math.max(.72,rough)},wet:{metalness:.12,roughness:Math.min(.42,rough)},snow:{metalness:0,roughness:.78},stylized:{metalness:0,roughness:.88}};Object.assign(lsTerrainMesh.material,presets[kind]||presets.natural);lsTerrainMesh.material.needsUpdate=true;if(typeof commit==='function')commit();}
+function lsTerrainOptimize(){if(!lsTerrainMesh)return lsTerrainStatus('Gere um terreno primeiro.');const src=lsTerrainMesh.geometry,pos=src.attributes.position,n=lsTerrainState.res+1,step=Math.max(2,Math.floor(lsTerrainState.res/32)),g=new THREE.PlaneGeometry(lsTerrainState.size,lsTerrainState.size,Math.ceil(lsTerrainState.res/step),Math.ceil(lsTerrainState.res/step));g.rotateX(-Math.PI/2);const p=g.attributes.position,c=[];for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),ix=Math.max(0,Math.min(n-1,Math.round((x/lsTerrainState.size+.5)*lsTerrainState.res))),iz=Math.max(0,Math.min(n-1,Math.round((z/lsTerrainState.size+.5)*lsTerrainState.res))),j=iz*n+ix;p.setY(i,pos.getY(j));const col=lsTerrainPalette(p.getY(i)/lsTerrainState.height,lsTerrainState.biome);c.push(...col);}g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));g.computeVertexNormals();if(lsTerrainLODOriginal)lsTerrainLODOriginal.dispose();lsTerrainLODOriginal=src.clone();lsTerrainMesh.geometry.dispose();lsTerrainMesh.geometry=g;lsTerrainMesh.userData.lsTerrainOptimized=true;lsTerrainStatus('LOD leve aplicado: '+p.count+' vértices. Use LOD completo para restaurar.');if(typeof commit==='function')commit();}
+function lsTerrainRestoreLOD(){if(!lsTerrainMesh||!lsTerrainLODOriginal)return;lsTerrainMesh.geometry.dispose();lsTerrainMesh.geometry=lsTerrainLODOriginal;lsTerrainLODOriginal=null;lsTerrainMesh.userData.lsTerrainOptimized=false;lsTerrainStatus('Resolução original restaurada.');if(typeof commit==='function')commit();}
+function lsTerrainSetWaterLevel(v){lsTerrainWaterObjects.forEach(o=>{o.position.y=+v*.1;});}
+function lsTerrainExportHeightmap(){if(!lsTerrainMesh)return lsTerrainStatus('Gere um terreno primeiro.');const n=lsTerrainState.res+1,pos=lsTerrainMesh.geometry.attributes.position,vals=[];let lo=Infinity,hi=-Infinity;for(let i=0;i<pos.count;i++){lo=Math.min(lo,pos.getY(i));hi=Math.max(hi,pos.getY(i));vals.push(pos.getY(i));}const can=document.createElement('canvas');can.width=n;can.height=n;const ctx=can.getContext('2d'),im=ctx.createImageData(n,n);for(let i=0;i<vals.length;i++){const v=Math.round((vals[i]-lo)/(hi-lo||1)*255),j=i*4;im.data[j]=im.data[j+1]=im.data[j+2]=v;im.data[j+3]=255;}ctx.putImageData(im,0,0);const a=document.createElement('a');a.href=can.toDataURL('image/png');a.download='ls-terrain-heightmap.png';a.click();lsTerrainStatus('Heightmap PNG exportado.');}
+function lsTerrainImportHeightmap(input){const file=input.files?.[0];if(!file)return;const img=new Image();img.onload=()=>{if(!lsTerrainMesh){lsTerrainGenerate();}const n=lsTerrainState.res+1,can=document.createElement('canvas');can.width=n;can.height=n;const ctx=can.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,n,n);const data=ctx.getImageData(0,0,n,n).data,pos=lsTerrainMesh.geometry.attributes.position;for(let i=0;i<pos.count;i++){const v=data[i*4]/255;pos.setY(i,(v-.5)*2*lsTerrainState.height);}pos.needsUpdate=true;lsTerrainMesh.geometry.computeVertexNormals();lsTerrainMesh.geometry.computeBoundingSphere();URL.revokeObjectURL(img.src);if(typeof commit==='function')commit();lsTerrainStatus('Heightmap importado e aplicado ao terreno.');};img.src=URL.createObjectURL(file);input.value='';}
+function lsTerrainExportData(){if(!lsTerrainMesh)return lsTerrainStatus('Gere um terreno primeiro.');const p=lsTerrainMesh.geometry.attributes.position,heights=[];for(let i=0;i<p.count;i++)heights.push(+p.getY(i).toFixed(3));const data={format:'LS-TERRAIN-1',settings:lsTerrainState,vertices:heights,createdAt:new Date().toISOString()};const blob=new Blob([JSON.stringify(data)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ls-terrain-data.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+function lsTerrainScatter(){if(!lsTerrainMesh)return lsTerrainStatus('Gere um terreno primeiro.');const input=document.getElementById('ltTreeDensity');if(input)input.value=Math.min(1200,(+input.value||450)+150);lsTerrainAddTrees();}
+const lsTerrainOldTrees=lsTerrainAddTrees;
+lsTerrainAddTrees=function(){if(!lsTerrainMesh)return lsTerrainStatus('Gere um terreno primeiro.');const count=Math.min(1600,Math.max(50,+(document.getElementById('ltTreeDensity')?.value||450))),geo=new THREE.ConeGeometry(.72,3.5,5),mat=new THREE.MeshStandardMaterial({color:lsTerrainState.biome==='snow'?0x68838a:0x286b3c,roughness:1}),inst=new THREE.InstancedMesh(geo,mat,count),dummy=new THREE.Object3D(),seed=lsTerrainState.seed.length*92821;let placed=0;for(let i=0;i<count*4&&placed<count;i++){const x=(lsTerrainHash(i,3,seed)-.5)*lsTerrainState.size*.94,z=(lsTerrainHash(i,7,seed+1)-.5)*lsTerrainState.size*.94,y=lsTerrainHeightAt(x,z);if(y<lsTerrainState.height*.04)continue;dummy.position.set(x,y+1.5,z);const sc=.55+lsTerrainHash(i,11,seed+2)*1.2;dummy.scale.set(sc,sc,sc);dummy.rotation.y=lsTerrainHash(i,13,seed+3)*Math.PI*2;dummy.updateMatrix();inst.setMatrixAt(placed++,dummy.matrix);}inst.count=placed;inst.name='LS Terrain — Vegetação';lsTerrainTrack(inst);lsTerrainStatus(placed+' instâncias de vegetação distribuídas.');};
+function lsTerrainUpdateStats(){const e=document.getElementById('ltStats');if(e)e.textContent=lsTerrainMesh?(lsTerrainMesh.geometry.attributes.position.count+' vértices · '+lsTerrainExtras.length+' extras'):'Sem terreno carregado';}
+const lsTerrainOriginalGenerate=lsTerrainGenerate;
+lsTerrainGenerate=function(){lsTerrainOriginalGenerate();lsTerrainUpdateStats();};
+function lsRequestFullscreen(){const el=document.documentElement;if(document.fullscreenElement){document.exitFullscreen?.();return;}if(el.requestFullscreen){el.requestFullscreen({navigationUI:'hide'}).then(()=>{document.getElementById('btnLSFullscreen')?.classList.add('on');}).catch(()=>{lsTerrainStatus('O navegador bloqueou a tela cheia. Instale como app para abrir sem a barra de endereço.');});}else{lsTerrainStatus('Tela cheia não suportada neste navegador. Instale o app pelo menu do navegador.');}}
+function lsAppHeight(){document.documentElement.style.setProperty('--app-h',(window.visualViewport?.height||window.innerHeight)+'px');}
+window.addEventListener('resize',lsAppHeight);window.addEventListener('orientationchange',()=>setTimeout(lsAppHeight,180));document.addEventListener('fullscreenchange',()=>{document.getElementById('btnLSFullscreen')?.classList.toggle('on',!!document.fullscreenElement);lsAppHeight();});
+window.addEventListener('load',()=>{lsAppHeight();if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(e=>console.warn('PWA SW:',e));});
+</script>
+
+
+<script>
+/* ===== LS TERRAIN LAB v2.1 — pincel contínuo e LOD por distância ===== */
+let lsTerrainBrushActive=false,lsTerrainBrushPointer=null,lsTerrainLODLow=null,lsTerrainLODHigh=null,lsTerrainLODHandler=null;
+let lsTerrainCameraRotateBeforeBrush=null;
+lsTerrainBindBrush=function(){if(lsTerrainPointerBound||!renderer?.domElement)return;const c=renderer.domElement;c.addEventListener('pointerdown',lsTerrainBrushDown,true);c.addEventListener('pointermove',lsTerrainBrushMove);window.addEventListener('pointerup',lsTerrainBrushUp,true);window.addEventListener('pointercancel',lsTerrainBrushUp,true);c.addEventListener('lostpointercapture',lsTerrainBrushUp);lsTerrainPointerBound=true;};
+lsTerrainDisableBrush=function(){if(lsTerrainPointerBound&&renderer?.domElement){const c=renderer.domElement;c.removeEventListener('pointerdown',lsTerrainBrushDown,true);c.removeEventListener('pointermove',lsTerrainBrushMove);window.removeEventListener('pointerup',lsTerrainBrushUp,true);window.removeEventListener('pointercancel',lsTerrainBrushUp,true);c.removeEventListener('lostpointercapture',lsTerrainBrushUp);lsTerrainPointerBound=false;}lsTerrainBrushActive=false;lsTerrainBrushPointer=null;lsTerrainRestoreCameraRotation();};
+function lsTerrainRestoreCameraRotation(){if(lsTerrainCameraRotateBeforeBrush!==null&&orbitControls){orbitControls.enableRotate=lsTerrainCameraRotateBeforeBrush;lsTerrainCameraRotateBeforeBrush=null;}};
+function lsTerrainCameraLockChanged(){if(!document.getElementById('ltLockCamera')?.checked)lsTerrainRestoreCameraRotation();}
+lsTerrainBrushDown=function(e){if(!lsTerrainMesh||!document.getElementById('lsTerrainPanel')?.classList.contains('open'))return;if(lsTerrainLODLow&&lsTerrainMesh.geometry===lsTerrainLODLow)lsTerrainRestoreLOD();const lock=document.getElementById('ltLockCamera');if(lock?.checked&&orbitControls){lsTerrainCameraRotateBeforeBrush=orbitControls.enableRotate;orbitControls.enableRotate=false;}lsTerrainBrushActive=true;lsTerrainBrushPointer=e.pointerId;try{renderer.domElement.setPointerCapture(e.pointerId);}catch(_){}lsTerrainBrushMove(e);};
+lsTerrainBrushUp=function(e){if(!lsTerrainBrushActive)return;if(e?.pointerId!==undefined&&lsTerrainBrushPointer!==null&&e.pointerId!==lsTerrainBrushPointer)return;lsTerrainBrushActive=false;lsTerrainBrushPointer=null;lsTerrainRestoreCameraRotation();};
+lsTerrainBrushMove=function(e){if(!lsTerrainBrushActive||!lsTerrainMesh||e.pointerId!==lsTerrainBrushPointer)return;const rect=renderer.domElement.getBoundingClientRect(),mouse=new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-((e.clientY-rect.top)/rect.height)*2+1),ray=new THREE.Raycaster();ray.setFromCamera(mouse,camera);const hit=ray.intersectObject(lsTerrainMesh);if(!hit.length)return;e.preventDefault();const p=hit[0].point,geo=lsTerrainMesh.geometry,pos=geo.attributes.position,n=lsTerrainState.res+1,step=lsTerrainState.size/lsTerrainState.res,r=+document.getElementById('ltBrush').value,worldRadius=lsTerrainState.size*r/100,cx=Math.round((p.x/lsTerrainState.size+.5)*lsTerrainState.res),cz=Math.round((p.z/lsTerrainState.size+.5)*lsTerrainState.res),range=Math.ceil(worldRadius/step)+1,old=lsTerrainToolName==='smooth'?Float32Array.from(pos.array):null;for(let z=Math.max(0,cz-range);z<=Math.min(n-1,cz+range);z++)for(let x=Math.max(0,cx-range);x<=Math.min(n-1,cx+range);x++){const i=z*n+x;if(i>=pos.count)continue;const dx=pos.getX(i)-p.x,dz=pos.getZ(i)-p.z,d=Math.hypot(dx,dz);if(d>worldRadius)continue;const w=1-d/worldRadius,y=pos.getY(i);if(lsTerrainToolName==='raise')pos.setY(i,y+w*lsTerrainState.height*.006);else if(lsTerrainToolName==='lower')pos.setY(i,y-w*lsTerrainState.height*.006);else if(lsTerrainToolName==='flatten')pos.setY(i,y+(p.y-y)*w*.12);else if(lsTerrainToolName==='smooth'){let sum=0,count=0;for(let zz=Math.max(0,z-1);zz<=Math.min(n-1,z+1);zz++)for(let xx=Math.max(0,x-1);xx<=Math.min(n-1,x+1);xx++){sum+=old[(zz*n+xx)*3+1];count++;}if(count)pos.setY(i,y+(sum/count-y)*w*.22);}}pos.needsUpdate=true;geo.computeVertexNormals();geo.computeBoundingSphere();};
+lsTerrainBrushUp=function(e){if(!lsTerrainBrushActive){lsTerrainRestoreCameraRotation();return;}lsTerrainBrushActive=false;lsTerrainBrushPointer=null;lsTerrainRestoreCameraRotation();if(typeof commit==='function')commit();lsTerrainUpdateStats();};
+const lsTerrainWaterOld=lsTerrainAddWater;
+lsTerrainAddWater=function(){const before=lsTerrainExtras.length;lsTerrainWaterOld();const o=lsTerrainExtras[before];if(o){lsTerrainWaterObjects.push(o);if(typeof updateOutliner==='function')updateOutliner();if(typeof commit==='function')commit();}};
+lsTerrainOptimize=function(){if(!lsTerrainMesh)return lsTerrainStatus('Gere um terreno primeiro.');const src=lsTerrainMesh.geometry,pos=src.attributes.position,n=lsTerrainState.res+1,step=Math.max(2,Math.floor(lsTerrainState.res/32)),seg=Math.ceil(lsTerrainState.res/step),g=new THREE.PlaneGeometry(lsTerrainState.size,lsTerrainState.size,seg,seg);g.rotateX(-Math.PI/2);const p=g.attributes.position,c=[];for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),ix=Math.max(0,Math.min(n-1,Math.round((x/lsTerrainState.size+.5)*lsTerrainState.res))),iz=Math.max(0,Math.min(n-1,Math.round((z/lsTerrainState.size+.5)*lsTerrainState.res))),j=iz*n+ix;p.setY(i,pos.getY(j));c.push(...lsTerrainPalette(pos.getY(j)/lsTerrainState.height,lsTerrainState.biome));}g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));g.computeVertexNormals();lsTerrainLODHigh=src;lsTerrainLODLow=g;lsTerrainLODOriginal=src;const update=()=>{if(!lsTerrainMesh||!lsTerrainLODLow||!camera)return;const d=camera.position.distanceTo(orbitControls?.target||new THREE.Vector3());const target=d>lsTerrainState.size*1.7?lsTerrainLODLow:lsTerrainLODHigh;if(lsTerrainMesh.geometry!==target)lsTerrainMesh.geometry=target;};if(lsTerrainLODHandler&&orbitControls)orbitControls.removeEventListener('change',lsTerrainLODHandler);lsTerrainLODHandler=update;if(orbitControls)orbitControls.addEventListener('change',update);update();lsTerrainStatus('LOD automático ativado: alta definição perto e malha leve à distância.');if(typeof commit==='function')commit();};
+lsTerrainRestoreLOD=function(){if(!lsTerrainMesh||!lsTerrainLODHigh)return;if(lsTerrainLODHandler&&orbitControls)orbitControls.removeEventListener('change',lsTerrainLODHandler);if(lsTerrainMesh.geometry!==lsTerrainLODHigh)lsTerrainMesh.geometry=lsTerrainLODHigh;if(lsTerrainLODLow)lsTerrainLODLow.dispose();lsTerrainLODLow=null;lsTerrainLODHigh=null;lsTerrainLODOriginal=null;lsTerrainLODHandler=null;lsTerrainMesh.userData.lsTerrainOptimized=false;lsTerrainStatus('LOD automático desligado. Resolução original restaurada.');if(typeof commit==='function')commit();};
+</script>
+
+
+<script>
+/* Inspector Material Lab — correções de UV e workflows PBR */
+function texTargets(){if(faceMode&&selFace&&selFace.tris.size)return [faceOwnMaterial()];const list=(selectedMeshes||[]).flatMap(m=>Array.isArray(m.material)?m.material:[m.material]).filter(Boolean);if(!list.length&&selectedMesh){return (Array.isArray(selectedMesh.material)?selectedMesh.material:[selectedMesh.material]).filter(Boolean);}return list;}
+function ownTex(mat){let tx=mat&&mat.map;if(!tx)return null;if(!tx.userData)tx.userData={};if(tx.userData.owner&&tx.userData.owner!==mat.uuid){const old=tx;tx=old.clone();tx.userData={...old.userData,tf:Object.assign(TF_DEF(),old.userData.tf||{}),owner:mat.uuid};mat.map=tx;mat.needsUpdate=true;}else{tx.userData={...tx.userData,tf:Object.assign(TF_DEF(),tx.userData.tf||{}),owner:mat.uuid};}return tx;}
+function applyTf(tx){if(!tx)return;const f=tx.userData.tf||TF_DEF();tx.wrapS=tx.wrapS||THREE.RepeatWrapping;tx.wrapT=tx.wrapT||THREE.RepeatWrapping;tx.repeat.set((f.fx?-1:1)/Math.max(.01,f.sx),(f.fy?-1:1)/Math.max(.01,f.sy));tx.offset.set(f.ox,f.oy);tx.center.set(.5,.5);tx.rotation=THREE.MathUtils.degToRad(f.rot||0);tx.matrixAutoUpdate=true;tx.updateMatrix();tx.needsUpdate=true;}
+function texEdit(fn){const targets=texTargets().filter(m=>m&&m.map);if(!targets.length)return toast('Selecione uma peça com textura Base Color');targets.forEach(m=>{const tx=ownTex(m);if(!tx)return;fn(tx.userData.tf,tx,m);applyTf(tx);['bumpMap','normalMap','roughnessMap','metalnessMap','aoMap','emissiveMap'].forEach(k=>{const map=m[k];if(map&&map!==tx){map.wrapS=tx.wrapS;map.wrapT=tx.wrapT;map.repeat.copy(tx.repeat);map.offset.copy(tx.offset);map.center.copy(tx.center);map.rotation=tx.rotation;map.updateMatrix();map.needsUpdate=true;}});m.needsUpdate=true;});syncTexUI();commitSoon();}
+function texSet(k,v){v=parseFloat(v);if(!Number.isFinite(v))return;const both=texProp&&(k==='sx'||k==='sy');texEdit(f=>{f[k]=v;if(both)f.sx=f.sy=v;});if(both){if($id('texSX'))$id('texSX').value=v;if($id('texSY'))$id('texSY').value=v;}}
+function syncTexUI(){if(!$id('texSX'))return;const m=peekTargetMat(),has=!!(m&&m.map),tf=has?Object.assign(TF_DEF(),m.map.userData?.tf||{}):TF_DEF();[['texSX',tf.sx],['texSY',tf.sy],['texRot',tf.rot],['texOX',tf.ox],['texOY',tf.oy]].forEach(([id,v])=>{if($id(id))$id(id).value=v;});if($id('texWrap'))$id('texWrap').value=!has?'repeat':m.map.wrapS===THREE.ClampToEdgeWrapping?'clamp':m.map.wrapS===THREE.MirroredRepeatWrapping?'mirror':'repeat';if($id('matWorkflow')&&m)$id('matWorkflow').value=m.isMeshPhysicalMaterial?'physical':m.isMeshStandardMaterial?'pbr':m.isMeshPhongMaterial?'phong':m.isMeshLambertMaterial?'lambert':m.isMeshToonMaterial?'toon':m.isMeshBasicMaterial?'unlit':'simple';}
+function applyMaterialWorkflow(kind){const constructors={pbr:THREE.MeshStandardMaterial,simple:THREE.MeshLambertMaterial,physical:THREE.MeshPhysicalMaterial,phong:THREE.MeshPhongMaterial,lambert:THREE.MeshLambertMaterial,toon:THREE.MeshToonMaterial,unlit:THREE.MeshBasicMaterial};const C=constructors[kind]||THREE.MeshStandardMaterial;const mats=texTargets();if(!mats.length)return toast('Selecione uma peça primeiro');mats.forEach(old=>{const next=new C();['color','map','alphaMap','aoMap','lightMap','emissive','emissiveMap','normalMap','bumpMap','roughnessMap','metalnessMap','envMap','wireframe','transparent','opacity','side','vertexColors'].forEach(k=>{if(old[k]!==undefined&&k in next){const v=old[k];next[k]=v&&v.clone&&['color','emissive'].includes(k)?v.clone():v;}});if('roughness'in next)next.roughness=old.roughness??.7;if('metalness'in next)next.metalness=old.metalness??0;if('bumpScale'in next)next.bumpScale=old.bumpScale??1;next.name=old.name||'Material';next.needsUpdate=true;const meshes=selectedMeshes.length?selectedMeshes:[selectedMesh];meshes.filter(Boolean).forEach(mesh=>{if(Array.isArray(mesh.material)){const ix=mesh.material.indexOf(old);if(ix>=0)mesh.material[ix]=next;}else if(mesh.material===old)mesh.material=next;});});if(selectedMesh)syncInspectorFields(selectedMesh);syncTexUI();commit();toast('Workflow '+kind.toUpperCase()+' aplicado');}
+function loadMaterialMap(input,kind){const file=input.files?.[0];if(!file)return;const url=URL.createObjectURL(file);new THREE.TextureLoader().load(url,tx=>{URL.revokeObjectURL(url);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.colorSpace=THREE.NoColorSpace;const key={normal:'normalMap',roughness:'roughnessMap',metalness:'metalnessMap',ao:'aoMap'}[kind];const mats=texTargets();if(!mats.length){toast('Selecione uma peça primeiro');return;}mats.forEach(m=>{m[key]=tx.clone();if(kind==='normal'&&m.normalScale)m.normalScale.set(1,1);m.needsUpdate=true;});commit();toast(kind+' map aplicado');},undefined,e=>{URL.revokeObjectURL(url);toast('Não foi possível carregar este mapa');});input.value='';}
+function setMaterialEmission(v){const value=parseFloat(v)||0;matEdit(m=>{if(m.emissive){m.emissive.setHex(0xffffff);m.emissiveIntensity=value;}});}
+function texToggleProp(){texProp=!texProp;const b=$id('texProp');if(b){b.classList.toggle('on',texProp);b.innerText=texProp?'Ligado':'Desligado';}}
+function texRotStep(d){texEdit(f=>{f.rot=((f.rot+d)%360+360)%360;});}
+function texFlip(axis){texEdit(f=>{if(axis==='x')f.fx=!f.fx;else f.fy=!f.fy;});}
+function texReset(){texEdit(f=>Object.assign(f,TF_DEF()));}
+function texWrapSet(v){const w={repeat:THREE.RepeatWrapping,mirror:THREE.MirroredRepeatWrapping,clamp:THREE.ClampToEdgeWrapping}[v];texEdit((f,tx)=>{tx.wrapS=tx.wrapT=w;});}
+</script>
+
+
+<script>
+/* Texture Quality Controls — presets de filtragem, mipmaps e anisotropia */
+function textureMapsOf(mat){if(!mat)return [];return ['map','normalMap','roughnessMap','metalnessMap','aoMap','emissiveMap','bumpMap','alphaMap','lightMap','envMap'].map(k=>mat[k]).filter((v,i,a)=>v&&a.indexOf(v)===i);}
+function eachSelectedTexture(fn){const mats=texTargets();let count=0;mats.forEach(m=>textureMapsOf(m).forEach(tx=>{fn(tx,m);count++;}));return count;}
+function applyTextureSampling(tx,settings){const max=renderer?.capabilities?.getMaxAnisotropy?.()||1;tx.generateMipmaps=settings.mipmaps;tx.anisotropy=Math.min(settings.anisotropy==='max'?max:Number(settings.anisotropy)||1,max);if(settings.filter==='nearest'){tx.magFilter=THREE.NearestFilter;tx.minFilter=settings.mipmaps?THREE.NearestMipmapNearestFilter:THREE.NearestFilter;}else{tx.magFilter=THREE.LinearFilter;tx.minFilter=settings.mipmaps?THREE.LinearMipmapLinearFilter:THREE.LinearFilter;}tx.needsUpdate=true;tx.userData=tx.userData||{};tx.userData.lsQuality={...settings};}
+function currentTextureSettings(){const m=peekTargetMat(),tx=m&&m.map;return tx?.userData?.lsQuality||{preset:'balanced',filter:tx&&tx.magFilter===THREE.NearestFilter?'nearest':'linear',anisotropy:String(tx?.anisotropy||1),mipmaps:tx?.generateMipmaps!==false};}
+function applyTexturePreset(preset){const presets={performance:{preset,filter:'linear',anisotropy:'1',mipmaps:false},balanced:{preset,filter:'linear',anisotropy:'4',mipmaps:true},high:{preset,filter:'linear',anisotropy:'8',mipmaps:true},ultra:{preset,filter:'linear',anisotropy:'max',mipmaps:true},pixel:{preset,filter:'nearest',anisotropy:'1',mipmaps:false}};const settings=presets[preset]||presets.balanced;const count=eachSelectedTexture(tx=>applyTextureSampling(tx,settings));if(!count)return toast('Selecione um objeto com textura primeiro');syncTextureQualityUI();commitSoon();toast('Qualidade '+preset+' aplicada em '+count+' mapa(s)');}
+function setTextureQuality(v){applyTexturePreset(v);}
+function setTextureFilter(v){const c=currentTextureSettings();c.preset='custom';c.filter=v;const n=eachSelectedTexture(tx=>applyTextureSampling(tx,c));if(!n)return toast('Selecione um objeto com textura');syncTextureQualityUI();commitSoon();}
+function setTextureAnisotropy(v){const c=currentTextureSettings();c.preset='custom';c.anisotropy=v;const n=eachSelectedTexture(tx=>applyTextureSampling(tx,c));if(!n)return toast('Selecione um objeto com textura');syncTextureQualityUI();commitSoon();}
+function toggleTextureMipmaps(){const c=currentTextureSettings();c.preset='custom';c.mipmaps=!c.mipmaps;const n=eachSelectedTexture(tx=>applyTextureSampling(tx,c));if(!n)return toast('Selecione um objeto com textura');syncTextureQualityUI();commitSoon();}
+function syncTextureQualityUI(){const s=currentTextureSettings();if($id('texQuality'))$id('texQuality').value=s.preset||'custom';if($id('texFilter'))$id('texFilter').value=s.filter||'linear';if($id('texAniso'))$id('texAniso').value=String(s.anisotropy||1);if($id('texMipmaps')){$id('texMipmaps').classList.toggle('on',s.mipmaps!==false);$id('texMipmaps').textContent=s.mipmaps===false?'Desligado':'Ligado';}}
+const lsOldSyncTexUI=syncTexUI;
+syncTexUI=function(){lsOldSyncTexUI();syncTextureQualityUI();};
+</script>
+
+
+<script>
+/* Texture Resolution Lab — resolução real da imagem, não apenas filtragem */
+function textureResolutionOf(tx){return tx?.userData?.lsResolution||'original';}
+function resizeTextureSource(tx,maxSide){
+ if(!tx||!tx.image)return false;
+ const src=tx.userData?.lsOriginalImage||tx.image;
+ if(!tx.userData)tx.userData={};
+ if(!tx.userData.lsOriginalImage)tx.userData.lsOriginalImage=src;
+ if(maxSide==='original'){tx.image=tx.userData.lsOriginalImage;tx.userData.lsResolution='original';tx.needsUpdate=true;return true;}
+ const w=src.videoWidth||src.naturalWidth||src.width,h=src.videoHeight||src.naturalHeight||src.height;
+ if(!w||!h)return false;
+ const limit=Number(maxSide),scale=Math.min(1,limit/Math.max(w,h)),nw=Math.max(1,Math.round(w*scale)),nh=Math.max(1,Math.round(h*scale));
+ if(scale===1){tx.image=src;tx.userData.lsResolution=String(maxSide);tx.needsUpdate=true;return true;}
+ const canvas=document.createElement('canvas');canvas.width=nw;canvas.height=nh;
+ const ctx=canvas.getContext('2d',{alpha:true});if(!ctx)return false;
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(src,0,0,nw,nh);
+ tx.image=canvas;tx.userData.lsResolution=String(maxSide);tx.needsUpdate=true;return true;
+}
+function setTextureResolution(value){
+ const targets=texTargets();let count=0,failed=0;
+ targets.forEach(mat=>textureMapsOf(mat).forEach(tx=>{try{if(resizeTextureSource(tx,value))count++;else failed++;}catch(e){failed++;}}));
+ if(!count)return toast('Selecione um objeto com texturas de imagem primeiro');
+ syncTextureQualityUI();commitSoon();
+ toast('Resolução '+(value==='original'?'original':value+' px')+' aplicada em '+count+' textura(s)'+(failed?' · '+failed+' não puderam ser convertidas':''));
+}
+function syncTextureResolutionUI(){
+ const el=$id('texResolution');if(!el)return;
+ const mat=peekTargetMat(),tx=mat&&mat.map;el.value=tx?.userData?.lsResolution||'original';
+}
+const lsPreviousSyncTextureQualityUI=syncTextureQualityUI;
+syncTextureQualityUI=function(){lsPreviousSyncTextureQualityUI();syncTextureResolutionUI();};
+</script>
+
+
+<div id="ls3WorkspaceBar" role="toolbar" aria-label="Ferramentas e espaços de trabalho">
+ <button class="ls3-ui-btn" id="ls3ToggleOutliner" title="Hierarquia (O)" aria-label="Abrir hierarquia"><i class="fa-solid fa-list-tree"></i><span class="ls3-long">Hierarquia</span></button>
+ <button class="ls3-ui-btn" id="ls3ToggleInspector" title="Inspector (I)" aria-label="Abrir inspector"><i class="fa-solid fa-sliders"></i><span class="ls3-long">Inspector</span></button>
+ <span class="ls3-ui-sep"></span><span class="ls3-layout-label">WORKSPACE</span>
+ <button class="ls3-ui-btn" data-ls-layout="modelagem" aria-pressed="true" title="Layout de modelagem"><i class="fa-solid fa-cubes"></i><span class="ls3-long">Modelagem</span></button>
+ <button class="ls3-ui-btn" data-ls-layout="terrenos" aria-pressed="false" title="Layout de terrenos"><i class="fa-solid fa-mountain"></i><span class="ls3-long">Terrenos</span></button>
+ <button class="ls3-ui-btn" data-ls-layout="materiais" aria-pressed="false" title="Layout de materiais"><i class="fa-solid fa-palette"></i><span class="ls3-long">Materiais</span></button>
+ <button class="ls3-ui-btn" data-ls-layout="iluminacao" aria-pressed="false" title="Layout de iluminação"><i class="fa-solid fa-sun"></i><span class="ls3-long">Luz</span></button>
+ <button class="ls3-ui-btn" data-ls-layout="desenvolvimento" aria-pressed="false" title="Layout de desenvolvimento"><i class="fa-solid fa-code"></i><span class="ls3-long">Dev</span></button>
+ <span class="ls3-ui-sep"></span>
+ <button class="ls3-ui-btn" id="ls3ThemeToggle" title="Tema da interface"><i class="fa-solid fa-circle-half-stroke"></i><span class="ls3-long">Tema</span></button>
+ <button class="ls3-ui-btn" id="ls3ResetLayout" title="Restaurar layout padrão"><i class="fa-solid fa-arrows-rotate"></i><span class="ls3-long">Restaurar</span></button>
+</div>
+<div id="ls3ThemeMenu" aria-label="Temas">
+ <button class="ls3-ui-btn" data-ls-theme="default">Original</button><button class="ls3-ui-btn" data-ls-theme="midnight">Midnight</button><button class="ls3-ui-btn" data-ls-theme="graphite">Graphite</button><button class="ls3-ui-btn" data-ls-theme="ocean">Ocean</button>
+</div>
+<div id="ls3StatusDock" aria-live="polite"><span><i class="fa-solid fa-cube"></i> Objetos <b id="ls3StatObjects">—</b></span><span>Vértices <b id="ls3StatVertices">—</b></span><span>Triângulos <b id="ls3StatTriangles">—</b></span><span>FPS <b id="ls3StatFps">—</b></span><span id="ls3SelectionStat">Sem seleção</span></div>
+
+<script>
+/* ===== LS_INTERFACE_3_0: interface profissional sem substituir ações existentes ===== */
+(function(){
+ const $=id=>document.getElementById(id), store='ls3_interface_layout_v3';
+ const out=$('outlinerDrawer'),ins=$('inspectorDrawer'),parts=$('partsListContainer');
+ function openPanel(el,on){if(!el)return;el.classList.toggle('open',on);if(el.id==='outlinerDrawer')$('btnToggleOutliner')?.classList.toggle('on',on);if(el.id==='inspectorDrawer')$('btnToggleInspector')?.classList.toggle('on',on);}
+ $('ls3ToggleOutliner')?.addEventListener('click',()=>openPanel(out,!out?.classList.contains('open')));
+ $('ls3ToggleInspector')?.addEventListener('click',()=>openPanel(ins,!ins?.classList.contains('open')));
+ function addResize(el,side,key,min,max){if(!el||el.querySelector('.ls3-resize-handle'))return;const h=document.createElement('div');h.className='ls3-resize-handle';h.setAttribute('aria-label','Redimensionar painel');el.appendChild(h);let start=0,width=0;h.addEventListener('pointerdown',e=>{e.preventDefault();start=e.clientX;width=el.getBoundingClientRect().width;h.classList.add('dragging');h.setPointerCapture(e.pointerId);});h.addEventListener('pointermove',e=>{if(!h.hasPointerCapture(e.pointerId))return;const delta=(e.clientX-start)*(side==='right'?-1:1);el.style.width=Math.max(min,Math.min(max,width+delta))+'px';});const done=e=>{if(h.hasPointerCapture(e.pointerId))h.releasePointerCapture(e.pointerId);h.classList.remove('dragging');save();};h.addEventListener('pointerup',done);h.addEventListener('pointercancel',done);}
+ addResize(out,'left','outWidth',180,480);addResize(ins,'right','insWidth',220,520);
+ function addPanelCollapse(el){if(!el)return;const header=el.querySelector('.drawer-header');if(!header||header.querySelector('[data-ls-collapse]'))return;const btn=document.createElement('button');btn.className='close-icon-btn';btn.dataset.lsCollapse='1';btn.title='Recolher painel';btn.innerHTML='<i class="fa-solid fa-chevrons-left"></i>';btn.addEventListener('click',()=>{el.classList.toggle('ls3-panel-collapsed');btn.title=el.classList.contains('ls3-panel-collapsed')?'Expandir painel':'Recolher painel';save();});header.appendChild(btn);}
+ addPanelCollapse(out);addPanelCollapse(ins);
+ if(out&&parts&&!$('ls3OutlinerTools')){const tools=document.createElement('div');tools.id='ls3OutlinerTools';tools.innerHTML='<input id="ls3OutlinerSearch" type="search" placeholder="Buscar objeto…" aria-label="Buscar objeto na hierarquia"><button class="ls3-mini-btn" id="ls3OutlinerExpand" title="Mostrar todos"><i class="fa-solid fa-eye"></i></button>';parts.parentNode.insertBefore(tools,parts);$('ls3OutlinerSearch').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();parts.querySelectorAll('.part-item').forEach(n=>n.style.display=n.textContent.toLowerCase().includes(q)?'':'none');});$('ls3OutlinerExpand').addEventListener('click',()=>{parts.querySelectorAll('.part-item').forEach(n=>n.style.display='');$('ls3OutlinerSearch').value='';});}
+ // Cada item recebe ações locais de visibilidade e bloqueio, sem alterar a seleção original.
+ function enhanceItems(){parts?.querySelectorAll('.part-item').forEach(item=>{if(item.dataset.lsEnhanced)return;item.dataset.lsEnhanced='1';const name=item.querySelector('span')||item.firstElementChild;if(!name)return;const actions=document.createElement('span');actions.className='ls3-item-actions';actions.style.cssText='display:flex;gap:4px;align-items:center;margin-left:auto';actions.innerHTML='<button class="ls3-mini-btn" data-ls-eye title="Alternar visibilidade"><i class="fa-solid fa-eye"></i></button><button class="ls3-mini-btn" data-ls-lock title="Bloquear seleção"><i class="fa-solid fa-lock-open"></i></button>';item.appendChild(actions);actions.querySelector('[data-ls-eye]').addEventListener('click',e=>{e.stopPropagation();const obj=(window.sceneMeshes||[]).find(o=>o&&o.name===name.textContent.trim());if(obj){obj.visible=!obj.visible;e.currentTarget.innerHTML=obj.visible?'<i class="fa-solid fa-eye"></i>':'<i class="fa-solid fa-eye-slash"></i>';if(typeof commit==='function')commit();}});actions.querySelector('[data-ls-lock]').addEventListener('click',e=>{e.stopPropagation();const locked=item.dataset.lsLocked!=='1';item.dataset.lsLocked=locked?'1':'0';item.style.opacity=locked?'.55':'';e.currentTarget.innerHTML=locked?'<i class="fa-solid fa-lock"></i>':'<i class="fa-solid fa-lock-open"></i>';item.title=locked?'Item bloqueado na hierarquia':'Item desbloqueado';});});}
+ if(parts){new MutationObserver(enhanceItems).observe(parts,{childList:true,subtree:true});enhanceItems();}
+ function setLayout(name){document.body.dataset.lsLayout=name;document.querySelectorAll('[data-ls-layout]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lsLayout===name)));if(name==='terrenos'&&typeof lsTerrainToggle==='function')lsTerrainToggle(true);if(name==='materiais')openPanel(ins,true);if(name==='modelagem'){openPanel(out,true);openPanel(ins,true);}save();}
+ document.querySelectorAll('[data-ls-layout]').forEach(b=>b.addEventListener('click',()=>setLayout(b.dataset.lsLayout)));
+ $('ls3ThemeToggle')?.addEventListener('click',()=>$('ls3ThemeMenu')?.classList.toggle('open'));
+ document.querySelectorAll('[data-ls-theme]').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.lsTheme;if(t==='default')delete document.body.dataset.lsTheme;else document.body.dataset.lsTheme=t;$('ls3ThemeMenu')?.classList.remove('open');save();}));
+ function save(){try{localStorage.setItem(store,JSON.stringify({layout:document.body.dataset.lsLayout||'modelagem',theme:document.body.dataset.lsTheme||'default',outWidth:out?.style.width||'',insWidth:ins?.style.width||'',outCollapsed:out?.classList.contains('ls3-panel-collapsed')||false,insCollapsed:ins?.classList.contains('ls3-panel-collapsed')||false}));}catch(e){}}
+ function restore(){try{const s=JSON.parse(localStorage.getItem(store)||'{}');if(s.outWidth&&out)out.style.width=s.outWidth;if(s.insWidth&&ins)ins.style.width=s.insWidth;out?.classList.toggle('ls3-panel-collapsed',!!s.outCollapsed);ins?.classList.toggle('ls3-panel-collapsed',!!s.insCollapsed);if(s.theme&&s.theme!=='default')document.body.dataset.lsTheme=s.theme;setLayout(s.layout||'modelagem');}catch(e){}}
+ $('ls3ResetLayout')?.addEventListener('click',()=>{localStorage.removeItem(store);if(out){out.style.width='';out.classList.remove('ls3-panel-collapsed');}if(ins){ins.style.width='';ins.classList.remove('ls3-panel-collapsed');}delete document.body.dataset.lsTheme;setLayout('modelagem');if(typeof toast==='function')toast('Layout padrão restaurado');});
+ // Métricas leves atualizadas sem acessar APIs externas.
+ let frames=0,last=performance.now(),fps=0;function metrics(){frames++;const now=performance.now();if(now-last>=1000){fps=Math.round(frames*1000/(now-last));frames=0;last=now;}const meshes=Array.isArray(window.sceneMeshes)?window.sceneMeshes.filter(Boolean):[];let vertices=0,triangles=0;meshes.forEach(o=>{const p=o.geometry?.attributes?.position;if(p)vertices+=p.count;const idx=o.geometry?.index;triangles+=idx?idx.count/3:(p?Math.max(0,p.count-2):0);});$('ls3StatObjects').textContent=String(meshes.length);$('ls3StatVertices').textContent=vertices.toLocaleString('pt-BR');$('ls3StatTriangles').textContent=Math.round(triangles).toLocaleString('pt-BR');$('ls3StatFps').textContent=String(fps||'—');const selected=window.selectedMesh?.name||'';$('ls3SelectionStat').textContent=selected?('Selecionado: '+selected):'Sem seleção';requestAnimationFrame(metrics);} 
+ // Atalhos de painel sem interceptar campos de texto ou atalhos do editor.
+ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target?.tagName||''))return;if(e.key.toLowerCase()==='o')openPanel(out,!out?.classList.contains('open'));if(e.key.toLowerCase()==='i')openPanel(ins,!ins?.classList.contains('open'));if(e.key==='Escape')$('ls3ThemeMenu')?.classList.remove('open');});
+ window.addEventListener('resize',()=>{if(out?.classList.contains('open')&&innerWidth<560)out.style.maxWidth='85vw';if(ins?.classList.contains('open')&&innerWidth<560)ins.style.maxWidth='88vw';});
+ restore();requestAnimationFrame(metrics);
+})();
+</script>
+
+<script>
+/* LS ROAD STUDIO 2.0 */
+let lsRoadPoints=[],lsRoadMode='add',lsRoadSelected=-1,lsRoadDrag=-1,lsRoadPreview=null,lsRoadMarkers=[],lsRoadEditing='',lsRoadExisting='',lsRoadRecords=new Map(),lsRoadSeq=0;
+const lsRoadProfiles={urban:[7,1.5,'asphalt','#34383d'],avenue:[14,2.5,'asphalt','#34383d'],highway:[18,3,'asphalt','#30343a'],rural:[5,1,'dirt','#806746'],gravel:[6,1,'gravel','#77736a'],cobble:[6,.8,'cobble','#777b7d'],race:[12,1,'race','#292d32'],industrial:[10,2,'concrete','#55595c']};
+function lsRoadE(id){return document.getElementById(id)}
+function lsRoadStudioToggle(force){const p=lsRoadE('lsRoadStudio'),on=typeof force==='boolean'?force:!p.classList.contains('open');p.classList.toggle('open',on);p.setAttribute('aria-hidden',String(!on));lsRoadE('btnRoadStudio')?.classList.toggle('active',on);if(on)lsRoadRefresh();}
+function lsRoadSay(t){const e=lsRoadE('rsHelp');if(e)e.textContent=t;if(typeof lsTerrainStatus==='function')lsTerrainStatus(t)}
+function lsRoadSetMode(m){lsRoadMode=m;lsRoadE('rsModeAdd').classList.toggle('selected',m==='add');lsRoadE('rsModeEdit').classList.toggle('selected',m==='edit');lsRoadSay(m==='add'?'Toque no terreno para marcar o percurso.':'Arraste os pontos ciano para ajustar a curva.')}
+function lsRoadCurve(p){return new THREE.CatmullRomCurve3(p,false,'centripetal',Math.max(.01,+lsRoadE('rsCurve').value))}
+function lsRoadGround(x,z){return lsRoadE('rsConform').checked&&lsTerrainMesh?lsTerrainHeightAt(x,z):0}
+function lsRoadRay(e){if(!renderer?.domElement)return null;const r=renderer.domElement.getBoundingClientRect(),v=new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),ray=new THREE.Raycaster();ray.setFromCamera(v,activeCamera||camera);return lsTerrainMesh?ray.intersectObject(lsTerrainMesh,false)[0]?.point.clone():null}
+function lsRoadClearVisual(){if(lsRoadPreview){scene.remove(lsRoadPreview);lsRoadPreview.geometry.dispose();lsRoadPreview.material.dispose();lsRoadPreview=null}lsRoadMarkers.forEach(m=>{scene.remove(m);m.geometry.dispose();m.material.dispose()});lsRoadMarkers=[]}
+function lsRoadRender(){lsRoadClearVisual();lsRoadPoints.forEach((p,i)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(i===lsRoadSelected?.9:.62,12,10),new THREE.MeshBasicMaterial({color:i===lsRoadSelected?0xffc857:0x29d9ff,depthTest:false}));m.position.copy(p).add(new THREE.Vector3(0,.65,0));m.renderOrder=999;m.userData.roadPoint=i;scene.add(m);lsRoadMarkers.push(m)});if(lsRoadPoints.length>1){const g=new THREE.BufferGeometry().setFromPoints(lsRoadCurve(lsRoadPoints).getPoints(Math.max(40,lsRoadPoints.length*20)));lsRoadPreview=new THREE.Line(g,new THREE.LineBasicMaterial({color:0x39dfff,depthTest:false}));lsRoadPreview.renderOrder=998;scene.add(lsRoadPreview)}const box=lsRoadE('rsPointList');box.innerHTML='';if(!lsRoadPoints.length){box.innerHTML='<div class="rs-status">Nenhum ponto marcado.</div>';return}lsRoadPoints.forEach((p,i)=>{const row=document.createElement('div');row.className='rs-point';const label=document.createElement('span');label.textContent='Ponto '+(i+1)+' · '+p.x.toFixed(1)+', '+p.z.toFixed(1);const sel=document.createElement('button');sel.textContent='Selecionar';sel.onclick=()=>{lsRoadSelected=i;lsRoadRender()};const wid=document.createElement('button');wid.textContent=(p.userData?.width||'Padrão')+' m';wid.onclick=()=>{const v=prompt('Largura deste ponto (m):',p.userData?.width||lsRoadE('rsWidth').value);if(v!==null){p.userData=p.userData||{};p.userData.width=Math.max(2,Math.min(40,+v||7));lsRoadSelected=i;lsRoadRender()}};row.append(label,sel,wid);box.append(row)})}
+function lsRoadAddPoint(p){if(lsRoadPoints.length&&lsRoadPoints.at(-1).distanceTo(p)<1)return;lsRoadPoints.push(p.clone());lsRoadSelected=lsRoadPoints.length-1;lsRoadRender();lsRoadSay('Ponto '+lsRoadPoints.length+' marcado. Continue tocando ou altere para Editar pontos.')}
+function lsRoadClearPoints(){lsRoadPoints=[];lsRoadSelected=-1;lsRoadEditing='';lsRoadRender();lsRoadSay('Percurso limpo.')}
+function lsRoadUndoPoint(){lsRoadPoints.pop();lsRoadSelected=Math.min(lsRoadSelected,lsRoadPoints.length-1);lsRoadRender()}
+function lsRoadDeletePoint(){if(lsRoadSelected<0)return lsRoadSay('Selecione um ponto na lista.');lsRoadPoints.splice(lsRoadSelected,1);lsRoadSelected=Math.min(lsRoadSelected,lsRoadPoints.length-1);lsRoadRender()}
+function lsRoadInsertPoint(){if(lsRoadPoints.length<2)return lsRoadSay('Marque pelo menos dois pontos.');const i=Math.max(0,Math.min(lsRoadPoints.length-2,lsRoadSelected<0?lsRoadPoints.length-2:lsRoadSelected)),p=lsRoadPoints[i].clone().lerp(lsRoadPoints[i+1],.5);lsRoadPoints.splice(i+1,0,p);lsRoadSelected=i+1;lsRoadRender()}
+function lsRoadRefresh(){const s=lsRoadE('rsExisting');if(!s)return;const keep=s.value;if(Array.isArray(sceneMeshes))sceneMeshes.filter(m=>m.userData?.lsRoadStudio&&m.userData.lsRoadRole==='surface'&&m.userData.lsRoadData).forEach(m=>{const d=m.userData.lsRoadData,id=m.userData.lsRoadId;if(id&&!lsRoadRecords.has(id)){const pts=(d.points||[]).map(p=>{const v=new THREE.Vector3(p.x,p.y,p.z);if(p.width)v.userData={width:p.width};return v});lsRoadRecords.set(id,{id,name:d.name||m.name.replace(' — pista',''),points:pts,data:d.settings||{},meta:d});}});s.innerHTML='<option value="">Nova estrada</option>';lsRoadRecords.forEach((r,id)=>{const o=document.createElement('option');o.value=id;o.textContent=r.name;s.append(o)});if(lsRoadRecords.has(keep))s.value=keep}
+function lsRoadSettings(){return {type:rsType.value,width:+rsWidth.value,shoulder:+rsShoulder.value,walk:+rsWalk.value,curb:+rsCurb.value,lift:+rsLift.value,conform:rsConform.checked,variable:rsVariable.checked,sidewalk:rsSidewalk.checked,surface:rsSurface.value,color:rsColor.value,rough:+rsRough.value,mark:rsMarkings.checked,center:rsCenter.checked,edges:rsEdges.checked,cross:rsCross.checked}}
+function lsRoadWidthFn(p,d){return t=>{if(!d.variable)return d.width;const n=p.length-1,k=Math.min(n-1,Math.floor(t*n)),f=t*n-k;return THREE.MathUtils.lerp(p[k]?.userData?.width||d.width,p[k+1]?.userData?.width||d.width,f)}}
+function lsRoadRibbon(p,widthFn,offset,sideShift=0){const curve=lsRoadCurve(p),steps=Math.max(64,p.length*24),v=[],uv=[],ix=[];for(let i=0;i<=steps;i++){const t=i/steps,c=curve.getPointAt(t),tan=curve.getTangentAt(t).setY(0).normalize(),side=new THREE.Vector3(-tan.z,0,tan.x),w=widthFn(t),center=c.clone().addScaledVector(side,sideShift),y=lsRoadGround(c.x,c.z)+offset;const l=center.clone().addScaledVector(side,w/2),r=center.clone().addScaledVector(side,-w/2);v.push(l.x,y,l.z,r.x,y,r.z);uv.push(0,t*steps/12,1,t*steps/12);if(i<steps){const a=i*2;ix.push(a,a+1,a+2,a+1,a+3,a+2)}}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();return g}
+function lsRoadMat(d){const c=new THREE.Color(d.color);if(d.surface==='dirt')c.set('#806746');if(d.surface==='gravel')c.set('#77736a');if(d.surface==='cobble')c.set('#73777a');if(d.surface==='concrete')c.set('#777b7e');if(d.surface==='race')c.set('#292d32');return new THREE.MeshStandardMaterial({color:c,roughness:d.rough,metalness:d.surface==='asphalt'?.025:0,side:THREE.DoubleSide})}
+function lsRoadRegister(mesh,id,role,meta){mesh.userData.lsRoadStudio=true;mesh.userData.lsRoadId=id;mesh.userData.lsRoadRole=role;mesh.userData.lsRoadData=meta;mesh.userData.lsTerrainExtra=true;scene.add(mesh);sceneMeshes.push(mesh);if(Array.isArray(lsTerrainExtras))lsTerrainExtras.push(mesh);return mesh}
+function lsRoadRibbonMesh(id,name,role,p,w,offset,shift,material,meta){const m=new THREE.Mesh(lsRoadRibbon(p,w,offset,shift),material);m.name=name;m.receiveShadow=true;return lsRoadRegister(m,id,role,meta)}
+function lsRoadBuild(id,name,p,d){const width=lsRoadWidthFn(p,d),meta={name,points:p.map((v,i)=>({x:v.x,y:v.y,z:v.z,width:v.userData?.width||null})),settings:d};lsRoadRibbonMesh(id,name+' — acostamento','shoulder',p,t=>width(t)+2*d.shoulder,d.lift*.55,0,new THREE.MeshStandardMaterial({color:d.surface==='dirt'?0x806746:0x77766f,roughness:1,side:THREE.DoubleSide}),meta);lsRoadRibbonMesh(id,name+' — pista','surface',p,width,d.lift,0,lsRoadMat(d),meta);
+if(d.sidewalk){for(const sign of [-1,1]){const shift=sign*(d.width/2+d.walk/2),sw=lsRoadRibbonMesh(id,name+(sign<0?' — calçada esquerda':' — calçada direita'),'sidewalk',p,()=>d.walk,d.lift+d.curb+.03,shift,new THREE.MeshStandardMaterial({color:0x999b9b,roughness:.9,side:THREE.DoubleSide}),meta);const curb=lsRoadRibbonMesh(id,name+(sign<0?' — meio-fio esquerdo':' — meio-fio direito'),'curb',p,()=>.22,d.lift+d.curb/2,sign*(d.width/2),new THREE.MeshStandardMaterial({color:0xc4c5c2,roughness:.86,side:THREE.DoubleSide}),meta)}}
+if(d.mark){const curve=lsRoadCurve(p),steps=Math.max(50,p.length*22);function line(name,shift,color,dash){const v=[],ix=[];for(let i=0;i<=steps;i++){if(dash&&Math.floor(i/8)%2)continue;const t=i/steps,c=curve.getPointAt(t),tan=curve.getTangentAt(t).setY(0).normalize(),side=new THREE.Vector3(-tan.z,0,tan.x),q=c.clone().addScaledVector(side,shift),y=lsRoadGround(c.x,c.z)+d.lift+.04;v.push(q.x-.07,y,q.z,q.x+.07,y,q.z);if(i<steps-1){const a=v.length/3-2;ix.push(a,a+1,a+2,a+1,a+3,a+2)}}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setIndex(ix);g.computeVertexNormals();const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color,side:THREE.DoubleSide}));m.name=name;lsRoadRegister(m,id,'marking',meta)}if(d.center)line(name+' — faixa central',0,0xf3ce54,true);if(d.edges){line(name+' — faixa lateral E',-d.width/2+.3,0xf4f1e7,false);line(name+' — faixa lateral D',d.width/2-.3,0xf4f1e7,false)}}
+if(d.cross){[.08,.92].forEach(t=>{const c=curve.getPointAt(t),tan=curve.getTangentAt(t).setY(0).normalize(),heading=Math.atan2(tan.x,tan.z),side=new THREE.Vector3(tan.z,0,-tan.x);for(let k=-4;k<=4;k++){const p=c.clone().addScaledVector(side,k*d.width/10),g=new THREE.PlaneGeometry(.42,Math.max(2,d.width*.72));g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0xf5f2e9,side:THREE.DoubleSide}));m.position.set(p.x,lsRoadGround(p.x,p.z)+d.lift+.055,p.z);m.rotation.y=heading;m.name=name+' — faixa de pedestres';lsRoadRegister(m,id,'crosswalk',meta);}})}
+lsRoadRecords.set(id,{id,name,points:p.map(v=>{const q=v.clone();if(v.userData?.width)q.userData={width:v.userData.width};return q}),data:JSON.parse(JSON.stringify(d)),meta});lsRoadRefresh();if(typeof updateOutliner==='function')updateOutliner();if(typeof commit==='function')commit()}
+function lsRoadGenerate(){if(!lsTerrainMesh)return lsRoadSay('Gere um terreno no Terrain Lab antes de criar estradas.');if(lsRoadPoints.length<2)return lsRoadSay('Marque pelo menos dois pontos no terreno.');const id=lsRoadEditing||'lsroad_'+(++lsRoadSeq)+'_'+Date.now().toString(36),name=lsRoadEditing?(lsRoadRecords.get(lsRoadEditing)?.name||'Estrada'):'Estrada '+(lsRoadSeq+1);if(lsRoadEditing)lsRoadRemove(lsRoadEditing);const d=lsRoadSettings(),p=lsRoadPoints.map(v=>{const q=v.clone();q.y=d.conform?lsRoadGround(q.x,q.z):q.y;return q});lsRoadBuild(id,name,p,d);lsRoadEditing=id;lsRoadSay(name+' criada com '+p.length+' pontos.')}
+function lsRoadRemove(id){sceneMeshes.filter(m=>m.userData?.lsRoadId===id).slice().forEach(m=>{m.parent?.remove(m);sceneMeshes.splice(sceneMeshes.indexOf(m),1);if(Array.isArray(lsTerrainExtras)){const i=lsTerrainExtras.indexOf(m);if(i>=0)lsTerrainExtras.splice(i,1)}m.geometry?.dispose();m.material?.dispose()});lsRoadRecords.delete(id);if(typeof updateOutliner==='function')updateOutliner()}
+function lsRoadUpdate(){if(!lsRoadEditing)return lsRoadGenerate();if(lsRoadPoints.length<2)return lsRoadSay('A estrada precisa de pelo menos dois pontos.');const id=lsRoadEditing,name=lsRoadRecords.get(id)?.name||'Estrada';lsRoadRemove(id);const d=lsRoadSettings(),p=lsRoadPoints.map(v=>new THREE.Vector3(v.x,d.conform?lsRoadGround(v.x,v.z):v.y,v.z));lsRoadBuild(id,name,p,d);lsRoadSay(name+' atualizada.')}
+function lsRoadLoad(){const id=rsExisting.value,r=lsRoadRecords.get(id);if(!r)return lsRoadSay('Selecione uma estrada existente criada nesta sessão.');lsRoadEditing=id;lsRoadPoints=r.points.map(v=>v.clone());const d=r.data;Object.entries({rsType:d.type,rsWidth:d.width,rsShoulder:d.shoulder,rsWalk:d.walk,rsCurb:d.curb,rsLift:d.lift,rsSurface:d.surface,rsColor:d.color,rsRough:d.rough}).forEach(([k,v])=>lsRoadE(k).value=v);Object.entries({rsConform:d.conform,rsVariable:d.variable,rsSidewalk:d.sidewalk,rsMarkings:d.mark,rsCenter:d.center,rsEdges:d.edges,rsCross:d.cross}).forEach(([k,v])=>lsRoadE(k).checked=v);lsRoadSelected=-1;lsRoadRender();lsRoadSay('Estrada carregada. Ajuste pontos e propriedades e clique Atualizar estrada.')}
+function lsRoadDuplicate(){if(!lsRoadPoints.length)return lsRoadSay('Carregue ou desenhe um percurso primeiro.');lsRoadEditing='';lsRoadPoints=lsRoadPoints.map(p=>p.clone().add(new THREE.Vector3(3,0,3)));lsRoadRender();lsRoadSay('Cópia do caminho preparada. Clique Gerar estrada.')}
+function lsRoadTypeChanged(){const p=lsRoadProfiles[rsType.value];rsWidth.value=p[0];rsWidthVal.textContent=p[0]+' m';rsShoulder.value=p[1];rsShoulderVal.textContent=p[1]+' m';rsSurface.value=p[2];rsColor.value=p[3]}
+function lsRoadJunction(kind){if(lsRoadPoints.length<2)return lsRoadSay('Desenhe pelo menos dois pontos primeiro.');const c=lsRoadCurve(lsRoadPoints).getPointAt(.5),id='junction_'+Date.now(),r=kind==='round'?+rsRound.value:Math.max(4,+rsWidth.value*.8),geo=new THREE.CircleGeometry(r,kind==='round'?64:4);geo.rotateX(-Math.PI/2);const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0x34383d,roughness:.95,side:THREE.DoubleSide}));m.position.set(c.x,lsRoadGround(c.x,c.z)+.2,c.z);m.name=kind==='round'?'Rotatória':'Área de cruzamento';lsRoadRegister(m,id,'junction',{kind,radius:r,center:{x:c.x,y:c.y,z:c.z}});if(kind==='round'){const island=new THREE.Mesh(new THREE.CircleGeometry(r*.55,48),new THREE.MeshStandardMaterial({color:0x527c42,side:THREE.DoubleSide}));island.geometry.rotateX(-Math.PI/2);island.position.set(c.x,lsRoadGround(c.x,c.z)+.24,c.z);island.name='Ilha central da rotatória';lsRoadRegister(island,id,'island',{kind,radius:r})}if(typeof commit==='function')commit();lsRoadSay(kind==='round'?'Rotatória criada no centro do percurso.':'Área de cruzamento criada no centro do percurso.')}
+function lsRoadCaptureDown(e){if(!lsRoadE('lsRoadStudio')?.classList.contains('open')||e.target!==renderer?.domElement)return;if(lsRoadMode==='add'){e.preventDefault();e.stopImmediatePropagation()}else if(lsRoadMode==='edit'&&lsRoadPoints.length){const r=renderer.domElement.getBoundingClientRect(),v=new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),ray=new THREE.Raycaster();ray.setFromCamera(v,activeCamera||camera);const hit=ray.intersectObjects(lsRoadMarkers)[0];if(hit){lsRoadDrag=hit.object.userData.roadPoint;lsRoadSelected=lsRoadDrag;lsRoadRender();e.preventDefault();e.stopImmediatePropagation()}}}
+function lsRoadCaptureMove(e){if(lsRoadDrag<0)return;const p=lsRoadRay(e);if(p){lsRoadPoints[lsRoadDrag].copy(p);lsRoadRender()}e.preventDefault();e.stopImmediatePropagation()}
+function lsRoadCaptureUp(e){if(lsRoadDrag>=0){lsRoadDrag=-1;if(typeof commit==='function')commit();return}if(!lsRoadE('lsRoadStudio')?.classList.contains('open')||lsRoadMode!=='add'||e.target!==renderer?.domElement)return;const p=lsRoadRay(e);if(p){e.preventDefault();e.stopImmediatePropagation();lsRoadAddPoint(p)}}
+window.addEventListener('load',()=>setTimeout(()=>{if(renderer?.domElement){renderer.domElement.addEventListener('pointerdown',lsRoadCaptureDown,true);renderer.domElement.addEventListener('pointermove',lsRoadCaptureMove,true);renderer.domElement.addEventListener('pointerup',lsRoadCaptureUp,true)}lsRoadRefresh()},350));
+
+</script>
+
+
+<div id="lsRoadStudio" aria-label="LS Road Studio" aria-hidden="true">
+ <div class="rs-head"><strong><i class="fa-solid fa-road"></i> LS ROAD STUDIO 2.0</strong><button class="rs-close" onclick="lsRoadStudioToggle(false)">×</button></div>
+ <div class="rs-body">
+ <section class="rs-card"><h4>① Percurso e edição</h4><div class="rs-grid"><button class="rs-btn selected" id="rsModeAdd" onclick="lsRoadSetMode('add')">＋ Adicionar pontos</button><button class="rs-btn" id="rsModeEdit" onclick="lsRoadSetMode('edit')">✥ Editar pontos</button></div><div class="rs-status" id="rsHelp">Gere um terreno, ative Adicionar pontos e toque no mapa. Em Editar, arraste os marcadores.</div><div class="rs-grid"><button class="rs-btn" onclick="lsRoadInsertPoint()">＋ Inserir ponto</button><button class="rs-btn danger" onclick="lsRoadDeletePoint()">− Excluir ponto</button></div><div class="rs-points" id="rsPointList"></div><label>Suavidade da curva <output id="rsCurveVal">0.50</output></label><input id="rsCurve" type="range" min="0" max="1" step=".05" value=".5" oninput="rsCurveVal.textContent=this.value"><div class="rs-grid"><button class="rs-btn" onclick="lsRoadUndoPoint()">↶ Desfazer</button><button class="rs-btn" onclick="lsRoadClearPoints()">Limpar percurso</button></div></section>
+ <section class="rs-card"><h4>② Tipo, largura e acostamento</h4><label>Tipo de estrada</label><select id="rsType" onchange="lsRoadTypeChanged()"><option value="urban">Rua urbana / residencial</option><option value="avenue">Avenida</option><option value="highway">Rodovia</option><option value="rural">Estrada rural</option><option value="gravel">Cascalho</option><option value="cobble">Paralelepípedo</option><option value="race">Pista de corrida</option><option value="industrial">Via industrial</option></select><label>Largura da pista <output id="rsWidthVal">7 m</output></label><input id="rsWidth" type="range" min="2.5" max="30" step=".5" value="7" oninput="rsWidthVal.textContent=this.value+' m'"><label>Acostamento <output id="rsShoulderVal">1.5 m</output></label><input id="rsShoulder" type="range" min="0" max="6" step=".25" value="1.5" oninput="rsShoulderVal.textContent=this.value+' m'"><label>Elevação <output id="rsLiftVal">0.18 m</output></label><input id="rsLift" type="range" min=".05" max=".6" step=".01" value=".18" oninput="rsLiftVal.textContent=this.value+' m'"><label class="rs-check"><input id="rsConform" type="checkbox" checked> Adaptar ao relevo</label><label class="rs-check"><input id="rsVariable" type="checkbox" checked> Largura variável por ponto</label><div class="rs-status">Na lista de pontos, use a largura individual para criar alargamentos e estreitamentos.</div></section>
+ <section class="rs-card"><h4>③ Calçadas e meio-fios</h4><label class="rs-check"><input id="rsSidewalk" type="checkbox" checked> Calçadas nos dois lados</label><label>Largura da calçada <output id="rsWalkVal">2 m</output></label><input id="rsWalk" type="range" min=".5" max="6" step=".25" value="2" oninput="rsWalkVal.textContent=this.value+' m'"><label>Altura do meio-fio <output id="rsCurbVal">0.18 m</output></label><input id="rsCurb" type="range" min=".05" max=".4" step=".01" value=".18" oninput="rsCurbVal.textContent=this.value+' m'"></section>
+ <section class="rs-card"><h4>④ Materiais e sinalização</h4><label>Material da pista</label><select id="rsSurface"><option value="asphalt">Asfalto PBR</option><option value="asphaltOld">Asfalto desgastado</option><option value="concrete">Concreto</option><option value="dirt">Terra compactada</option><option value="gravel">Cascalho</option><option value="cobble">Paralelepípedo</option><option value="race">Asfalto de corrida</option></select><label>Cor do pavimento</label><input id="rsColor" type="color" value="#34383d" style="width:100%;height:32px"><label>Rugosidade <output id="rsRoughVal">0.92</output></label><input id="rsRough" type="range" min=".2" max="1" step=".02" value=".92" oninput="rsRoughVal.textContent=this.value"><label class="rs-check"><input id="rsMarkings" type="checkbox" checked> Sinalização horizontal</label><label class="rs-check"><input id="rsCenter" type="checkbox" checked> Faixa central</label><label class="rs-check"><input id="rsEdges" type="checkbox" checked> Faixas laterais</label><label class="rs-check"><input id="rsCross" type="checkbox"> Faixa de pedestres nas extremidades</label></section>
+ <section class="rs-card"><h4>⑤ Cruzamentos e rotatórias</h4><div class="rs-grid"><button class="rs-btn" onclick="lsRoadJunction('cross')">＋ Cruzamento</button><button class="rs-btn" onclick="lsRoadJunction('round')">＋ Rotatória</button></div><label>Raio da rotatória <output id="rsRoundVal">9 m</output></label><input id="rsRound" type="range" min="3" max="24" step=".5" value="9" oninput="rsRoundVal.textContent=this.value+' m'"><div class="rs-status">O elemento será colocado no centro do caminho desenhado.</div></section>
+ <section class="rs-card"><h4>⑥ Salvar e editar estradas existentes</h4><select id="rsExisting" onchange="lsRoadExisting=this.value"><option value="">Nova estrada</option></select><div class="rs-grid"><button class="rs-btn" onclick="lsRoadLoad()">Carregar para editar</button><button class="rs-btn" onclick="lsRoadDuplicate()">Duplicar percurso</button></div><div class="rs-status">A geometria gerada entra na cena e no histórico. Salve o projeto para guardar a estrada junto com o restante da cena.</div></section>
+ </div><div class="rs-foot"><button class="rs-btn" onclick="lsRoadUpdate()">↻ Atualizar estrada</button><button class="rs-btn primary" onclick="lsRoadGenerate()">✦ Gerar estrada</button></div>
+</div>
+
+<style id="ls3-suite-style">
+#ls3SuiteLaunch{position:absolute;top:10px;right:10px;z-index:180;background:#102536;border:1px solid #29d4ff;color:#eafaff;border-radius:9px;padding:9px 12px;font-weight:800;font-size:12px;box-shadow:0 5px 18px #0009}
+#ls3Suite{position:absolute;top:52px;right:10px;bottom:12px;width:min(365px,calc(100vw - 20px));max-height:calc(100% - 64px);z-index:179;display:none;flex-direction:column;background:#0d141e;border:1px solid #2b435a;border-radius:12px;box-shadow:0 14px 36px #000b;color:#edf6ff;overflow:hidden}
+#ls3Suite.open{display:flex}
+#ls3Suite .suite-head{display:flex;align-items:center;justify-content:space-between;padding:11px 12px;background:#111e2b;border-bottom:1px solid #2b435a;font-weight:900}
+#ls3Suite .suite-close{background:#26394b;border:0;border-radius:6px;color:white;padding:5px 10px}
+#ls3Suite .suite-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:7px;background:#0a1119}
+#ls3Suite .suite-tab{border:1px solid #2b435a;background:#172535;color:#c7d9e9;border-radius:6px;padding:8px 2px;font-size:10px;font-weight:800}
+#ls3Suite .suite-tab.active{background:#29d4ff;color:#06121b;border-color:#29d4ff}
+#ls3Suite .suite-content{overflow:auto;overscroll-behavior:contain;padding:10px;display:none;gap:9px;flex-direction:column}
+#ls3Suite .suite-content.active{display:flex}
+#ls3Suite .suite-card{background:#121e2b;border:1px solid #2a4054;border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:7px}
+#ls3Suite h4{font-size:11px;color:#29d4ff;margin:0}
+#ls3Suite label{font-size:11px;color:#c5d4e2;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#ls3Suite input,#ls3Suite select{background:#08111a;color:#fff;border:1px solid #30475d;border-radius:6px;padding:7px;min-width:0}
+#ls3Suite input[type=range]{width:58%}
+#ls3Suite .suite-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#ls3Suite button.suite-action{background:#1a2b3d;color:#eaf6ff;border:1px solid #38536c;border-radius:7px;padding:9px 7px;font-weight:800;font-size:11px}
+#ls3Suite button.suite-action.primary{background:#29d4ff;color:#06121b;border-color:#29d4ff}
+#ls3Suite .suite-note{font-size:10px;color:#91a8bb;line-height:1.4}
+#ls3Suite .suite-stat{font-size:11px;color:#c7d9e9;line-height:1.7;white-space:pre-line}
+@media(max-width:760px){#ls3Suite{top:48px;bottom:8px;width:min(350px,calc(100vw - 16px));right:8px}#ls3SuiteLaunch{top:8px;right:8px;padding:8px 10px}}
+</style>
+
+<aside id="ls3Suite" aria-label="Ferramentas avançadas LS Studio">
+ <div class="suite-head"><span>LS WORLD & SCENE STUDIO 3.0</span><button class="suite-close" onclick="ls3SuiteToggle(false)">Fechar</button></div>
+ <div class="suite-tabs">
+  <button class="suite-tab active" data-suite-tab="world" onclick="ls3SuiteTab('world',this)">TERRENO</button>
+  <button class="suite-tab" data-suite-tab="roads" onclick="ls3SuiteTab('roads',this)">ESTRADAS</button>
+  <button class="suite-tab" data-suite-tab="objects" onclick="ls3SuiteTab('objects',this)">OBJETOS</button>
+  <button class="suite-tab" data-suite-tab="scene" onclick="ls3SuiteTab('scene',this)">CENA</button><button class="suite-tab" data-suite-tab="components" onclick="ls3SuiteTab('components',this)">COMPONENTES</button><button class="suite-tab" data-suite-tab="motion" onclick="ls3SuiteTab('motion',this)">ANIMAÇÃO</button><button class="suite-tab" data-suite-tab="logic" onclick="ls3SuiteTab('logic',this)">FÍSICA / LÓGICA</button>
+ </div>
+ <section class="suite-content active" data-suite-page="world">
+  <div class="suite-card"><h4>ESCULTURA AVANÇADA</h4>
+   <label>Formato do pincel <select id="ls3BrushShape"><option value="circle">Circular suave</option><option value="square">Quadrado</option></select></label>
+   <label>Força <input id="ls3BrushStrength" type="range" min="1" max="100" value="35"><span id="ls3BrushStrengthVal">35%</span></label>
+   <label>Altura para nivelar (m) <input id="ls3FlattenHeight" type="number" value="2" step=".1"></label>
+   <div class="suite-grid"><button class="suite-action" onclick="ls3SetTerrainTool('flatten')">Nivelar na altura</button><button class="suite-action" onclick="ls3SetTerrainTool('noise')">Ruído / irregularidade</button><button class="suite-action" onclick="ls3SetTerrainTool('raise')">Elevar terreno</button><button class="suite-action" onclick="ls3SetTerrainTool('lower')">Abaixar terreno</button></div>
+   <div class="suite-note">Use o botão de edição do Terrain Lab para esculpir. O bloqueio da câmera existente continua funcionando.</div>
+  </div>
+  <div class="suite-card"><h4>PINTURA DE CAMADAS DO TERRENO</h4>
+   <label>Camada <select id="ls3TerrainLayer"><option value="grass">Grama</option><option value="soil">Terra</option><option value="sand">Areia</option><option value="rock">Rocha</option><option value="snow">Neve</option><option value="asphalt">Asfalto</option></select></label>
+   <label>Intensidade <input id="ls3PaintStrength" type="range" min="5" max="100" value="65"></label>
+   <button class="suite-action primary" onclick="ls3SetTerrainTool('paint')">Ativar pincel de pintura</button>
+   <div class="suite-note">Pinta as cores dos vértices da malha, sem substituir a geometria, as texturas do Inspector ou o histórico.</div>
+  </div>
+ </section>
+ <section class="suite-content" data-suite-page="roads">
+  <div class="suite-card"><h4>CURVAS BÉZIER E PERFIL DA VIA</h4>
+   <label>Curva <select id="ls3RoadCurveType"><option value="bezier">Bézier cúbica suave</option><option value="centripetal">Catmull-Rom centrípeta</option></select></label>
+   <div class="suite-note">A curva escolhida é usada pelo Road Studio ao gerar, atualizar e pré-visualizar o percurso.</div>
+   <div class="suite-grid"><button class="suite-action" onclick="lsRoadSetMode('add');lsRoadStudioToggle(true)">Adicionar pontos</button><button class="suite-action" onclick="lsRoadSetMode('edit');lsRoadStudioToggle(true)">Editar pontos</button></div>
+  </div>
+  <div class="suite-card"><h4>ELEMENTOS URBANOS AUTOMÁTICOS</h4>
+   <label>Espaçamento <input id="ls3RoadSpacing" type="number" min="4" max="60" value="18"> m</label>
+   <div class="suite-grid"><button class="suite-action" onclick="ls3RoadFurniture('light')">Postes de iluminação</button><button class="suite-action" onclick="ls3RoadFurniture('tree')">Árvores laterais</button><button class="suite-action" onclick="ls3RoadFurniture('bollard')">Balizadores</button><button class="suite-action" onclick="ls3RoadFurniture('sign')">Placas simples</button></div>
+   <div class="suite-note">Selecione ou carregue uma estrada no LS Road Studio antes de distribuir os elementos.</div>
+  <div class="suite-card"><h4>FAIXAS, CANTEIRO E CICLOVIA</h4>
+   <label>Faixas de rolamento <input id="ls3RoadLanes" type="number" min="1" max="8" value="2"></label>
+   <label>Largura do canteiro (m) <input id="ls3RoadMedian" type="number" min="0" max="12" step=".5" value="1.5"></label>
+   <div class="suite-grid"><button class="suite-action" onclick="ls3RoadMarking('lanes')">Criar faixas</button><button class="suite-action" onclick="ls3RoadMarking('median')">Criar canteiro</button><button class="suite-action" onclick="ls3RoadMarking('cycle')">Criar ciclovia</button><button class="suite-action" onclick="ls3RoadMarking('parking')">Vagas de estacionamento</button></div>
+   <button class="suite-action" onclick="ls3RoadMarking('traffic')">Adicionar semáforos no percurso</button>
+  </div>
+  </div>
+ </section>
+ <section class="suite-content" data-suite-page="objects">
+  <div class="suite-card"><h4>PINCEL DE OBJETOS / VEGETAÇÃO</h4>
+   <label>Raio de distribuição <input id="ls3ScatterRadius" type="range" min="2" max="35" value="12"><span id="ls3ScatterRadiusVal">12 m</span></label>
+   <label>Escala aleatória <input id="ls3ScatterScale" type="range" min="20" max="200" value="100"><span id="ls3ScatterScaleVal">100%</span></label>
+   <button class="suite-action primary" id="ls3ScatterToggle" onclick="ls3ScatterToggle()">Ativar pincel com objeto selecionado</button>
+   <div class="suite-note" id="ls3ScatterStatus">Selecione uma árvore, poste ou objeto. Depois toque no terreno para distribuir cópias.</div>
+  </div>
+  <div class="suite-card"><h4>DISTRIBUIÇÃO E ALINHAMENTO</h4>
+   <label>Colunas <input id="ls3GridCols" type="number" min="1" max="30" value="4"></label>
+   <label>Linhas <input id="ls3GridRows" type="number" min="1" max="30" value="3"></label>
+   <label>Espaçamento <input id="ls3GridStep" type="number" min=".2" max="100" step=".2" value="3"> m</label>
+   <div class="suite-grid"><button class="suite-action" onclick="ls3DuplicateGrid()">Duplicar em grade</button><button class="suite-action" onclick="ls3AlignToTerrain()">Alinhar ao terreno</button></div>
+  <div class="suite-card"><h4>CONSTRUÇÃO MODULAR</h4>
+   <label>Largura da casa <input id="ls3BuildingWidth" type="number" min="4" max="40" value="10"> m</label>
+   <label>Profundidade <input id="ls3BuildingDepth" type="number" min="4" max="40" value="8"> m</label>
+   <label>Andares <input id="ls3BuildingFloors" type="number" min="1" max="8" value="2"></label>
+   <div class="suite-grid"><button class="suite-action primary" onclick="ls3BuildHouse()">Gerar casa modular</button><button class="suite-action" onclick="ls3BuildFence()">Criar muro / cerca</button></div>
+   <div class="suite-note">Gera paredes, lajes, telhado, porta e janelas como peças separadas para editar no Inspector e Outliner.</div>
+  </div>
+  </div>
+ </section>
+
+ <section class="suite-content" data-suite-page="components">
+  <div class="suite-card"><h4>BIBLIOTECA DE COMPONENTES 3D</h4>
+   <div class="suite-note">Importe o pacote GLB da floresta. Cada malha será identificada e disponibilizada individualmente para inserir na cena.</div>
+   <input id="ls3ComponentFiles" type="file" accept=".glb,.gltf" multiple>
+   <div class="suite-grid"><button class="suite-action primary" onclick="ls3ImportComponents()">Importar e separar modelos</button><button class="suite-action" onclick="ls3ClearComponentLibrary()">Limpar biblioteca</button></div>
+   <div class="ls3-library-toolbar">
+    <input id="ls3ComponentSearch" placeholder="Pesquisar componentes..." oninput="ls3RenderComponentLibrary()">
+    <select id="ls3ComponentCategory" onchange="ls3RenderComponentLibrary()"><option value="all">Todas as categorias</option><option value="trees">Árvores</option><option value="rocks">Rochas</option><option value="plants">Vegetação</option><option value="buildings">Construções</option><option value="props">Objetos</option><option value="other">Outros</option></select>
+    <button class="suite-action" id="ls3FavoritesOnly" onclick="ls3ToggleFavorites()">☆ Favoritos</button>
+   </div>
+   <div id="ls3ComponentStatus" class="suite-note">Biblioteca local: importe GLB/GLTF para montar seu catálogo.</div>
+   <div id="ls3ComponentList" class="suite-component-list"></div>
+  </div>
+  <div class="suite-card"><h4>ADICIONAR E DISTRIBUIR</h4>
+   <label>Quantidade <input id="ls3ComponentCount" type="number" min="1" max="200" value="1"></label>
+   <label>Variação de escala <input id="ls3ComponentVariation" type="range" min="0" max="80" value="15"></label>
+   <div class="suite-note">Escolha um componente acima para inserir cópias independentes. A biblioteca permanece disponível enquanto o editor estiver aberto.</div>
+  </div>
+ </section>
+ <section class="suite-content" data-suite-page="motion">
+  <div class="suite-card"><h4>ANIMATION STUDIO — KEYFRAMES</h4>
+   <label>Tempo (segundos) <input id="ls3AnimTime" type="range" min="0" max="10" step=".1" value="0"><span id="ls3AnimTimeLabel">0.0 s</span></label>
+   <div class="suite-grid"><button class="suite-action primary" onclick="ls3AnimAddKey()">Adicionar keyframe da seleção</button><button class="suite-action" onclick="ls3AnimPlay()">▶ Reproduzir</button><button class="suite-action" onclick="ls3AnimStop()">Parar</button><button class="suite-action" onclick="ls3AnimClear()">Limpar animação</button></div>
+   <div id="ls3AnimTrack" class="suite-note">Selecione um objeto e grave keyframes para posição, rotação e escala.</div>
+   <label><input id="ls3AnimLoop" type="checkbox" checked> Repetir animação</label>
+  </div>
+ </section>
+ <section class="suite-content" data-suite-page="logic">
+  <div class="suite-card"><h4>PHYSICS STUDIO</h4>
+   <label>Massa <input id="ls3PhysicsMass" type="number" min=".1" max="1000" value="1"></label>
+   <label>Gravidade <input id="ls3PhysicsGravity" type="number" min="0" max="40" step=".1" value="9.8"></label>
+   <div class="suite-grid"><button class="suite-action primary" onclick="ls3PhysicsEnable()">Ativar gravidade na seleção</button><button class="suite-action" onclick="ls3PhysicsDisable()">Desativar física</button><button class="suite-action" onclick="ls3PhysicsReset()">Restaurar posições</button></div>
+   <div id="ls3PhysicsStatus" class="suite-note">Simulação simplificada de gravidade com colisão contra o terreno.</div>
+  </div>
+  <div class="suite-card"><h4>VISUAL SCRIPT — EVENTOS</h4>
+   <label>Evento <select id="ls3LogicEvent"><option value="click">Ao selecionar objeto</option><option value="start">Ao iniciar teste</option></select></label>
+   <label>Ação <select id="ls3LogicAction"><option value="spin">Girar continuamente</option><option value="bob">Flutuar para cima e baixo</option><option value="hide">Ocultar / mostrar</option></select></label>
+   <button class="suite-action primary" onclick="ls3LogicBind()">Conectar evento à seleção</button>
+   <button class="suite-action" onclick="ls3LogicClear()">Remover comportamento da seleção</button>
+   <div id="ls3LogicStatus" class="suite-note">Selecione um objeto, escolha evento e ação e conecte o comportamento.</div>
+  </div>
+ </section>
+
+ <section class="suite-content" data-suite-page="scene">
+  <div class="suite-card"><h4>CAMADAS DA CENA</h4>
+   <label>Nova camada <input id="ls3LayerName" maxlength="24" placeholder="Ex.: Iluminação"></label>
+   <button class="suite-action primary" onclick="ls3AssignLayer()">Atribuir seleção à camada</button>
+   <div class="suite-grid"><select id="ls3LayerSelect"><option value="Geral">Geral</option></select><button class="suite-action" onclick="ls3ToggleLayer()">Mostrar / ocultar camada</button></div>
+   <div class="suite-note">Camadas organizam objetos sem alterar grupos, hierarquia ou o Outliner existente.</div>
+  </div>
+  <div class="suite-card"><h4>PROTEÇÃO E ORGANIZAÇÃO</h4>
+   <div class="suite-grid"><button class="suite-action" onclick="ls3LockSelection(true)">Bloquear seleção</button><button class="suite-action" onclick="ls3LockSelection(false)">Desbloquear seleção</button><button class="suite-action" onclick="ls3SelectLayer()">Selecionar camada</button><button class="suite-action" onclick="ls3ClearScatter()">Sair do pincel</button></div>
+  </div>
+  <div class="suite-card"><h4>PREFABS / BIBLIOTECA DA CENA</h4>
+   <label>Nome do prefab <input id="ls3PrefabName" maxlength="30" placeholder="Ex.: Casa residencial"></label>
+   <div class="suite-grid"><button class="suite-action" onclick="ls3SavePrefab()">Salvar seleção</button><button class="suite-action" onclick="ls3SpawnPrefab()">Inserir prefab</button></div>
+   <div class="suite-note" id="ls3PrefabStatus">Os prefabs ficam disponíveis na biblioteca local deste navegador.</div>
+  </div>
+  <div class="suite-card"><h4>OTIMIZAÇÃO DA CENA</h4>
+   <label>Distância de referência <input id="ls3CullDistance" type="range" min="50" max="500" value="180"><span id="ls3CullDistanceVal">180 m</span></label>
+   <div class="suite-grid"><button class="suite-action" onclick="ls3SetFrustum(true)">Frustum culling</button><button class="suite-action" onclick="ls3SetFrustum(false)">Desativar frustum</button><button class="suite-action primary" onclick="ls3DistanceCullSet(true)">LOD por distância</button><button class="suite-action" onclick="ls3DistanceCullSet(false)">Restaurar objetos</button></div>
+   <div class="suite-note">Usa os limites geométricos da Three.js para evitar desenhar objetos fora da câmera. Não reduz a geometria original nem altera a exportação.</div>
+  </div>
+  <div class="suite-card"><h4>DIAGNÓSTICO DE DESEMPENHO</h4><button class="suite-action primary" onclick="ls3RefreshDiagnostics()">Atualizar estatísticas</button><div class="suite-stat" id="ls3SuiteStats">Aguardando leitura da cena…</div></div>
+ </section>
+</aside>
+<script id="ls3-suite-runtime">
+let ls3ScatterActive=false,ls3LayerVisibility={Geral:true},ls3SceneLayers=['Geral'];
+function ls3SuiteToggle(force){const p=document.getElementById('ls3Suite');if(!p)return;p.classList.toggle('open',typeof force==='boolean'?force:!p.classList.contains('open'));}
+function ls3SuiteTab(name,btn){document.querySelectorAll('#ls3Suite .suite-tab').forEach(x=>x.classList.toggle('active',x.dataset.suiteTab===name));document.querySelectorAll('#ls3Suite .suite-content').forEach(x=>x.classList.toggle('active',x.dataset.suitePage===name));}
+function ls3SetTerrainTool(tool){if(typeof lsTerrainTool==='function')lsTerrainTool(tool);else if(typeof lsTerrainToolName!=='undefined')lsTerrainToolName=tool;const p=document.getElementById('lsTerrainPanel');if(p&&!p.classList.contains('open')&&typeof lsTerrainToggle==='function')lsTerrainToggle(true);if(typeof lsTerrainSculptToggle==='function'&&!lsTerrainSculptEnabled)lsTerrainSculptToggle(true);if(typeof lsTerrainStatus==='function')lsTerrainStatus('Ferramenta avançada: '+tool+'. Toque e arraste no terreno.');}
+document.addEventListener('DOMContentLoaded',()=>{const bind=(id,fn)=>{const e=document.getElementById(id);if(e)e.addEventListener('input',fn)};bind('ls3BrushStrength',e=>{});const s=document.getElementById('ls3BrushStrength');if(s)s.addEventListener('input',()=>document.getElementById('ls3BrushStrengthVal').textContent=s.value+'%');const r=document.getElementById('ls3ScatterRadius');if(r)r.addEventListener('input',()=>document.getElementById('ls3ScatterRadiusVal').textContent=r.value+' m');const sc=document.getElementById('ls3ScatterScale');if(sc)sc.addEventListener('input',()=>document.getElementById('ls3ScatterScaleVal').textContent=sc.value+'%');});
+/* Escultura: mantém a lógica original e amplia formato, força, nivelamento e pintura por camada. */
+lsTerrainBrushDown=function(e){
+ if(!lsTerrainMesh||!document.getElementById('lsTerrainPanel')?.classList.contains('open'))return;
+ const rect=renderer.domElement.getBoundingClientRect(),mouse=new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),ray=new THREE.Raycaster();ray.setFromCamera(mouse,activeCamera||camera);const hit=ray.intersectObject(lsTerrainMesh);if(!hit.length)return;
+ e.preventDefault();const p=hit[0].point,geo=lsTerrainMesh.geometry,pos=geo.attributes.position,r=+document.getElementById('ltBrush').value,worldRadius=lsTerrainState.size*r/100,shape=document.getElementById('ls3BrushShape')?.value||'circle',strength=(+(document.getElementById('ls3BrushStrength')?.value||35))/35;
+ const colorAttr=geo.attributes.color,tool=lsTerrainToolName,layer=document.getElementById('ls3TerrainLayer')?.value,paintColors={grass:0x4d8b42,soil:0x795438,sand:0xd6c18a,rock:0x777a7d,snow:0xe7f1f5,asphalt:0x34383d},paintColor=new THREE.Color(paintColors[layer]||0x4d8b42),paintMix=(+(document.getElementById('ls3PaintStrength')?.value||65))/100;
+ let changed=false;
+ for(let i=0;i<pos.count;i++){
+  const dx=pos.getX(i)-p.x,dz=pos.getZ(i)-p.z,d=shape==='square'?Math.max(Math.abs(dx),Math.abs(dz)):Math.hypot(dx,dz);if(d>worldRadius)continue;
+  const w=Math.pow(Math.max(0,1-d/worldRadius),1.5),idx=i;
+  if(tool==='raise')pos.setY(idx,pos.getY(idx)+w*lsTerrainState.height*.018*strength);
+  else if(tool==='lower')pos.setY(idx,pos.getY(idx)-w*lsTerrainState.height*.018*strength);
+  else if(tool==='flatten'){const target=+(document.getElementById('ls3FlattenHeight')?.value||p.y);pos.setY(idx,pos.getY(idx)+(target-pos.getY(idx))*w*.25*strength);}
+  else if(tool==='smooth'){const step=lsTerrainState.size/lsTerrainState.res*1.6;let sum=0,count=0;for(let j=0;j<pos.count;j++)if(Math.abs(pos.getX(j)-pos.getX(i))<step&&Math.abs(pos.getZ(j)-pos.getZ(i))<step){sum+=pos.getY(j);count++;}if(count)pos.setY(idx,pos.getY(idx)+(sum/count-pos.getY(idx))*w*.35*strength);}
+  else if(tool==='noise')pos.setY(idx,pos.getY(idx)+(Math.random()-.5)*lsTerrainState.height*.025*w*strength);
+  else if(tool==='paint'&&colorAttr){const old=new THREE.Color(colorAttr.getX(i),colorAttr.getY(i),colorAttr.getZ(i));old.lerp(paintColor,w*paintMix);colorAttr.setXYZ(i,old.r,old.g,old.b);colorAttr.needsUpdate=true;}
+  changed=true;
+ }
+ if(changed){pos.needsUpdate=true;if(tool!=='paint'&&colorAttr)colorAttr.needsUpdate=true;geo.computeVertexNormals();geo.computeBoundingSphere();if(typeof commitSoon==='function')commitSoon();else if(typeof commit==='function')commit();}
+};
+/* Road Studio: curvas Bézier cúbicas por trechos, preservando os pontos editáveis existentes. */
+class LS3BezierCurve extends THREE.Curve{
+ constructor(points){super();this.points=points;}
+ getPoint(t,target=new THREE.Vector3()){
+  const p=this.points,n=p.length-1;if(n<1)return target.copy(p[0]||new THREE.Vector3());
+  const v=Math.min(n-1,Math.floor(t*n)),u=t*n-v,a=p[Math.max(0,v-1)],b=p[v],c=p[v+1],d=p[Math.min(n,v+2)];
+  const c1=b.clone().add(c.clone().sub(a).multiplyScalar(1/6)),c2=c.clone().sub(d.clone().sub(b).multiplyScalar(1/6));
+  const k=1-u;return target.set(0,0,0).addScaledVector(b,k*k*k).addScaledVector(c1,3*k*k*u).addScaledVector(c2,3*k*u*u).addScaledVector(c,u*u*u);
+ }
+}
+const ls3RoadCurveOriginal=lsRoadCurve;
+lsRoadCurve=function(points){return document.getElementById('ls3RoadCurveType')?.value==='centripetal'?ls3RoadCurveOriginal(points):new LS3BezierCurve(points);};
+/* Distribuição de elementos urbanos ao longo da estrada atualmente carregada. */
+function ls3RoadFurniture(type){
+ if(typeof lsRoadRecords==='undefined'||!lsRoadRecords.size)return typeof lsRoadSay==='function'?lsRoadSay('Crie ou carregue uma estrada primeiro.'):toast('Crie ou carregue uma estrada primeiro.');
+ const id=typeof lsRoadEditing!=='undefined'&&lsRoadEditing?lsRoadEditing:[...lsRoadRecords.keys()].at(-1),rec=lsRoadRecords.get(id);if(!rec||rec.points.length<2)return toast('Estrada sem pontos suficientes.');
+ const curve=lsRoadCurve(rec.points),spacing=Math.max(4,Math.min(60,+document.getElementById('ls3RoadSpacing').value||18)),len=curve.getLength(),count=Math.max(2,Math.floor(len/spacing)),side=new THREE.Vector3();
+ for(let i=0;i<=count;i++){const t=i/count,p=curve.getPointAt(t),tan=curve.getTangentAt(t).setY(0).normalize();side.set(-tan.z,0,tan.x);
+  for(const sign of [-1,1]){
+   const q=p.clone().addScaledVector(side,sign*((rec.data.width||7)/2+(type==='tree'?4:2.2))),ground=typeof lsRoadGround==='function'?lsRoadGround(q.x,q.z):q.y;
+   let mesh;
+   if(type==='light'){mesh=new THREE.Mesh(new THREE.CylinderGeometry(.055,.09,5,7),new THREE.MeshStandardMaterial({color:0x555d65,roughness:.7}));mesh.position.set(q.x,ground+2.5,q.z);mesh.name='Poste de iluminação';}
+   else if(type==='tree'){mesh=new THREE.Mesh(new THREE.ConeGeometry(1.05,3.8,7),new THREE.MeshStandardMaterial({color:0x347343,roughness:1}));mesh.position.set(q.x,ground+2,q.z);mesh.name='Árvore de rua';}
+   else if(type==='bollard'){mesh=new THREE.Mesh(new THREE.CylinderGeometry(.13,.16,.8,8),new THREE.MeshStandardMaterial({color:0xe9c94b,roughness:.8}));mesh.position.set(q.x,ground+.4,q.z);mesh.name='Balizador';}
+   else{mesh=new THREE.Mesh(new THREE.BoxGeometry(.12,2,.9),new THREE.MeshStandardMaterial({color:0x2779c7,roughness:.7}));mesh.position.set(q.x,ground+2,q.z);mesh.name='Placa de trânsito';}
+   mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData.lsRoadFurniture=true;scene.add(mesh);sceneMeshes.push(mesh);
+  }
+ }
+ updateOutliner();commit();toast('Elementos urbanos distribuídos ao longo da estrada.');
+}
+/* Pincel de objetos: toque no terreno para instanciar cópias do objeto selecionado. */
+function ls3ScatterToggle(){ls3ScatterActive=!ls3ScatterActive;const b=document.getElementById('ls3ScatterToggle');b.textContent=ls3ScatterActive?'Desativar pincel de objetos':'Ativar pincel com objeto selecionado';document.getElementById('ls3ScatterStatus').textContent=ls3ScatterActive?'Pincel ativo: toque no terreno para posicionar cópias.':'Pincel desativado.';if(ls3ScatterActive&&!selectedMesh){ls3ScatterActive=false;b.textContent='Ativar pincel com objeto selecionado';toast('Selecione um objeto antes de ativar.');}}
+function ls3ScatterPointer(e){
+ if(!ls3ScatterActive||!lsTerrainMesh||e.target!==renderer.domElement)return;
+ const rect=renderer.domElement.getBoundingClientRect(),v=new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),ray=new THREE.Raycaster();ray.setFromCamera(v,activeCamera||camera);const hit=ray.intersectObject(lsTerrainMesh);if(!hit.length)return;
+ e.preventDefault();e.stopImmediatePropagation();const center=hit[0].point,r=+(document.getElementById('ls3ScatterRadius').value||12),scale=(+(document.getElementById('ls3ScatterScale').value||100))/100,spacing=Math.max(.8,r*.22),count=Math.min(70,Math.max(1,Math.floor(Math.PI*r*r/(spacing*spacing))));
+ for(let i=0;i<count;i++){const a=Math.random()*Math.PI*2,d=Math.sqrt(Math.random())*r,x=center.x+Math.cos(a)*d,z=center.z+Math.sin(a)*d,y=lsTerrainHeightAt(x,z),clone=selectedMesh.clone();clone.material=Array.isArray(selectedMesh.material)?selectedMesh.material.map(m=>m.clone()):selectedMesh.material.clone();clone.name=(selectedMesh.name||'Objeto')+'_distribuido';clone.position.set(x,y, z);clone.rotation.y=Math.random()*Math.PI*2;const s=scale*(.7+Math.random()*.6);clone.scale.copy(selectedMesh.scale).multiplyScalar(s);clone.userData=Object.assign({},selectedMesh.userData,{scatterCopy:true});scene.add(clone);sceneMeshes.push(clone);}
+ updateOutliner();commit();toast(count+' cópias distribuídas.');
+}
+function ls3ClearScatter(){ls3ScatterActive=false;const b=document.getElementById('ls3ScatterToggle');if(b)b.textContent='Ativar pincel com objeto selecionado';}
+function ls3DuplicateGrid(){
+ if(!selectedMeshes?.length)return toast('Selecione pelo menos um objeto.');const cols=Math.max(1,Math.min(30,+document.getElementById('ls3GridCols').value||1)),rows=Math.max(1,Math.min(30,+document.getElementById('ls3GridRows').value||1)),step=Math.max(.2,+document.getElementById('ls3GridStep').value||3),base=selectedMeshes.slice(),clones=[];
+ for(let z=0;z<rows;z++)for(let x=0;x<cols;x++){if(!x&&!z)continue;for(const m of base){const c=m.clone();c.material=Array.isArray(m.material)?m.material.map(q=>q.clone()):m.material.clone();c.name=(m.name||'Objeto')+'_grade';c.position.copy(m.position).add(new THREE.Vector3(x*step,0,z*step));c.userData=Object.assign({},m.userData);delete c.userData.groupId;scene.add(c);sceneMeshes.push(c);clones.push(c);}}
+ updateOutliner();if(clones.length&&typeof setSelection==='function')setSelection(clones);commit();toast(clones.length+' cópias criadas em grade.');
+}
+function ls3AlignToTerrain(){if(!selectedMeshes?.length||!lsTerrainMesh)return toast('Selecione objetos e gere um terreno.');selectedMeshes.forEach(m=>{const b=new THREE.Box3().setFromObject(m),ground=lsTerrainHeightAt(m.position.x,m.position.z);m.position.y+=ground-b.min.y;});refreshSelection();commit();toast('Objetos alinhados à superfície do terreno.');}
+/* Camadas e bloqueio: o projeto já tinha bloqueio individual; aqui ganha gestão por camada. */
+function ls3AssignLayer(){const name=(document.getElementById('ls3LayerName').value||'').trim()||'Geral';if(!selectedMeshes?.length)return toast('Selecione objetos para atribuir à camada.');if(!ls3SceneLayers.includes(name))ls3SceneLayers.push(name);selectedMeshes.forEach(m=>m.userData.lsLayer=name);ls3LayerVisibility[name]=true;ls3RefreshLayerSelect();commit();toast('Objetos atribuídos à camada '+name+'.');}
+function ls3RefreshLayerSelect(){const s=document.getElementById('ls3LayerSelect');if(!s)return;const keep=s.value;s.innerHTML='';ls3SceneLayers.forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n+(ls3LayerVisibility[n]===false?' (oculta)':'');s.append(o)});if(ls3SceneLayers.includes(keep))s.value=keep;}
+function ls3ToggleLayer(){const n=document.getElementById('ls3LayerSelect').value;ls3LayerVisibility[n]=ls3LayerVisibility[n]===false;sceneMeshes.forEach(m=>{if((m.userData.lsLayer||'Geral')===n)m.visible=ls3LayerVisibility[n]});ls3RefreshLayerSelect();updateOutliner();commit();}
+function ls3SelectLayer(){const n=document.getElementById('ls3LayerSelect').value;setSelection(sceneMeshes.filter(m=>(m.userData.lsLayer||'Geral')===n&&m.visible&&!m.userData.locked));}
+function ls3LockSelection(lock){if(!selectedMeshes?.length)return toast('Selecione os objetos primeiro.');selectedMeshes.forEach(m=>m.userData.locked=!!lock);if(lock){transformControls.detach();selectedMeshes=[];selectedMesh=null;refreshSelection();}commit();toast(lock?'Objetos bloqueados.':'Objetos desbloqueados.');}
+function ls3RefreshDiagnostics(){const info=renderer?.info,mem=info?.memory||{},r=info?.render||{},fps=document.getElementById('v13FPS')?.textContent||'—';const text='Objetos na cena: '+sceneMeshes.length+'\nGeometrias GPU: '+(mem.geometries??'—')+'\nTexturas GPU: '+(mem.textures??'—')+'\nTriângulos no último frame: '+(r.triangles??'—')+'\nDraw calls: '+(r.calls??'—')+'\nFPS exibido: '+fps+'\nRAM estimada do aparelho: '+(navigator.deviceMemory||'não informado')+' GB';document.getElementById('ls3SuiteStats').textContent=text;}
+window.addEventListener('load',()=>{if(renderer?.domElement){renderer.domElement.addEventListener('pointerdown',ls3ScatterPointer,true);}ls3RefreshLayerSelect();setTimeout(ls3RefreshDiagnostics,900);});
+</script>
+
+
+<script id="ls3-suite-integration">
+/* Drag contínuo no pincel do terreno, com commit agrupado para o Undo não ficar poluído. */
+if(renderer?.domElement){
+ renderer.domElement.addEventListener('pointermove',e=>{
+  if(!lsTerrainSculptPointer||!e.buttons)return;
+  e.preventDefault();e.stopImmediatePropagation();lsTerrainBrushDown(e);
+ },true);
+}
+/* A camada e o bloqueio também fazem parte do estado de Undo/Redo. */
+const ls3BaseSnapshot=snapshot;
+snapshot=function(){return ls3BaseSnapshot().map(o=>Object.assign(o,{lsLayer:o.m.userData.lsLayer||'Geral',locked:!!o.m.userData.locked}));};
+const ls3BaseSigOf=sigOf;
+sigOf=function(s){return ls3BaseSigOf(s)+'#'+s.map(o=>(o.lsLayer||'Geral')+':'+(o.locked?1:0)).join(';');};
+const ls3BaseRestore=restore;
+restore=function(i){ls3BaseRestore(i);hist[i].s.forEach(o=>{o.m.userData.lsLayer=o.lsLayer||'Geral';o.m.userData.locked=!!o.locked;});selectedMeshes=selectedMeshes.filter(m=>!m.userData.locked);refreshSelection();ls3RefreshLayerSelect();};
+const ls3BaseRefreshLayers=ls3RefreshLayerSelect;
+ls3RefreshLayerSelect=function(){if(Array.isArray(sceneMeshes))sceneMeshes.forEach(m=>{const n=m.userData.lsLayer||'Geral';if(!ls3SceneLayers.includes(n))ls3SceneLayers.push(n);if(ls3LayerVisibility[n]===undefined)ls3LayerVisibility[n]=true;});ls3BaseRefreshLayers();};
+const curveType=document.getElementById('ls3RoadCurveType');
+if(curveType)curveType.addEventListener('change',()=>{if(typeof lsRoadRender==='function')lsRoadRender();});
+</script>
+
+<script id="ls3-suite-completion">
+let ls3PrefabStore={};
+try{ls3PrefabStore=JSON.parse(localStorage.getItem('ls3_prefabs_v1')||'{}')||{};}catch(e){ls3PrefabStore={};}
+function ls3RoadAddMesh(mesh){mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData.lsRoadFurniture=true;scene.add(mesh);sceneMeshes.push(mesh);return mesh;}
+function ls3RoadRibbonExtra(points,offset,width,color,name,dashed=false){
+ const curve=lsRoadCurve(points),steps=Math.max(48,points.length*24),verts=[],idx=[];
+ for(let i=0;i<=steps;i++){if(dashed&&Math.floor(i/6)%2)continue;const t=i/steps,p=curve.getPointAt(t),tan=curve.getTangentAt(t).setY(0).normalize(),side=new THREE.Vector3(-tan.z,0,tan.x),q=p.clone().addScaledVector(side,offset),y=(typeof lsRoadGround==='function'?lsRoadGround(q.x,q.z):q.y)+.25;verts.push(q.x-side.x*width/2,y,q.z-side.z*width/2,q.x+side.x*width/2,y,q.z+side.z*width/2);if(i<steps){const a=(verts.length/3)-2;idx.push(a,a+1,a+2,a+1,a+3,a+2);}}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));g.setIndex(idx);g.computeVertexNormals();return ls3RoadAddMesh(new THREE.Mesh(g,new THREE.MeshStandardMaterial({color,roughness:.9,side:THREE.DoubleSide}))).name=name;
+}
+function ls3RoadMarking(kind){
+ const id=lsRoadEditing||[...lsRoadRecords.keys()].at(-1),rec=lsRoadRecords.get(id);if(!rec||rec.points.length<2)return toast('Crie ou carregue uma estrada primeiro.');
+ const width=rec.data.width||7,lanes=Math.max(1,Math.min(8,+document.getElementById('ls3RoadLanes').value||2)),median=Math.max(0,+document.getElementById('ls3RoadMedian').value||0),curve=lsRoadCurve(rec.points);
+ if(kind==='lanes'){for(let i=1;i<lanes;i++){const off=-width/2+width*i/lanes;ls3RoadRibbonExtra(rec.points,off,.09,0xf5edcf,'Divisória de faixa',true);}}
+ if(kind==='median'){if(!median)return toast('Defina uma largura de canteiro maior que zero.');const steps=Math.max(16,Math.ceil(curve.getLength()/3));for(let i=0;i<steps;i++){const p=curve.getPointAt(i/steps),t=curve.getTangentAt(i/steps),m=new THREE.Mesh(new THREE.BoxGeometry(median,.32,3),new THREE.MeshStandardMaterial({color:0x777b70,roughness:1}));m.position.set(p.x,(lsRoadGround(p.x,p.z)||p.y)+.2,p.z);m.rotation.y=Math.atan2(t.x,t.z);m.name='Módulo de canteiro central';ls3RoadAddMesh(m);}}
+ if(kind==='cycle'){for(const sign of [-1,1])ls3RoadRibbonExtra(rec.points,sign*(width/2+1.5),2.4,0x287c70,'Ciclovia');}
+ if(kind==='parking'){const spacing=6,steps=Math.max(3,Math.floor(curve.getLength()/spacing));for(let i=1;i<steps;i++){const t=i/steps,p=curve.getPointAt(t),tan=curve.getTangentAt(t).setY(0).normalize(),side=new THREE.Vector3(-tan.z,0,tan.x);for(const sign of [-1,1]){const q=p.clone().addScaledVector(side,sign*(width/2+4));const m=new THREE.Mesh(new THREE.BoxGeometry(2.5,.045,5),new THREE.MeshStandardMaterial({color:0xe9e9e4,roughness:.9}));m.position.set(q.x,(lsRoadGround(q.x,q.z)||q.y)+.27,q.z);m.rotation.y=Math.atan2(tan.x,tan.z);m.name='Vaga de estacionamento';ls3RoadAddMesh(m);}}}
+ if(kind==='traffic'){for(const t of [.03,.97]){const p=curve.getPointAt(t),tan=curve.getTangentAt(t).setY(0).normalize(),side=new THREE.Vector3(-tan.z,0,tan.x);for(const sign of [-1,1]){const q=p.clone().addScaledVector(side,sign*(width/2+1.1));const pole=new THREE.Mesh(new THREE.CylinderGeometry(.07,.1,4,8),new THREE.MeshStandardMaterial({color:0x353b42}));pole.position.set(q.x,(lsRoadGround(q.x,q.z)||q.y)+2,q.z);pole.name='Poste de semáforo';ls3RoadAddMesh(pole);['#e43c42','#eacb39','#36c66a'].forEach((c,k)=>{const lamp=new THREE.Mesh(new THREE.SphereGeometry(.16,10,8),new THREE.MeshBasicMaterial({color:c}));lamp.position.set(q.x+.2,(lsRoadGround(q.x,q.z)||q.y)+3.25-k*.48,q.z);lamp.name='Luz de semáforo';ls3RoadAddMesh(lamp);});}}}
+ updateOutliner();commit();toast('Elemento viário criado: '+kind+'.');
+}
+function ls3AddBuildingPart(name,geo,mat,x,y,z){const m=new THREE.Mesh(geo,mat);m.name=name;m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);sceneMeshes.push(m);return m;}
+function ls3BuildHouse(){
+ const w=Math.max(4,Math.min(40,+document.getElementById('ls3BuildingWidth').value||10)),d=Math.max(4,Math.min(40,+document.getElementById('ls3BuildingDepth').value||8)),floors=Math.max(1,Math.min(8,+document.getElementById('ls3BuildingFloors').value||2)),h=3.1,base=lsTerrainMesh?lsTerrainHeightAt(0,0):0,wall=new THREE.MeshStandardMaterial({color:0xd5d0c4,roughness:.92}),roof=new THREE.MeshStandardMaterial({color:0x555c65,roughness:.9}),glass=new THREE.MeshStandardMaterial({color:0x7eb5c9,metalness:.25,roughness:.2}),door=new THREE.MeshStandardMaterial({color:0x68432b,roughness:.8});
+ for(let f=0;f<floors;f++){const y=base+f*h+h/2;ls3AddBuildingPart('Parede frontal',new THREE.BoxGeometry(w,h,.22),wall,0,y,-d/2);ls3AddBuildingPart('Parede traseira',new THREE.BoxGeometry(w,h,.22),wall,0,y,d/2);ls3AddBuildingPart('Parede lateral',new THREE.BoxGeometry(.22,h,d),wall,-w/2,y,0);ls3AddBuildingPart('Parede lateral',new THREE.BoxGeometry(.22,h,d),wall,w/2,y,0);ls3AddBuildingPart('Laje do andar',new THREE.BoxGeometry(w,.18,d),roof,0,base+f*h,0);
+  const winW=Math.min(1.25,w/5);for(let x=-w/2+1.5;x<w/2-1;x+=Math.max(2.3,w/4))ls3AddBuildingPart('Janela modular',new THREE.BoxGeometry(winW,1.2,.08),glass,x,y,-d/2-.14);
+ }
+ ls3AddBuildingPart('Porta principal',new THREE.BoxGeometry(1.15,2.25,.12),door,0,base+1.13,-d/2-.18);
+ ls3AddBuildingPart('Telhado',new THREE.BoxGeometry(w+.5,.25,d+.5),roof,0,base+floors*h,0);
+ updateOutliner();commit();toast('Casa modular criada com paredes, andares, porta e janelas.');if(typeof toggleOutliner==='function')toggleOutliner();
+}
+function ls3BuildFence(){
+ const start=lsRoadPoints?.[0],end=lsRoadPoints?.[lsRoadPoints.length-1];if(!start||!end)return toast('No Road Studio, marque ao menos dois pontos para usar como traçado da cerca.');
+ const curve=lsRoadCurve(lsRoadPoints),length=curve.getLength(),count=Math.max(2,Math.ceil(length/2.5)),mat=new THREE.MeshStandardMaterial({color:0x8c9298,roughness:.9});
+ for(let i=0;i<=count;i++){const p=curve.getPointAt(i/count),post=new THREE.Mesh(new THREE.BoxGeometry(.16,1.5,.16),mat);post.position.set(p.x,(lsTerrainMesh?lsTerrainHeightAt(p.x,p.z):p.y)+.75,p.z);post.name='Poste de cerca';ls3RoadAddMesh(post);if(i>0){const prev=curve.getPointAt((i-.5)/count);for(const y of [.45,1.15]){const rail=new THREE.Mesh(new THREE.BoxGeometry(.1,.1,p.distanceTo(prev)),mat);rail.position.set((p.x+prev.x)/2,(lsTerrainMesh?lsTerrainHeightAt(p.x,p.z):p.y)+y,(p.z+prev.z)/2);rail.rotation.y=Math.atan2(p.x-prev.x,p.z-prev.z);rail.name='Travessa de cerca';ls3RoadAddMesh(rail);}}}
+ updateOutliner();commit();toast('Cerca criada ao longo dos pontos marcados.');
+}
+function ls3SavePrefab(){
+ if(!selectedMeshes?.length)return toast('Selecione os objetos que formarão o prefab.');const name=(document.getElementById('ls3PrefabName').value||'Prefab '+(Object.keys(ls3PrefabStore).length+1)).trim(),group=new THREE.Group();group.name=name;selectedMeshes.forEach(m=>group.add(m.clone(true)));ls3PrefabStore[name]=group.toJSON();try{localStorage.setItem('ls3_prefabs_v1',JSON.stringify(ls3PrefabStore));document.getElementById('ls3PrefabStatus').textContent=Object.keys(ls3PrefabStore).length+' prefab(s) salvos neste navegador.';toast('Prefab salvo: '+name);}catch(e){toast('Não foi possível salvar: armazenamento local cheio.');}
+}
+function ls3SpawnPrefab(){
+ const names=Object.keys(ls3PrefabStore);if(!names.length)return toast('Nenhum prefab salvo neste navegador.');let name=document.getElementById('ls3PrefabName').value.trim();if(!name||!ls3PrefabStore[name])name=names[names.length-1];new THREE.ObjectLoader().parse(ls3PrefabStore[name],root=>{root.position.set(3,0,3);scene.add(root);root.traverse(o=>{if(o.isMesh)sceneMeshes.push(o);});updateOutliner();commit();toast('Prefab inserido: '+name);});
+}
+function ls3SetFrustum(enabled){sceneMeshes.forEach(m=>{if(m.geometry){m.frustumCulled=!!enabled;m.userData.ls3Frustum=!!enabled;}});toast(enabled?'Frustum culling ativado nas malhas.':'Frustum culling restaurado.');}
+const cullSlider=document.getElementById('ls3CullDistance');if(cullSlider)cullSlider.addEventListener('input',()=>document.getElementById('ls3CullDistanceVal').textContent=cullSlider.value+' m');
+window.addEventListener('load',()=>{const s=document.getElementById('ls3PrefabStatus');if(s)s.textContent=Object.keys(ls3PrefabStore).length+' prefab(s) disponíveis neste navegador.';});
+</script>
+
+<script id="ls3-distance-culling">
+let ls3DistanceCullActive=false,ls3RendererRender=null;
+window.addEventListener('load',()=>{
+ if(!renderer||!renderer.render)return;
+ ls3RendererRender=renderer.render.bind(renderer);
+ renderer.render=function(sceneArg,cameraArg){
+  if(ls3DistanceCullActive&&cameraArg){const limit=+(document.getElementById('ls3CullDistance')?.value||180),wp=new THREE.Vector3();sceneMeshes.forEach(m=>{if(!m||m.userData.isLSTerrain)return;if(m.userData.ls3DistanceBaseVisible===undefined)m.userData.ls3DistanceBaseVisible=m.visible;m.getWorldPosition(wp);m.visible=!!m.userData.ls3DistanceBaseVisible&&cameraArg.position.distanceTo(wp)<=limit;});}
+  return ls3RendererRender(sceneArg,cameraArg);
+ };
+});
+function ls3DistanceCullSet(enabled){ls3DistanceCullActive=!!enabled;if(!enabled)sceneMeshes.forEach(m=>{if(m.userData.ls3DistanceBaseVisible!==undefined){m.visible=m.userData.ls3DistanceBaseVisible;delete m.userData.ls3DistanceBaseVisible;}});toast(enabled?'Corte por distância ativado. Objetos distantes serão ocultados temporariamente.':'Visibilidade original dos objetos restaurada.');}
+const ls3ToggleMeshVisibilityBase=toggleMeshVisibility;
+toggleMeshVisibility=function(id,btn){if(!ls3DistanceCullActive)return ls3ToggleMeshVisibilityBase(id,btn);const m=sceneMeshes.find(x=>x.id===id);if(!m)return;m.userData.ls3DistanceBaseVisible=!(m.userData.ls3DistanceBaseVisible??m.visible);m.visible=m.userData.ls3DistanceBaseVisible;commit();btn.innerHTML=m.visible?'<i class="fa-solid fa-eye"></i>':'<i class="fa-solid fa-eye-slash" style="color:#ff6b77;"></i>';};
+</script>
+
+<script id="ls3-suite-complete-runtime">
+const ls3Components=[];let ls3ActiveComponent=-1,ls3PlacementArmed=-1,ls3AnimKeys=[],ls3AnimRunning=false,ls3AnimStart=0,ls3PhysicsObjects=new Map(),ls3LogicObjects=new Map(),ls3FavoritesOnly=false,ls3LibraryDb=null;
+function ls3OpenLibraryDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open('LSStudioComponentLibrary',1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains('assets'))db.createObjectStore('assets',{keyPath:'id'});};req.onsuccess=()=>{ls3LibraryDb=req.result;resolve(req.result);};req.onerror=()=>reject(req.error);});}
+async function ls3SaveLibrarySource(file){try{const db=await ls3OpenLibraryDB();const data=await file.arrayBuffer();await new Promise((res,rej)=>{const tx=db.transaction('assets','readwrite');tx.objectStore('assets').put({id:file.name+'_'+file.size,name:file.name,type:file.type,data,updated:Date.now()});tx.oncomplete=res;tx.onerror=()=>rej(tx.error);});}catch(e){console.warn('Não foi possível persistir componente',e);}}
+function ls3Category(name){const n=name.toLowerCase();if(/tree|arvore|árvore|oak|pine|forest|foliage|leaf|wood|tronco/.test(n))return 'trees';if(/rock|stone|pedra|rocha|boulder/.test(n))return 'rocks';if(/grass|bush|plant|flower|fern|veget|folha/.test(n))return 'plants';if(/house|building|wall|door|window|casa|predio|prédio/.test(n))return 'buildings';if(/prop|barrel|crate|bench|lamp|fence|sign|objeto/.test(n))return 'props';return 'other';}
+function ls3Thumb(category,name){const c=document.createElement('canvas');c.width=240;c.height=150;const x=c.getContext('2d');const bg=x.createLinearGradient(0,0,240,150);bg.addColorStop(0,'#263f52');bg.addColorStop(1,'#0a1119');x.fillStyle=bg;x.fillRect(0,0,240,150);x.fillStyle='#7896a9';x.font='12px sans-serif';x.textAlign='center';x.fillText(name.slice(0,28),120,135);x.fillStyle=category==='rocks'?'#a8b2bb':category==='buildings'?'#d6a66c':category==='plants'?'#62ad77':category==='props'?'#69a9d4':'#4f9d68';if(category==='trees'||category==='plants'){x.beginPath();x.moveTo(120,22);x.lineTo(72,103);x.lineTo(168,103);x.closePath();x.fill();x.fillRect(114,99,12,24);}else if(category==='rocks'){x.beginPath();x.moveTo(55,110);x.lineTo(78,58);x.lineTo(140,35);x.lineTo(185,95);x.lineTo(168,118);x.closePath();x.fill();}else{x.fillRect(65,52,110,65);x.fillStyle='#182b3b';x.fillRect(105,77,28,40);}return c.toDataURL('image/png');}
+async function ls3ImportComponents(opts={}){const files=opts.files||[...(document.getElementById('ls3ComponentFiles')?.files||[])];if(!files.length)return toast('Escolha um arquivo GLB ou GLTF.');if(!window.THREE?.GLTFLoader)return toast('GLTFLoader não está disponível.');const loader=new THREE.GLTFLoader();let added=0;for(const file of files){try{if(!opts.restore)await ls3SaveLibrarySource(file);const data=file instanceof File?await file.arrayBuffer():file.data;const gltf=await new Promise((resolve,reject)=>loader.parse(data,'',resolve,reject));gltf.scene.updateMatrixWorld(true);let meshNo=0;gltf.scene.traverse(node=>{if(!node.isMesh)return;const mesh=node.clone(true);mesh.geometry=node.geometry.clone();mesh.material=Array.isArray(node.material)?node.material.map(m=>m.clone()):node.material.clone();mesh.applyMatrix4(node.matrixWorld);mesh.position.set(0,0,0);mesh.rotation.set(0,0,0);mesh.scale.set(1,1,1);mesh.updateMatrix();const name=(node.name||file.name.replace(/\.(glb|gltf)$/i,''))+(meshNo?' '+(meshNo+1):'');const category=ls3Category(name+' '+file.name);ls3Components.push({name,mesh,file:file.name,category,thumb:ls3Thumb(category,name),favorite:JSON.parse(localStorage.getItem('ls3_component_favorites')||'{}')[file.name+'::'+name]===true});meshNo++;added++;});}catch(e){console.error(e);toast('Falha ao importar '+file.name+': '+e.message);}}ls3RenderComponentLibrary();const status=document.getElementById('ls3ComponentStatus');if(status)status.textContent=ls3Components.length+' componentes na biblioteca · salvos neste navegador.';if(added)toast(added+' componentes adicionados e salvos.');}
+function ls3ToggleFavorites(){ls3FavoritesOnly=!ls3FavoritesOnly;const b=document.getElementById('ls3FavoritesOnly');if(b)b.textContent=ls3FavoritesOnly?'★ Ver todos':'☆ Favoritos';ls3RenderComponentLibrary();}
+function ls3RenderComponentLibrary(){const box=document.getElementById('ls3ComponentList');if(!box)return;const q=(document.getElementById('ls3ComponentSearch')?.value||'').toLowerCase(),cat=document.getElementById('ls3ComponentCategory')?.value||'all';box.innerHTML='';ls3Components.forEach((c,i)=>{if(q&&!c.name.toLowerCase().includes(q)&&!c.file.toLowerCase().includes(q))return;if(cat!=='all'&&c.category!==cat)return;if(ls3FavoritesOnly&&!c.favorite)return;const b=document.createElement('div');b.className='suite-component'+(i===ls3ActiveComponent?' active':'');b.draggable=true;b.innerHTML='<img class="suite-thumb" src="'+c.thumb+'" alt=""><b></b><small></small><button class="ls3-insert" type="button">Adicionar</button><button class="ls3-fav" type="button">'+(c.favorite?'★':'☆')+'</button>';b.querySelector('b').textContent=c.name;b.querySelector('small').textContent=c.category+' · '+c.file;b.querySelector('.ls3-fav').onclick=e=>{e.stopPropagation();c.favorite=!c.favorite;const fav=JSON.parse(localStorage.getItem('ls3_component_favorites')||'{}');fav[c.file+'::'+c.name]=c.favorite;localStorage.setItem('ls3_component_favorites',JSON.stringify(fav));ls3RenderComponentLibrary();};b.onclick=()=>{ls3ActiveComponent=i;ls3RenderComponentLibrary();};b.querySelector('.ls3-insert').onclick=e=>{e.stopPropagation();ls3ArmPlacement(i);};b.ondblclick=()=>ls3AddComponent(i);b.ondragstart=e=>{ls3ActiveComponent=i;e.dataTransfer.setData('application/x-ls3-component',String(i));e.dataTransfer.effectAllowed='copy';};box.append(b);});}
+function ls3ArmPlacement(i){ls3PlacementArmed=i;ls3ActiveComponent=i;ls3RenderComponentLibrary();toast('Toque no terreno para posicionar: '+ls3Components[i].name);}
+function ls3DropWorldPoint(e){const canvas=document.getElementById('threeCanvas'),rect=canvas.getBoundingClientRect(),mouse=new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-((e.clientY-rect.top)/rect.height)*2+1),ray=new THREE.Raycaster();ray.setFromCamera(mouse,camera);const ground=new THREE.Plane(new THREE.Vector3(0,1,0),0),point=new THREE.Vector3();ray.ray.intersectPlane(ground,point);return point;}
+function ls3AddComponent(i,at){const c=ls3Components[i];if(!c)return;const count=Math.max(1,Math.min(200,+document.getElementById('ls3ComponentCount')?.value||1)),variation=(+document.getElementById('ls3ComponentVariation')?.value||0)/100;for(let n=0;n<count;n++){const m=c.mesh.clone(true);m.geometry=c.mesh.geometry.clone();m.material=Array.isArray(c.mesh.material)?c.mesh.material.map(x=>x.clone()):c.mesh.material.clone();const p=at?at.clone():new THREE.Vector3((n%10)*2,0,Math.floor(n/10)*2);if(!at&&typeof camera!=='undefined'){const dir=new THREE.Vector3(0,0,-1).applyQuaternion(camera.quaternion);p.copy(camera.position).add(dir.multiplyScalar(8));}m.position.copy(p);const s=1+(Math.random()*2-1)*variation;m.scale.setScalar(s);m.name=c.name;scene.add(m);sceneMeshes.push(m);}if(typeof updateOutliner==='function')updateOutliner();if(typeof commit==='function')commit();toast(count+' componente(s) inserido(s).');}
+function ls3ClearComponentLibrary(){if(!confirm('Remover os modelos salvos da biblioteca deste navegador?'))return;ls3Components.length=0;ls3ActiveComponent=-1;ls3OpenLibraryDB().then(db=>{const tx=db.transaction('assets','readwrite');tx.objectStore('assets').clear();});ls3RenderComponentLibrary();const s=document.getElementById('ls3ComponentStatus');if(s)s.textContent='Biblioteca limpa.';}
+async function ls3RestoreLibrary(){try{const db=await ls3OpenLibraryDB();const rows=await new Promise((res,rej)=>{const req=db.transaction('assets').objectStore('assets').getAll();req.onsuccess=()=>res(req.result||[]);req.onerror=()=>rej(req.error);});if(rows.length)await ls3ImportComponents({files:rows.map(x=>({name:x.name,data:x.data})),restore:true});}catch(e){console.warn('Biblioteca local indisponível',e);}}
+document.addEventListener('DOMContentLoaded',()=>{ls3RestoreLibrary();const canvas=document.getElementById('threeCanvas');if(!canvas)return;canvas.addEventListener('pointerdown',e=>{if(ls3PlacementArmed<0)return;const i=ls3PlacementArmed;ls3PlacementArmed=-1;e.preventDefault();e.stopImmediatePropagation();ls3AddComponent(i,ls3DropWorldPoint(e));},{capture:true});canvas.addEventListener('dragover',e=>{if(e.dataTransfer?.types.includes('application/x-ls3-component')){e.preventDefault();canvas.classList.add('ls3-drop-target');}});canvas.addEventListener('dragleave',()=>canvas.classList.remove('ls3-drop-target'));canvas.addEventListener('drop',e=>{const raw=e.dataTransfer?.getData('application/x-ls3-component');if(raw==='')return;e.preventDefault();canvas.classList.remove('ls3-drop-target');const i=Number(raw);if(Number.isInteger(i)&&ls3Components[i])ls3AddComponent(i,ls3DropWorldPoint(e));});});
+const ls3AnimSlider=document.getElementById('ls3AnimTime');if(ls3AnimSlider)ls3AnimSlider.addEventListener('input',()=>{document.getElementById('ls3AnimTimeLabel').textContent=(+ls3AnimSlider.value).toFixed(1)+' s';ls3AnimApply(+ls3AnimSlider.value);});
+function ls3AnimAddKey(){if(!selectedMeshes.length)return toast('Selecione um objeto.');const t=+(document.getElementById('ls3AnimTime')?.value||0);selectedMeshes.forEach(m=>ls3AnimKeys.push({id:m.id,t,p:m.position.toArray(),r:m.rotation.toArray(),s:m.scale.toArray()}));ls3AnimKeys.sort((a,b)=>a.t-b.t);document.getElementById('ls3AnimTrack').textContent=ls3AnimKeys.length+' keyframes gravados.';toast('Keyframe adicionado.');}
+function ls3AnimApply(t){const groups=new Map();ls3AnimKeys.forEach(k=>{if(!groups.has(k.id))groups.set(k.id,[]);groups.get(k.id).push(k);});groups.forEach((keys,id)=>{const m=sceneMeshes.find(x=>x.id===id);if(!m||!keys.length)return;let a=keys[0],b=keys[keys.length-1];for(let i=0;i<keys.length-1;i++)if(t>=keys[i].t&&t<=keys[i+1].t){a=keys[i];b=keys[i+1];break;}const f=a===b?0:THREE.MathUtils.clamp((t-a.t)/(b.t-a.t),0,1);m.position.fromArray(a.p).lerp(new THREE.Vector3(...b.p),f);m.rotation.set(THREE.MathUtils.lerp(a.r[0],b.r[0],f),THREE.MathUtils.lerp(a.r[1],b.r[1],f),THREE.MathUtils.lerp(a.r[2],b.r[2],f));m.scale.fromArray(a.s).lerp(new THREE.Vector3(...b.s),f);});}
+function ls3AnimPlay(){if(!ls3AnimKeys.length)return toast('Grave pelo menos dois keyframes.');ls3AnimRunning=true;ls3AnimStart=performance.now()-(+(ls3AnimSlider?.value||0))*1000;requestAnimationFrame(ls3AnimTick);}
+function ls3AnimTick(now){if(!ls3AnimRunning)return;const end=Math.max(...ls3AnimKeys.map(k=>k.t)),t=(now-ls3AnimStart)/1000;if(t>end){if(document.getElementById('ls3AnimLoop')?.checked){ls3AnimStart=now;ls3AnimApply(0);}else{ls3AnimStop();return;}}else ls3AnimApply(t);if(ls3AnimSlider)ls3AnimSlider.value=Math.min(end,t);requestAnimationFrame(ls3AnimTick);}
+function ls3AnimStop(){ls3AnimRunning=false;}function ls3AnimClear(){ls3AnimStop();ls3AnimKeys=[];document.getElementById('ls3AnimTrack').textContent='Animação limpa.';}
+function ls3PhysicsEnable(){if(!selectedMeshes.length)return toast('Selecione os objetos.');const g=+document.getElementById('ls3PhysicsGravity').value||9.8;selectedMeshes.forEach(m=>ls3PhysicsObjects.set(m.id,{m,g,v:0,y:m.position.y}));document.getElementById('ls3PhysicsStatus').textContent=selectedMeshes.length+' objeto(s) com gravidade ativa.';}
+function ls3PhysicsDisable(){selectedMeshes.forEach(m=>ls3PhysicsObjects.delete(m.id));document.getElementById('ls3PhysicsStatus').textContent='Física desativada na seleção.';}function ls3PhysicsReset(){ls3PhysicsObjects.forEach(o=>{o.m.position.y=o.y;o.v=0;});}
+function ls3PhysicsFrame(dt){ls3PhysicsObjects.forEach((o,id)=>{if(!o.m.parent){ls3PhysicsObjects.delete(id);return;}o.v-=o.g*dt;o.m.position.y+=o.v*dt;let floor=0;if(typeof lsTerrainHeightAt==='function')floor=lsTerrainHeightAt(o.m.position.x,o.m.position.z);if(o.m.position.y<floor){o.m.position.y=floor;o.v=0;}});}
+let ls3PhysicsLast=performance.now();function ls3PhysicsLoop(){const n=performance.now(),dt=Math.min(.05,(n-ls3PhysicsLast)/1000);ls3PhysicsLast=n;ls3PhysicsFrame(dt);ls3LogicObjects.forEach((o,id)=>{if(!o.m.parent){ls3LogicObjects.delete(id);return;}if(o.action==='spin')o.m.rotation.y+=dt*.8;if(o.action==='bob')o.m.position.y=o.base+Math.sin(n/500)*.35;});requestAnimationFrame(ls3PhysicsLoop);}requestAnimationFrame(ls3PhysicsLoop);
+function ls3LogicBind(){if(!selectedMeshes.length)return toast('Selecione objetos para conectar o comportamento.');const action=document.getElementById('ls3LogicAction').value,event=document.getElementById('ls3LogicEvent').value;selectedMeshes.forEach(m=>{ls3LogicObjects.set(m.id,{m,action,base:m.position.y,event});if(event==='click')m.userData.ls3ClickAction=action;});document.getElementById('ls3LogicStatus').textContent=selectedMeshes.length+' objeto(s): '+event+' → '+action+'.';toast('Comportamento conectado.');}
+function ls3LogicClear(){selectedMeshes.forEach(m=>{ls3LogicObjects.delete(m.id);delete m.userData.ls3ClickAction;});document.getElementById('ls3LogicStatus').textContent='Comportamentos removidos da seleção.';}
+document.addEventListener('click',e=>{const canvas=e.target.closest('#threeCanvas');if(!canvas||!selectedMesh)return;const a=selectedMesh.userData.ls3ClickAction;if(a==='hide')selectedMesh.visible=!selectedMesh.visible;});
+</script></body>
 </html>
