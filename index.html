@@ -3686,7 +3686,7 @@ function ls3dEnsureLobby(){
 }
 async function ls3dPublishRoomPresence(code){
   if(!ls3dLobbyChannel||!ls3dLobbySubscribed)return;
-  try{await ls3dLobbyChannel.track({id:ls3dUserId,name:ls3dUserName||'Participante',roomCode:code||'',status:code?'in_room':'browsing',seen_at:new Date().toISOString()});}catch(e){console.warn('Diretório de salas:',e);}
+  try{await ls3dLobbyChannel.track({id:ls3dUserId,name:ls3dUserName||'Participante',roomCode:code||'',status:code?'in_room':'browsing',seen_at:new Date().toISOString()});await ls3dRefreshRoomDirectory();}catch(e){console.warn('Diretório de salas:',e);}
 }
 async function ls3dRenderRoomDirectory(){
   const root=document.getElementById('ls3dRoomDirectory');if(!root||!ls3dEnsureClient())return;
