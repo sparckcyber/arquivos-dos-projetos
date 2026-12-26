@@ -3973,6 +3973,12 @@ window.addEventListener('load',()=>setTimeout(()=>{if(renderer?.domElement){rend
    <label>Espaçamento <input id="ls3RoadSpacing" type="number" min="4" max="60" value="18"> m</label>
    <div class="suite-grid"><button class="suite-action" onclick="ls3RoadFurniture('light')">Postes de iluminação</button><button class="suite-action" onclick="ls3RoadFurniture('tree')">Árvores laterais</button><button class="suite-action" onclick="ls3RoadFurniture('bollard')">Balizadores</button><button class="suite-action" onclick="ls3RoadFurniture('sign')">Placas simples</button></div>
    <div class="suite-note">Selecione ou carregue uma estrada no LS Road Studio antes de distribuir os elementos.</div>
+  <div class="suite-card"><h4>FAIXAS, CANTEIRO E CICLOVIA</h4>
+   <label>Faixas de rolamento <input id="ls3RoadLanes" type="number" min="1" max="8" value="2"></label>
+   <label>Largura do canteiro (m) <input id="ls3RoadMedian" type="number" min="0" max="12" step=".5" value="1.5"></label>
+   <div class="suite-grid"><button class="suite-action" onclick="ls3RoadMarking('lanes')">Criar faixas</button><button class="suite-action" onclick="ls3RoadMarking('median')">Criar canteiro</button><button class="suite-action" onclick="ls3RoadMarking('cycle')">Criar ciclovia</button><button class="suite-action" onclick="ls3RoadMarking('parking')">Vagas de estacionamento</button></div>
+   <button class="suite-action" onclick="ls3RoadMarking('traffic')">Adicionar semáforos no percurso</button>
+  </div>
   </div>
  </section>
  <section class="suite-content" data-suite-page="objects">
@@ -3987,6 +3993,13 @@ window.addEventListener('load',()=>setTimeout(()=>{if(renderer?.domElement){rend
    <label>Linhas <input id="ls3GridRows" type="number" min="1" max="30" value="3"></label>
    <label>Espaçamento <input id="ls3GridStep" type="number" min=".2" max="100" step=".2" value="3"> m</label>
    <div class="suite-grid"><button class="suite-action" onclick="ls3DuplicateGrid()">Duplicar em grade</button><button class="suite-action" onclick="ls3AlignToTerrain()">Alinhar ao terreno</button></div>
+  <div class="suite-card"><h4>CONSTRUÇÃO MODULAR</h4>
+   <label>Largura da casa <input id="ls3BuildingWidth" type="number" min="4" max="40" value="10"> m</label>
+   <label>Profundidade <input id="ls3BuildingDepth" type="number" min="4" max="40" value="8"> m</label>
+   <label>Andares <input id="ls3BuildingFloors" type="number" min="1" max="8" value="2"></label>
+   <div class="suite-grid"><button class="suite-action primary" onclick="ls3BuildHouse()">Gerar casa modular</button><button class="suite-action" onclick="ls3BuildFence()">Criar muro / cerca</button></div>
+   <div class="suite-note">Gera paredes, lajes, telhado, porta e janelas como peças separadas para editar no Inspector e Outliner.</div>
+  </div>
   </div>
  </section>
  <section class="suite-content" data-suite-page="scene">
@@ -3998,6 +4011,16 @@ window.addEventListener('load',()=>setTimeout(()=>{if(renderer?.domElement){rend
   </div>
   <div class="suite-card"><h4>PROTEÇÃO E ORGANIZAÇÃO</h4>
    <div class="suite-grid"><button class="suite-action" onclick="ls3LockSelection(true)">Bloquear seleção</button><button class="suite-action" onclick="ls3LockSelection(false)">Desbloquear seleção</button><button class="suite-action" onclick="ls3SelectLayer()">Selecionar camada</button><button class="suite-action" onclick="ls3ClearScatter()">Sair do pincel</button></div>
+  </div>
+  <div class="suite-card"><h4>PREFABS / BIBLIOTECA DA CENA</h4>
+   <label>Nome do prefab <input id="ls3PrefabName" maxlength="30" placeholder="Ex.: Casa residencial"></label>
+   <div class="suite-grid"><button class="suite-action" onclick="ls3SavePrefab()">Salvar seleção</button><button class="suite-action" onclick="ls3SpawnPrefab()">Inserir prefab</button></div>
+   <div class="suite-note" id="ls3PrefabStatus">Os prefabs ficam disponíveis na biblioteca local deste navegador.</div>
+  </div>
+  <div class="suite-card"><h4>OTIMIZAÇÃO DA CENA</h4>
+   <label>Distância de referência <input id="ls3CullDistance" type="range" min="50" max="500" value="180"><span id="ls3CullDistanceVal">180 m</span></label>
+   <div class="suite-grid"><button class="suite-action" onclick="ls3SetFrustum(true)">Ativar frustum culling</button><button class="suite-action" onclick="ls3SetFrustum(false)">Restaurar visibilidade</button></div>
+   <div class="suite-note">Usa os limites geométricos da Three.js para evitar desenhar objetos fora da câmera. Não reduz a geometria original nem altera a exportação.</div>
   </div>
   <div class="suite-card"><h4>DIAGNÓSTICO DE DESEMPENHO</h4><button class="suite-action primary" onclick="ls3RefreshDiagnostics()">Atualizar estatísticas</button><div class="suite-stat" id="ls3SuiteStats">Aguardando leitura da cena…</div></div>
  </section>
@@ -4104,6 +4127,52 @@ const ls3BaseRefreshLayers=ls3RefreshLayerSelect;
 ls3RefreshLayerSelect=function(){if(Array.isArray(sceneMeshes))sceneMeshes.forEach(m=>{const n=m.userData.lsLayer||'Geral';if(!ls3SceneLayers.includes(n))ls3SceneLayers.push(n);if(ls3LayerVisibility[n]===undefined)ls3LayerVisibility[n]=true;});ls3BaseRefreshLayers();};
 const curveType=document.getElementById('ls3RoadCurveType');
 if(curveType)curveType.addEventListener('change',()=>{if(typeof lsRoadRender==='function')lsRoadRender();});
+</script>
+
+<script id="ls3-suite-completion">
+let ls3PrefabStore={};
+try{ls3PrefabStore=JSON.parse(localStorage.getItem('ls3_prefabs_v1')||'{}')||{};}catch(e){ls3PrefabStore={};}
+function ls3RoadAddMesh(mesh){mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData.lsRoadFurniture=true;scene.add(mesh);sceneMeshes.push(mesh);return mesh;}
+function ls3RoadRibbonExtra(points,offset,width,color,name,dashed=false){
+ const curve=lsRoadCurve(points),steps=Math.max(48,points.length*24),verts=[],idx=[];
+ for(let i=0;i<=steps;i++){if(dashed&&Math.floor(i/6)%2)continue;const t=i/steps,p=curve.getPointAt(t),tan=curve.getTangentAt(t).setY(0).normalize(),side=new THREE.Vector3(-tan.z,0,tan.x),q=p.clone().addScaledVector(side,offset),y=(typeof lsRoadGround==='function'?lsRoadGround(q.x,q.z):q.y)+.25;verts.push(q.x-side.x*width/2,y,q.z-side.z*width/2,q.x+side.x*width/2,y,q.z+side.z*width/2);if(i<steps){const a=(verts.length/3)-2;idx.push(a,a+1,a+2,a+1,a+3,a+2);}}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));g.setIndex(idx);g.computeVertexNormals();return ls3RoadAddMesh(new THREE.Mesh(g,new THREE.MeshStandardMaterial({color,roughness:.9,side:THREE.DoubleSide}))).name=name;
+}
+function ls3RoadMarking(kind){
+ const id=lsRoadEditing||[...lsRoadRecords.keys()].at(-1),rec=lsRoadRecords.get(id);if(!rec||rec.points.length<2)return toast('Crie ou carregue uma estrada primeiro.');
+ const width=rec.data.width||7,lanes=Math.max(1,Math.min(8,+document.getElementById('ls3RoadLanes').value||2)),median=Math.max(0,+document.getElementById('ls3RoadMedian').value||0),curve=lsRoadCurve(rec.points);
+ if(kind==='lanes'){for(let i=1;i<lanes;i++){const off=-width/2+width*i/lanes;ls3RoadRibbonExtra(rec.points,off,.09,0xf5edcf,'Divisória de faixa',true);}}
+ if(kind==='median'){if(!median)return toast('Defina uma largura de canteiro maior que zero.');const steps=Math.max(16,Math.ceil(curve.getLength()/3));for(let i=0;i<steps;i++){const p=curve.getPointAt(i/steps),t=curve.getTangentAt(i/steps),m=new THREE.Mesh(new THREE.BoxGeometry(median,.32,3),new THREE.MeshStandardMaterial({color:0x777b70,roughness:1}));m.position.set(p.x,(lsRoadGround(p.x,p.z)||p.y)+.2,p.z);m.rotation.y=Math.atan2(t.x,t.z);m.name='Módulo de canteiro central';ls3RoadAddMesh(m);}}
+ if(kind==='cycle'){for(const sign of [-1,1])ls3RoadRibbonExtra(rec.points,sign*(width/2+1.5),2.4,0x287c70,'Ciclovia');}
+ if(kind==='parking'){const spacing=6,steps=Math.max(3,Math.floor(curve.getLength()/spacing));for(let i=1;i<steps;i++){const t=i/steps,p=curve.getPointAt(t),tan=curve.getTangentAt(t).setY(0).normalize(),side=new THREE.Vector3(-tan.z,0,tan.x);for(const sign of [-1,1]){const q=p.clone().addScaledVector(side,sign*(width/2+4));const m=new THREE.Mesh(new THREE.BoxGeometry(2.5,.045,5),new THREE.MeshStandardMaterial({color:0xe9e9e4,roughness:.9}));m.position.set(q.x,(lsRoadGround(q.x,q.z)||q.y)+.27,q.z);m.rotation.y=Math.atan2(tan.x,tan.z);m.name='Vaga de estacionamento';ls3RoadAddMesh(m);}}}
+ if(kind==='traffic'){for(const t of [.03,.97]){const p=curve.getPointAt(t),tan=curve.getTangentAt(t).setY(0).normalize(),side=new THREE.Vector3(-tan.z,0,tan.x);for(const sign of [-1,1]){const q=p.clone().addScaledVector(side,sign*(width/2+1.1));const pole=new THREE.Mesh(new THREE.CylinderGeometry(.07,.1,4,8),new THREE.MeshStandardMaterial({color:0x353b42}));pole.position.set(q.x,(lsRoadGround(q.x,q.z)||q.y)+2,q.z);pole.name='Poste de semáforo';ls3RoadAddMesh(pole);['#e43c42','#eacb39','#36c66a'].forEach((c,k)=>{const lamp=new THREE.Mesh(new THREE.SphereGeometry(.16,10,8),new THREE.MeshBasicMaterial({color:c}));lamp.position.set(q.x+.2,(lsRoadGround(q.x,q.z)||q.y)+3.25-k*.48,q.z);lamp.name='Luz de semáforo';ls3RoadAddMesh(lamp);});}}}
+ updateOutliner();commit();toast('Elemento viário criado: '+kind+'.');
+}
+function ls3AddBuildingPart(name,geo,mat,x,y,z){const m=new THREE.Mesh(geo,mat);m.name=name;m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);sceneMeshes.push(m);return m;}
+function ls3BuildHouse(){
+ const w=Math.max(4,Math.min(40,+document.getElementById('ls3BuildingWidth').value||10)),d=Math.max(4,Math.min(40,+document.getElementById('ls3BuildingDepth').value||8)),floors=Math.max(1,Math.min(8,+document.getElementById('ls3BuildingFloors').value||2)),h=3.1,base=lsTerrainMesh?lsTerrainHeightAt(0,0):0,wall=new THREE.MeshStandardMaterial({color:0xd5d0c4,roughness:.92}),roof=new THREE.MeshStandardMaterial({color:0x555c65,roughness:.9}),glass=new THREE.MeshStandardMaterial({color:0x7eb5c9,metalness:.25,roughness:.2}),door=new THREE.MeshStandardMaterial({color:0x68432b,roughness:.8});
+ for(let f=0;f<floors;f++){const y=base+f*h+h/2;ls3AddBuildingPart('Parede frontal',new THREE.BoxGeometry(w,h,.22),wall,0,y,-d/2);ls3AddBuildingPart('Parede traseira',new THREE.BoxGeometry(w,h,.22),wall,0,y,d/2);ls3AddBuildingPart('Parede lateral',new THREE.BoxGeometry(.22,h,d),wall,-w/2,y,0);ls3AddBuildingPart('Parede lateral',new THREE.BoxGeometry(.22,h,d),wall,w/2,y,0);ls3AddBuildingPart('Laje do andar',new THREE.BoxGeometry(w,.18,d),roof,0,base+f*h,0);
+  const winW=Math.min(1.25,w/5);for(let x=-w/2+1.5;x<w/2-1;x+=Math.max(2.3,w/4))ls3AddBuildingPart('Janela modular',new THREE.BoxGeometry(winW,1.2,.08),glass,x,y,-d/2-.14);
+ }
+ ls3AddBuildingPart('Porta principal',new THREE.BoxGeometry(1.15,2.25,.12),door,0,base+1.13,-d/2-.18);
+ ls3AddBuildingPart('Telhado',new THREE.BoxGeometry(w+.5,.25,d+.5),roof,0,base+floors*h,0);
+ updateOutliner();commit();toast('Casa modular criada com paredes, andares, porta e janelas.');if(typeof toggleOutliner==='function')toggleOutliner();
+}
+function ls3BuildFence(){
+ const start=lsRoadPoints?.[0],end=lsRoadPoints?.[lsRoadPoints.length-1];if(!start||!end)return toast('No Road Studio, marque ao menos dois pontos para usar como traçado da cerca.');
+ const curve=lsRoadCurve(lsRoadPoints),length=curve.getLength(),count=Math.max(2,Math.ceil(length/2.5)),mat=new THREE.MeshStandardMaterial({color:0x8c9298,roughness:.9});
+ for(let i=0;i<=count;i++){const p=curve.getPointAt(i/count),post=new THREE.Mesh(new THREE.BoxGeometry(.16,1.5,.16),mat);post.position.set(p.x,(lsTerrainMesh?lsTerrainHeightAt(p.x,p.z):p.y)+.75,p.z);post.name='Poste de cerca';ls3RoadAddMesh(post);if(i>0){const prev=curve.getPointAt((i-.5)/count);for(const y of [.45,1.15]){const rail=new THREE.Mesh(new THREE.BoxGeometry(.1,.1,p.distanceTo(prev)),mat);rail.position.set((p.x+prev.x)/2,(lsTerrainMesh?lsTerrainHeightAt(p.x,p.z):p.y)+y,(p.z+prev.z)/2);rail.rotation.y=Math.atan2(p.x-prev.x,p.z-prev.z);rail.name='Travessa de cerca';ls3RoadAddMesh(rail);}}}
+ updateOutliner();commit();toast('Cerca criada ao longo dos pontos marcados.');
+}
+function ls3SavePrefab(){
+ if(!selectedMeshes?.length)return toast('Selecione os objetos que formarão o prefab.');const name=(document.getElementById('ls3PrefabName').value||'Prefab '+(Object.keys(ls3PrefabStore).length+1)).trim(),group=new THREE.Group();group.name=name;selectedMeshes.forEach(m=>group.add(m.clone(true)));ls3PrefabStore[name]=group.toJSON();try{localStorage.setItem('ls3_prefabs_v1',JSON.stringify(ls3PrefabStore));document.getElementById('ls3PrefabStatus').textContent=Object.keys(ls3PrefabStore).length+' prefab(s) salvos neste navegador.';toast('Prefab salvo: '+name);}catch(e){toast('Não foi possível salvar: armazenamento local cheio.');}
+}
+function ls3SpawnPrefab(){
+ const names=Object.keys(ls3PrefabStore);if(!names.length)return toast('Nenhum prefab salvo neste navegador.');let name=document.getElementById('ls3PrefabName').value.trim();if(!name||!ls3PrefabStore[name])name=names[names.length-1];new THREE.ObjectLoader().parse(ls3PrefabStore[name],root=>{root.position.set(3,0,3);scene.add(root);root.traverse(o=>{if(o.isMesh)sceneMeshes.push(o);});updateOutliner();commit();toast('Prefab inserido: '+name);});
+}
+function ls3SetFrustum(enabled){sceneMeshes.forEach(m=>{if(m.geometry){m.frustumCulled=!!enabled;m.userData.ls3Frustum=!!enabled;}});toast(enabled?'Frustum culling ativado nas malhas.':'Frustum culling restaurado.');}
+const cullSlider=document.getElementById('ls3CullDistance');if(cullSlider)cullSlider.addEventListener('input',()=>document.getElementById('ls3CullDistanceVal').textContent=cullSlider.value+' m');
+window.addEventListener('load',()=>{const s=document.getElementById('ls3PrefabStatus');if(s)s.textContent=Object.keys(ls3PrefabStore).length+' prefab(s) disponíveis neste navegador.';});
 </script>
 </body>
 </html>
