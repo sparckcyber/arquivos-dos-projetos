@@ -3915,5 +3915,174 @@ window.addEventListener('load',()=>setTimeout(()=>{if(renderer?.domElement){rend
  <section class="rs-card"><h4>⑥ Salvar e editar estradas existentes</h4><select id="rsExisting" onchange="lsRoadExisting=this.value"><option value="">Nova estrada</option></select><div class="rs-grid"><button class="rs-btn" onclick="lsRoadLoad()">Carregar para editar</button><button class="rs-btn" onclick="lsRoadDuplicate()">Duplicar percurso</button></div><div class="rs-status">A geometria gerada entra na cena e no histórico. Salve o projeto para guardar a estrada junto com o restante da cena.</div></section>
  </div><div class="rs-foot"><button class="rs-btn" onclick="lsRoadUpdate()">↻ Atualizar estrada</button><button class="rs-btn primary" onclick="lsRoadGenerate()">✦ Gerar estrada</button></div>
 </div>
+
+<style id="ls3-suite-style">
+#ls3SuiteLaunch{position:absolute;top:10px;right:10px;z-index:180;background:#102536;border:1px solid #29d4ff;color:#eafaff;border-radius:9px;padding:9px 12px;font-weight:800;font-size:12px;box-shadow:0 5px 18px #0009}
+#ls3Suite{position:absolute;top:52px;right:10px;bottom:12px;width:min(365px,calc(100vw - 20px));max-height:calc(100% - 64px);z-index:179;display:none;flex-direction:column;background:#0d141e;border:1px solid #2b435a;border-radius:12px;box-shadow:0 14px 36px #000b;color:#edf6ff;overflow:hidden}
+#ls3Suite.open{display:flex}
+#ls3Suite .suite-head{display:flex;align-items:center;justify-content:space-between;padding:11px 12px;background:#111e2b;border-bottom:1px solid #2b435a;font-weight:900}
+#ls3Suite .suite-close{background:#26394b;border:0;border-radius:6px;color:white;padding:5px 10px}
+#ls3Suite .suite-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:7px;background:#0a1119}
+#ls3Suite .suite-tab{border:1px solid #2b435a;background:#172535;color:#c7d9e9;border-radius:6px;padding:8px 2px;font-size:10px;font-weight:800}
+#ls3Suite .suite-tab.active{background:#29d4ff;color:#06121b;border-color:#29d4ff}
+#ls3Suite .suite-content{overflow:auto;overscroll-behavior:contain;padding:10px;display:none;gap:9px;flex-direction:column}
+#ls3Suite .suite-content.active{display:flex}
+#ls3Suite .suite-card{background:#121e2b;border:1px solid #2a4054;border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:7px}
+#ls3Suite h4{font-size:11px;color:#29d4ff;margin:0}
+#ls3Suite label{font-size:11px;color:#c5d4e2;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#ls3Suite input,#ls3Suite select{background:#08111a;color:#fff;border:1px solid #30475d;border-radius:6px;padding:7px;min-width:0}
+#ls3Suite input[type=range]{width:58%}
+#ls3Suite .suite-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#ls3Suite button.suite-action{background:#1a2b3d;color:#eaf6ff;border:1px solid #38536c;border-radius:7px;padding:9px 7px;font-weight:800;font-size:11px}
+#ls3Suite button.suite-action.primary{background:#29d4ff;color:#06121b;border-color:#29d4ff}
+#ls3Suite .suite-note{font-size:10px;color:#91a8bb;line-height:1.4}
+#ls3Suite .suite-stat{font-size:11px;color:#c7d9e9;line-height:1.7;white-space:pre-line}
+@media(max-width:760px){#ls3Suite{top:48px;bottom:8px;width:min(350px,calc(100vw - 16px));right:8px}#ls3SuiteLaunch{top:8px;right:8px;padding:8px 10px}}
+</style>
+<button id="ls3SuiteLaunch" type="button" onclick="ls3SuiteToggle()">✦ FERRAMENTAS AVANÇADAS</button>
+<aside id="ls3Suite" aria-label="Ferramentas avançadas LS Studio">
+ <div class="suite-head"><span>LS WORLD & SCENE STUDIO 3.0</span><button class="suite-close" onclick="ls3SuiteToggle(false)">Fechar</button></div>
+ <div class="suite-tabs">
+  <button class="suite-tab active" data-suite-tab="world" onclick="ls3SuiteTab('world',this)">TERRENO</button>
+  <button class="suite-tab" data-suite-tab="roads" onclick="ls3SuiteTab('roads',this)">ESTRADAS</button>
+  <button class="suite-tab" data-suite-tab="objects" onclick="ls3SuiteTab('objects',this)">OBJETOS</button>
+  <button class="suite-tab" data-suite-tab="scene" onclick="ls3SuiteTab('scene',this)">CENA</button>
+ </div>
+ <section class="suite-content active" data-suite-page="world">
+  <div class="suite-card"><h4>ESCULTURA AVANÇADA</h4>
+   <label>Formato do pincel <select id="ls3BrushShape"><option value="circle">Circular suave</option><option value="square">Quadrado</option></select></label>
+   <label>Força <input id="ls3BrushStrength" type="range" min="1" max="100" value="35"><span id="ls3BrushStrengthVal">35%</span></label>
+   <label>Altura para nivelar (m) <input id="ls3FlattenHeight" type="number" value="2" step=".1"></label>
+   <div class="suite-grid"><button class="suite-action" onclick="ls3SetTerrainTool('flatten')">Nivelar na altura</button><button class="suite-action" onclick="ls3SetTerrainTool('noise')">Ruído / irregularidade</button><button class="suite-action" onclick="ls3SetTerrainTool('raise')">Elevar terreno</button><button class="suite-action" onclick="ls3SetTerrainTool('lower')">Abaixar terreno</button></div>
+   <div class="suite-note">Use o botão de edição do Terrain Lab para esculpir. O bloqueio da câmera existente continua funcionando.</div>
+  </div>
+  <div class="suite-card"><h4>PINTURA DE CAMADAS DO TERRENO</h4>
+   <label>Camada <select id="ls3TerrainLayer"><option value="grass">Grama</option><option value="soil">Terra</option><option value="sand">Areia</option><option value="rock">Rocha</option><option value="snow">Neve</option><option value="asphalt">Asfalto</option></select></label>
+   <label>Intensidade <input id="ls3PaintStrength" type="range" min="5" max="100" value="65"></label>
+   <button class="suite-action primary" onclick="ls3SetTerrainTool('paint')">Ativar pincel de pintura</button>
+   <div class="suite-note">Pinta as cores dos vértices da malha, sem substituir a geometria, as texturas do Inspector ou o histórico.</div>
+  </div>
+ </section>
+ <section class="suite-content" data-suite-page="roads">
+  <div class="suite-card"><h4>CURVAS BÉZIER E PERFIL DA VIA</h4>
+   <label>Curva <select id="ls3RoadCurveType"><option value="bezier">Bézier cúbica suave</option><option value="centripetal">Catmull-Rom centrípeta</option></select></label>
+   <div class="suite-note">A curva escolhida é usada pelo Road Studio ao gerar, atualizar e pré-visualizar o percurso.</div>
+   <div class="suite-grid"><button class="suite-action" onclick="lsRoadSetMode('add');lsRoadStudioToggle(true)">Adicionar pontos</button><button class="suite-action" onclick="lsRoadSetMode('edit');lsRoadStudioToggle(true)">Editar pontos</button></div>
+  </div>
+  <div class="suite-card"><h4>ELEMENTOS URBANOS AUTOMÁTICOS</h4>
+   <label>Espaçamento <input id="ls3RoadSpacing" type="number" min="4" max="60" value="18"> m</label>
+   <div class="suite-grid"><button class="suite-action" onclick="ls3RoadFurniture('light')">Postes de iluminação</button><button class="suite-action" onclick="ls3RoadFurniture('tree')">Árvores laterais</button><button class="suite-action" onclick="ls3RoadFurniture('bollard')">Balizadores</button><button class="suite-action" onclick="ls3RoadFurniture('sign')">Placas simples</button></div>
+   <div class="suite-note">Selecione ou carregue uma estrada no LS Road Studio antes de distribuir os elementos.</div>
+  </div>
+ </section>
+ <section class="suite-content" data-suite-page="objects">
+  <div class="suite-card"><h4>PINCEL DE OBJETOS / VEGETAÇÃO</h4>
+   <label>Raio de distribuição <input id="ls3ScatterRadius" type="range" min="2" max="35" value="12"><span id="ls3ScatterRadiusVal">12 m</span></label>
+   <label>Escala aleatória <input id="ls3ScatterScale" type="range" min="20" max="200" value="100"><span id="ls3ScatterScaleVal">100%</span></label>
+   <button class="suite-action primary" id="ls3ScatterToggle" onclick="ls3ScatterToggle()">Ativar pincel com objeto selecionado</button>
+   <div class="suite-note" id="ls3ScatterStatus">Selecione uma árvore, poste ou objeto. Depois toque no terreno para distribuir cópias.</div>
+  </div>
+  <div class="suite-card"><h4>DISTRIBUIÇÃO E ALINHAMENTO</h4>
+   <label>Colunas <input id="ls3GridCols" type="number" min="1" max="30" value="4"></label>
+   <label>Linhas <input id="ls3GridRows" type="number" min="1" max="30" value="3"></label>
+   <label>Espaçamento <input id="ls3GridStep" type="number" min=".2" max="100" step=".2" value="3"> m</label>
+   <div class="suite-grid"><button class="suite-action" onclick="ls3DuplicateGrid()">Duplicar em grade</button><button class="suite-action" onclick="ls3AlignToTerrain()">Alinhar ao terreno</button></div>
+  </div>
+ </section>
+ <section class="suite-content" data-suite-page="scene">
+  <div class="suite-card"><h4>CAMADAS DA CENA</h4>
+   <label>Nova camada <input id="ls3LayerName" maxlength="24" placeholder="Ex.: Iluminação"></label>
+   <button class="suite-action primary" onclick="ls3AssignLayer()">Atribuir seleção à camada</button>
+   <div class="suite-grid"><select id="ls3LayerSelect"><option value="Geral">Geral</option></select><button class="suite-action" onclick="ls3ToggleLayer()">Mostrar / ocultar camada</button></div>
+   <div class="suite-note">Camadas organizam objetos sem alterar grupos, hierarquia ou o Outliner existente.</div>
+  </div>
+  <div class="suite-card"><h4>PROTEÇÃO E ORGANIZAÇÃO</h4>
+   <div class="suite-grid"><button class="suite-action" onclick="ls3LockSelection(true)">Bloquear seleção</button><button class="suite-action" onclick="ls3LockSelection(false)">Desbloquear seleção</button><button class="suite-action" onclick="ls3SelectLayer()">Selecionar camada</button><button class="suite-action" onclick="ls3ClearScatter()">Sair do pincel</button></div>
+  </div>
+  <div class="suite-card"><h4>DIAGNÓSTICO DE DESEMPENHO</h4><button class="suite-action primary" onclick="ls3RefreshDiagnostics()">Atualizar estatísticas</button><div class="suite-stat" id="ls3SuiteStats">Aguardando leitura da cena…</div></div>
+ </section>
+</aside>
+<script id="ls3-suite-runtime">
+let ls3ScatterActive=false,ls3LayerVisibility={Geral:true},ls3SceneLayers=['Geral'];
+function ls3SuiteToggle(force){const p=document.getElementById('ls3Suite');if(!p)return;p.classList.toggle('open',typeof force==='boolean'?force:!p.classList.contains('open'));}
+function ls3SuiteTab(name,btn){document.querySelectorAll('#ls3Suite .suite-tab').forEach(x=>x.classList.toggle('active',x.dataset.suiteTab===name));document.querySelectorAll('#ls3Suite .suite-content').forEach(x=>x.classList.toggle('active',x.dataset.suitePage===name));}
+function ls3SetTerrainTool(tool){if(typeof lsTerrainTool==='function')lsTerrainTool(tool);else if(typeof lsTerrainToolName!=='undefined')lsTerrainToolName=tool;const p=document.getElementById('lsTerrainPanel');if(p&&!p.classList.contains('open')&&typeof lsTerrainToggle==='function')lsTerrainToggle(true);if(typeof lsTerrainSculptToggle==='function'&&!lsTerrainSculptEnabled)lsTerrainSculptToggle(true);if(typeof lsTerrainStatus==='function')lsTerrainStatus('Ferramenta avançada: '+tool+'. Toque e arraste no terreno.');}
+document.addEventListener('DOMContentLoaded',()=>{const bind=(id,fn)=>{const e=document.getElementById(id);if(e)e.addEventListener('input',fn)};bind('ls3BrushStrength',e=>{});const s=document.getElementById('ls3BrushStrength');if(s)s.addEventListener('input',()=>document.getElementById('ls3BrushStrengthVal').textContent=s.value+'%');const r=document.getElementById('ls3ScatterRadius');if(r)r.addEventListener('input',()=>document.getElementById('ls3ScatterRadiusVal').textContent=r.value+' m');const sc=document.getElementById('ls3ScatterScale');if(sc)sc.addEventListener('input',()=>document.getElementById('ls3ScatterScaleVal').textContent=sc.value+'%');});
+/* Escultura: mantém a lógica original e amplia formato, força, nivelamento e pintura por camada. */
+lsTerrainBrushDown=function(e){
+ if(!lsTerrainMesh||!document.getElementById('lsTerrainPanel')?.classList.contains('open'))return;
+ const rect=renderer.domElement.getBoundingClientRect(),mouse=new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),ray=new THREE.Raycaster();ray.setFromCamera(mouse,activeCamera||camera);const hit=ray.intersectObject(lsTerrainMesh);if(!hit.length)return;
+ e.preventDefault();const p=hit[0].point,geo=lsTerrainMesh.geometry,pos=geo.attributes.position,r=+document.getElementById('ltBrush').value,worldRadius=lsTerrainState.size*r/100,shape=document.getElementById('ls3BrushShape')?.value||'circle',strength=(+(document.getElementById('ls3BrushStrength')?.value||35))/35;
+ const colorAttr=geo.attributes.color,tool=lsTerrainToolName,layer=document.getElementById('ls3TerrainLayer')?.value,paintColors={grass:0x4d8b42,soil:0x795438,sand:0xd6c18a,rock:0x777a7d,snow:0xe7f1f5,asphalt:0x34383d},paintColor=new THREE.Color(paintColors[layer]||0x4d8b42),paintMix=(+(document.getElementById('ls3PaintStrength')?.value||65))/100;
+ let changed=false;
+ for(let i=0;i<pos.count;i++){
+  const dx=pos.getX(i)-p.x,dz=pos.getZ(i)-p.z,d=shape==='square'?Math.max(Math.abs(dx),Math.abs(dz)):Math.hypot(dx,dz);if(d>worldRadius)continue;
+  const w=Math.pow(Math.max(0,1-d/worldRadius),1.5),idx=i;
+  if(tool==='raise')pos.setY(idx,pos.getY(idx)+w*lsTerrainState.height*.018*strength);
+  else if(tool==='lower')pos.setY(idx,pos.getY(idx)-w*lsTerrainState.height*.018*strength);
+  else if(tool==='flatten'){const target=+(document.getElementById('ls3FlattenHeight')?.value||p.y);pos.setY(idx,pos.getY(idx)+(target-pos.getY(idx))*w*.25*strength);}
+  else if(tool==='smooth'){const step=lsTerrainState.size/lsTerrainState.res*1.6;let sum=0,count=0;for(let j=0;j<pos.count;j++)if(Math.abs(pos.getX(j)-pos.getX(i))<step&&Math.abs(pos.getZ(j)-pos.getZ(i))<step){sum+=pos.getY(j);count++;}if(count)pos.setY(idx,pos.getY(idx)+(sum/count-pos.getY(idx))*w*.35*strength);}
+  else if(tool==='noise')pos.setY(idx,pos.getY(idx)+(Math.random()-.5)*lsTerrainState.height*.025*w*strength);
+  else if(tool==='paint'&&colorAttr){const old=new THREE.Color(colorAttr.getX(i),colorAttr.getY(i),colorAttr.getZ(i));old.lerp(paintColor,w*paintMix);colorAttr.setXYZ(i,old.r,old.g,old.b);colorAttr.needsUpdate=true;}
+  changed=true;
+ }
+ if(changed){pos.needsUpdate=true;if(tool!=='paint'&&colorAttr)colorAttr.needsUpdate=true;geo.computeVertexNormals();geo.computeBoundingSphere();if(typeof commit==='function')commit();}
+};
+/* Road Studio: curvas Bézier cúbicas por trechos, preservando os pontos editáveis existentes. */
+class LS3BezierCurve extends THREE.Curve{
+ constructor(points){super();this.points=points;}
+ getPoint(t,target=new THREE.Vector3()){
+  const p=this.points,n=p.length-1;if(n<1)return target.copy(p[0]||new THREE.Vector3());
+  const v=Math.min(n-1,Math.floor(t*n)),u=t*n-v,a=p[Math.max(0,v-1)],b=p[v],c=p[v+1],d=p[Math.min(n,v+2)];
+  const c1=b.clone().add(c.clone().sub(a).multiplyScalar(1/6)),c2=c.clone().sub(d.clone().sub(b).multiplyScalar(1/6));
+  const k=1-u;return target.set(0,0,0).addScaledVector(b,k*k*k).addScaledVector(c1,3*k*k*u).addScaledVector(c2,3*k*u*u).addScaledVector(c,u*u*u);
+ }
+}
+const ls3RoadCurveOriginal=lsRoadCurve;
+lsRoadCurve=function(points){return document.getElementById('ls3RoadCurveType')?.value==='centripetal'?ls3RoadCurveOriginal(points):new LS3BezierCurve(points);};
+/* Distribuição de elementos urbanos ao longo da estrada atualmente carregada. */
+function ls3RoadFurniture(type){
+ if(typeof lsRoadRecords==='undefined'||!lsRoadRecords.size)return typeof lsRoadSay==='function'?lsRoadSay('Crie ou carregue uma estrada primeiro.'):toast('Crie ou carregue uma estrada primeiro.');
+ const id=typeof lsRoadEditing!=='undefined'&&lsRoadEditing?lsRoadEditing:[...lsRoadRecords.keys()].at(-1),rec=lsRoadRecords.get(id);if(!rec||rec.points.length<2)return toast('Estrada sem pontos suficientes.');
+ const curve=lsRoadCurve(rec.points),spacing=Math.max(4,Math.min(60,+document.getElementById('ls3RoadSpacing').value||18)),len=curve.getLength(),count=Math.max(2,Math.floor(len/spacing)),side=new THREE.Vector3();
+ for(let i=0;i<=count;i++){const t=i/count,p=curve.getPointAt(t),tan=curve.getTangentAt(t).setY(0).normalize();side.set(-tan.z,0,tan.x);
+  for(const sign of [-1,1]){
+   const q=p.clone().addScaledVector(side,sign*((rec.data.width||7)/2+(type==='tree'?4:2.2))),ground=typeof lsRoadGround==='function'?lsRoadGround(q.x,q.z):q.y;
+   let mesh;
+   if(type==='light'){mesh=new THREE.Mesh(new THREE.CylinderGeometry(.055,.09,5,7),new THREE.MeshStandardMaterial({color:0x555d65,roughness:.7}));mesh.position.set(q.x,ground+2.5,q.z);mesh.name='Poste de iluminação';}
+   else if(type==='tree'){mesh=new THREE.Mesh(new THREE.ConeGeometry(1.05,3.8,7),new THREE.MeshStandardMaterial({color:0x347343,roughness:1}));mesh.position.set(q.x,ground+2,q.z);mesh.name='Árvore de rua';}
+   else if(type==='bollard'){mesh=new THREE.Mesh(new THREE.CylinderGeometry(.13,.16,.8,8),new THREE.MeshStandardMaterial({color:0xe9c94b,roughness:.8}));mesh.position.set(q.x,ground+.4,q.z);mesh.name='Balizador';}
+   else{mesh=new THREE.Mesh(new THREE.BoxGeometry(.12,2,.9),new THREE.MeshStandardMaterial({color:0x2779c7,roughness:.7}));mesh.position.set(q.x,ground+2,q.z);mesh.name='Placa de trânsito';}
+   mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData.lsRoadFurniture=true;scene.add(mesh);sceneMeshes.push(mesh);
+  }
+ }
+ updateOutliner();commit();toast('Elementos urbanos distribuídos ao longo da estrada.');
+}
+/* Pincel de objetos: toque no terreno para instanciar cópias do objeto selecionado. */
+function ls3ScatterToggle(){ls3ScatterActive=!ls3ScatterActive;const b=document.getElementById('ls3ScatterToggle');b.textContent=ls3ScatterActive?'Desativar pincel de objetos':'Ativar pincel com objeto selecionado';document.getElementById('ls3ScatterStatus').textContent=ls3ScatterActive?'Pincel ativo: toque no terreno para posicionar cópias.':'Pincel desativado.';if(ls3ScatterActive&&!selectedMesh){ls3ScatterActive=false;b.textContent='Ativar pincel com objeto selecionado';toast('Selecione um objeto antes de ativar.');}}
+function ls3ScatterPointer(e){
+ if(!ls3ScatterActive||!lsTerrainMesh||e.target!==renderer.domElement)return;
+ const rect=renderer.domElement.getBoundingClientRect(),v=new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),ray=new THREE.Raycaster();ray.setFromCamera(v,activeCamera||camera);const hit=ray.intersectObject(lsTerrainMesh);if(!hit.length)return;
+ e.preventDefault();e.stopImmediatePropagation();const center=hit[0].point,r=+(document.getElementById('ls3ScatterRadius').value||12),scale=(+(document.getElementById('ls3ScatterScale').value||100))/100,spacing=Math.max(.8,r*.22),count=Math.min(70,Math.max(1,Math.floor(Math.PI*r*r/(spacing*spacing))));
+ for(let i=0;i<count;i++){const a=Math.random()*Math.PI*2,d=Math.sqrt(Math.random())*r,x=center.x+Math.cos(a)*d,z=center.z+Math.sin(a)*d,y=lsTerrainHeightAt(x,z),clone=selectedMesh.clone();clone.material=Array.isArray(selectedMesh.material)?selectedMesh.material.map(m=>m.clone()):selectedMesh.material.clone();clone.name=(selectedMesh.name||'Objeto')+'_distribuido';clone.position.set(x,y, z);clone.rotation.y=Math.random()*Math.PI*2;const s=scale*(.7+Math.random()*.6);clone.scale.copy(selectedMesh.scale).multiplyScalar(s);clone.userData=Object.assign({},selectedMesh.userData,{scatterCopy:true});scene.add(clone);sceneMeshes.push(clone);}
+ updateOutliner();commit();toast(count+' cópias distribuídas.');
+}
+function ls3ClearScatter(){ls3ScatterActive=false;const b=document.getElementById('ls3ScatterToggle');if(b)b.textContent='Ativar pincel com objeto selecionado';}
+function ls3DuplicateGrid(){
+ if(!selectedMeshes?.length)return toast('Selecione pelo menos um objeto.');const cols=Math.max(1,Math.min(30,+document.getElementById('ls3GridCols').value||1)),rows=Math.max(1,Math.min(30,+document.getElementById('ls3GridRows').value||1)),step=Math.max(.2,+document.getElementById('ls3GridStep').value||3),base=selectedMeshes.slice(),clones=[];
+ for(let z=0;z<rows;z++)for(let x=0;x<cols;x++){if(!x&&!z)continue;for(const m of base){const c=m.clone();c.material=Array.isArray(m.material)?m.material.map(q=>q.clone()):m.material.clone();c.name=(m.name||'Objeto')+'_grade';c.position.copy(m.position).add(new THREE.Vector3(x*step,0,z*step));c.userData=Object.assign({},m.userData);delete c.userData.groupId;scene.add(c);sceneMeshes.push(c);clones.push(c);}}
+ updateOutliner();if(clones.length&&typeof setSelection==='function')setSelection(clones);commit();toast(clones.length+' cópias criadas em grade.');
+}
+function ls3AlignToTerrain(){if(!selectedMeshes?.length||!lsTerrainMesh)return toast('Selecione objetos e gere um terreno.');selectedMeshes.forEach(m=>{const b=new THREE.Box3().setFromObject(m),ground=lsTerrainHeightAt(m.position.x,m.position.z);m.position.y+=ground-b.min.y;});refreshSelection();commit();toast('Objetos alinhados à superfície do terreno.');}
+/* Camadas e bloqueio: o projeto já tinha bloqueio individual; aqui ganha gestão por camada. */
+function ls3AssignLayer(){const name=(document.getElementById('ls3LayerName').value||'').trim()||'Geral';if(!selectedMeshes?.length)return toast('Selecione objetos para atribuir à camada.');if(!ls3SceneLayers.includes(name))ls3SceneLayers.push(name);selectedMeshes.forEach(m=>m.userData.lsLayer=name);ls3LayerVisibility[name]=true;ls3RefreshLayerSelect();commit();toast('Objetos atribuídos à camada '+name+'.');}
+function ls3RefreshLayerSelect(){const s=document.getElementById('ls3LayerSelect');if(!s)return;const keep=s.value;s.innerHTML='';ls3SceneLayers.forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n+(ls3LayerVisibility[n]===false?' (oculta)':'');s.append(o)});if(ls3SceneLayers.includes(keep))s.value=keep;}
+function ls3ToggleLayer(){const n=document.getElementById('ls3LayerSelect').value;ls3LayerVisibility[n]=ls3LayerVisibility[n]===false;sceneMeshes.forEach(m=>{if((m.userData.lsLayer||'Geral')===n)m.visible=ls3LayerVisibility[n]});ls3RefreshLayerSelect();updateOutliner();commit();}
+function ls3SelectLayer(){const n=document.getElementById('ls3LayerSelect').value;setSelection(sceneMeshes.filter(m=>(m.userData.lsLayer||'Geral')===n&&m.visible&&!m.userData.locked));}
+function ls3LockSelection(lock){if(!selectedMeshes?.length)return toast('Selecione os objetos primeiro.');selectedMeshes.forEach(m=>m.userData.locked=!!lock);if(lock){transformControls.detach();selectedMeshes=[];selectedMesh=null;refreshSelection();}commit();toast(lock?'Objetos bloqueados.':'Objetos desbloqueados.');}
+function ls3RefreshDiagnostics(){const info=renderer?.info,mem=info?.memory||{},r=info?.render||{},fps=document.getElementById('v13FPS')?.textContent||'—';const text='Objetos na cena: '+sceneMeshes.length+'\nGeometrias GPU: '+(mem.geometries??'—')+'\nTexturas GPU: '+(mem.textures??'—')+'\nTriângulos no último frame: '+(r.triangles??'—')+'\nDraw calls: '+(r.calls??'—')+'\nFPS exibido: '+fps+'\nRAM estimada do aparelho: '+(navigator.deviceMemory||'não informado')+' GB';document.getElementById('ls3SuiteStats').textContent=text;}
+window.addEventListener('load',()=>{if(renderer?.domElement){renderer.domElement.addEventListener('pointerdown',ls3ScatterPointer,true);}ls3RefreshLayerSelect();setTimeout(ls3RefreshDiagnostics,900);});
+</script>
+
 </body>
 </html>
