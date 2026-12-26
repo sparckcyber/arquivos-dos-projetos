@@ -3676,8 +3676,8 @@ function ls3dEnsureLobby(){
   lobby.subscribe(async status=>{
     if(status==='SUBSCRIBED'){
       ls3dLobbySubscribed=true;
-      await lobby.track({id:ls3dUserId,name:ls3dUserName||'Visitante',roomCode:'',status:'browsing',seen_at:new Date().toISOString()});
-      ls3dDirectoryStatus('Diretório conectado · mostrando salas com participantes online.');
+      await lobby.track({id:ls3dUserId,name:ls3dUserName||'Visitante',roomCode:ls3dRoomCode||'',status:ls3dRoomCode?'in_room':'browsing',seen_at:new Date().toISOString()});
+      ls3dDirectoryStatus('Diretório conectado · carregando salas e participantes.');await ls3dRefreshRoomDirectory();
     }else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED'){
       ls3dLobbySubscribed=false;
       ls3dDirectoryStatus('Não foi possível conectar ao diretório. Verifique a disponibilidade do serviço de nuvem.');
@@ -3688,53 +3688,30 @@ async function ls3dPublishRoomPresence(code){
   if(!ls3dLobbyChannel||!ls3dLobbySubscribed)return;
   try{await ls3dLobbyChannel.track({id:ls3dUserId,name:ls3dUserName||'Participante',roomCode:code||'',status:code?'in_room':'browsing',seen_at:new Date().toISOString()});}catch(e){console.warn('Diretório de salas:',e);}
 }
-function ls3dRenderRoomDirectory(){
-  const root=document.getElementById('ls3dRoomDirectory');if(!root)return;
+async function ls3dRenderRoomDirectory(){
+  const root=document.getElementById('ls3dRoomDirectory');if(!root||!ls3dEnsureClient())return;
   const groups=new Map();
-  (ls3dLobbyState||[]).forEach(p=>{
-    const code=String(p.roomCode||'').toUpperCase();if(!/^[A-Z0-9]{10}$/.test(code)||p.status!=='in_room')return;
-    if(!groups.has(code))groups.set(code,[]);
-    groups.get(code).push(p);
-  });
+  (ls3dLobbyState||[]).forEach(p=>{const code=String(p.roomCode||'').toUpperCase();if(!/^[A-Z0-9]{10}$/.test(code)||p.status!=='in_room')return;if(!groups.has(code))groups.set(code,[]);groups.get(code).push(p);});
   root.replaceChildren();
-  if(!groups.size){const empty=document.createElement('div');empty.className='ls3d-room-empty';empty.textContent='Nenhuma sala ativa no momento. Crie uma sala para ela aparecer aqui.';root.appendChild(empty);return;}
-  [...groups.entries()].sort((a,b)=>a[0].localeCompare(b[0])).forEach(([code,people])=>{
-    const card=document.createElement('div');card.className='ls3d-room-card';
-    const info=document.createElement('div');const title=document.createElement('strong');title.textContent='Sala '+code;
-    const detail=document.createElement('small');detail.textContent=people.length+' participante(s) · '+people.map(p=>p.name||'Participante').join(', ');
-    info.append(title,detail);
-    const join=document.createElement('button');join.type='button';join.textContent=ls3dRoomCode===code?'Na sala':'Entrar';join.disabled=ls3dRoomCode===code;
-    join.addEventListener('click',()=>{const input=document.getElementById('collabRoomCode');if(input)input.value=code;collabJoinRoom();});
-    card.append(info,join);root.appendChild(card);
-  });
+  try{
+    const {data,error}=await ls3dSupabaseClient.from('ls3d_rooms').select('code,room_name,created_at,updated_at').order('updated_at',{ascending:false}).limit(40);
+    if(error)throw error;const rows=data||[];
+    if(!rows.length){const empty=document.createElement('div');empty.className='ls3d-room-empty';empty.textContent='Nenhuma sala criada ainda. Crie uma sala para ela aparecer aqui.';root.appendChild(empty);return;}
+    rows.forEach(room=>{
+      const code=String(room.code||'').toUpperCase(),people=groups.get(code)||[];
+      const card=document.createElement('div');card.className='ls3d-room-card';
+      const info=document.createElement('div'),title=document.createElement('strong'),detail=document.createElement('small');
+      title.textContent=room.room_name||('Sala '+code);
+      detail.textContent=code+' · '+(people.length?people.length+' online: '+people.map(p=>p.name||'Participante').join(', '):'Sem participantes online');
+      info.append(title,detail);
+      const join=document.createElement('button');join.type='button';join.textContent=ls3dRoomCode===code?'Na sala':'Entrar';join.disabled=ls3dRoomCode===code;
+      join.addEventListener('click',()=>{const input=document.getElementById('collabRoomCode');if(input)input.value=code;collabJoinRoom();});
+      card.append(info,join);root.appendChild(card);
+    });
+    ls3dDirectoryStatus(rows.length+' sala(s) registrada(s) · presença atualizada em tempo real.');
+  }catch(e){console.error('Diretório de salas:',e);ls3dDirectoryStatus('Falha ao carregar as salas: '+(e.message||e));const empty=document.createElement('div');empty.className='ls3d-room-empty';empty.textContent='Não foi possível consultar o diretório. Verifique a conexão.';root.appendChild(empty);}
 }
-function ls3dRefreshRoomDirectory(){if(!ls3dLobbySubscribed){ls3dEnsureLobby();return;}ls3dLobbyState=Object.values(ls3dLobbyChannel.presenceState()).flat();ls3dRenderRoomDirectory();}
-
-/* ===== LS 3D Online: salas colaborativas via Supabase Realtime ===== */
-let ls3dSupabaseClient = null;
-let ls3dRoomChannel = null;
-let ls3dRoomCode = '';
-let ls3dUserId = 'u_' + Math.random().toString(36).slice(2,10);
-let ls3dUserName = '';
-let ls3dRemoteApplying = false;
-let ls3dCollabTimer = null;
-let ls3dLastRemote = '';
-let ls3dLocalRevision = 0;
-let ls3dRoomIsHost = false;
-const LS3D_CLOUD_URL='https://sbaofmqxicjonmwsfqeg.supabase.co';
-const LS3D_CLOUD_KEY='sb_publishable_U-VbNKympezBMAntZHUqKg__5Y2ZnxF';
-
-function openCollabPanel(){
-  const p = document.getElementById('collabPanel');
-  if (!p) return;
-  p.classList.add('open');
-  const btn = document.getElementById('btnCollab');
-  if (btn) btn.classList.add('on');
-  try {
-    const name = document.getElementById('collabName');
-    if (name) name.value = localStorage.getItem('ls3d_collab_name') || '';
-  } catch(e) {}
-}
+async function ls3dRefreshRoomDirectory(){if(!ls3dLobbySubscribed)ls3dEnsureLobby();else ls3dLobbyState=Object.values(ls3dLobbyChannel.presenceState()).flat();await ls3dRenderRoomDirectory();}
 function closeCollabPanel(){
   const p = document.getElementById('collabPanel');
   if (p) p.classList.remove('open');
@@ -3750,7 +3727,7 @@ function ls3dCollabStatus(t){const e=document.getElementById('collabStatus');if(
 function ls3dCollabLog(t){const e=document.getElementById('collabLog');if(e)e.textContent=t;}
 
 
-function ls3dEnsureClient(){if(ls3dSupabaseClient)return true;try{let c=JSON.parse(localStorage.getItem('ls3d_collab_config')||'{}');if(!c.url||!c.key){c={url:LS3D_CLOUD_URL,key:LS3D_CLOUD_KEY};localStorage.setItem('ls3d_collab_config',JSON.stringify(c));}if(c.url&&c.key&&window.supabase){ls3dSupabaseClient=window.supabase.createClient(c.url,c.key,{realtime:{params:{eventsPerSecond:10}}});return true;}}catch(e){}toast('Não foi possível iniciar a conexão com a nuvem.');openCollabPanel();return false;}
+function ls3dEnsureClient(){if(ls3dSupabaseClient)return true;try{let c=JSON.parse(localStorage.getItem('ls3d_collab_config')||'{}');if(!c.url||!c.key||c.url==='https://sbaofmqxicjonmwsfqeg.supabase.co'){c={url:LS3D_CLOUD_URL,key:LS3D_CLOUD_KEY};localStorage.setItem('ls3d_collab_config',JSON.stringify(c));}if(c.url&&c.key&&window.supabase){ls3dSupabaseClient=window.supabase.createClient(c.url,c.key,{realtime:{params:{eventsPerSecond:10}}});return true;}}catch(e){console.error('Supabase init:',e);}toast('Não foi possível iniciar a conexão com a nuvem.');openCollabPanel();return false;}
 function ls3dMakeRoomCode(){const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';const b=new Uint8Array(10);crypto.getRandomValues(b);return Array.from(b,x=>a[x%a.length]).join('');}
 async function collabCreateRoom(){if(!ls3dEnsureClient())return;ls3dRoomIsHost=true;const code=ls3dMakeRoomCode();document.getElementById('collabRoomCode').value=code;try{const snapshot=serializeProject(curProj.name||'Projeto compartilhado');const {data,error}=await ls3dSupabaseClient.rpc('ls3d_create_room',{p_code:code,p_snapshot:snapshot});if(error)throw error;await ls3dConnectRoom(code); }catch(e){console.error(e);ls3dRoomIsHost=false;toast('Não foi possível criar a sala: '+(e.message||e));}}
 async function collabJoinRoom(){if(!ls3dEnsureClient())return;const code=(document.getElementById('collabRoomCode').value||'').trim().toUpperCase();if(!/^[A-Z0-9]{10}$/.test(code))return toast('Digite o código completo de 10 caracteres.');ls3dRoomIsHost=false;try{const {data,error}=await ls3dSupabaseClient.rpc('ls3d_load_room',{p_code:code});if(error)throw error;if(typeof data==='string'&&data){ls3dRemoteApplying=true;loadProjectString(data,null);setTimeout(()=>{ls3dRemoteApplying=false;},1200);}await ls3dConnectRoom(code);}catch(e){console.error(e);toast('Sala não encontrada ou indisponível: '+(e.message||e));}}
