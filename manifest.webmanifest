@@ -1,0 +1,14 @@
+{
+  "id": "/",
+  "name": "LS Studio 3D",
+  "short_name": "LS Studio",
+  "description": "Editor 3D e criador procedural de terrenos",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "fullscreen"],
+  "orientation": "any",
+  "background_color": "#080d14",
+  "theme_color": "#080d14",
+  "icons": [{"src":"/ls-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
