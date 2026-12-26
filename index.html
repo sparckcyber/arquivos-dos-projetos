@@ -3712,6 +3712,32 @@ async function ls3dRenderRoomDirectory(){
   }catch(e){console.error('Diretório de salas:',e);ls3dDirectoryStatus('Falha ao carregar as salas: '+(e.message||e));const empty=document.createElement('div');empty.className='ls3d-room-empty';empty.textContent='Não foi possível consultar o diretório. Verifique a conexão.';root.appendChild(empty);}
 }
 async function ls3dRefreshRoomDirectory(){if(!ls3dLobbySubscribed)ls3dEnsureLobby();else ls3dLobbyState=Object.values(ls3dLobbyChannel.presenceState()).flat();await ls3dRenderRoomDirectory();}
+
+/* ===== LS 3D Online: salas colaborativas via Supabase Realtime ===== */
+let ls3dSupabaseClient = null;
+let ls3dRoomChannel = null;
+let ls3dRoomCode = '';
+let ls3dUserId = 'u_' + Math.random().toString(36).slice(2,10);
+let ls3dUserName = '';
+let ls3dRemoteApplying = false;
+let ls3dCollabTimer = null;
+let ls3dLastRemote = '';
+let ls3dLocalRevision = 0;
+let ls3dRoomIsHost = false;
+const LS3D_CLOUD_URL='https://peorxtcepjsfdonzssut.supabase.co';
+const LS3D_CLOUD_KEY='sb_publishable_e4SFZhzsfqtHcFP8pTg6sQ_UBvUi6db';
+
+function openCollabPanel(){
+  const p = document.getElementById('collabPanel');
+  if (!p) return;
+  p.classList.add('open');
+  const btn = document.getElementById('btnCollab');
+  if (btn) btn.classList.add('on');
+  try {
+    const name = document.getElementById('collabName');
+    if (name) name.value = localStorage.getItem('ls3d_collab_name') || '';
+  } catch(e) {}
+}
 function closeCollabPanel(){
   const p = document.getElementById('collabPanel');
   if (p) p.classList.remove('open');
