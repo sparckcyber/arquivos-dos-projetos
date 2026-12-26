@@ -496,6 +496,12 @@ body[data-ls-theme="ocean"]{--bg-dark:#06131b;--bg-header:#0b202b;--bg-panel:#10
 @media(max-width:600px){#lsTerrainPanel{width:min(390px,calc(100vw - 10px));left:5px;padding:10px}#ltRoadBuilder{padding:10px}#lsTerrainPanel .lt-grid button{min-height:43px}}
 
 </style>
+
+<style id="ls3-suite-toolbar-fix">
+#ls3SuiteLaunch{position:relative!important;top:auto!important;right:auto!important;z-index:auto!important;box-shadow:none!important;margin:0!important}
+@media(max-width:760px){#ls3SuiteLaunch{top:auto!important;right:auto!important;padding:inherit!important}}
+</style>
+
 </head>
 <body>
 
@@ -521,6 +527,7 @@ body[data-ls-theme="ocean"]{--bg-dark:#06131b;--bg-header:#0b202b;--bg-panel:#10
       <button class="btn-action-top" id="btnLSFullscreen" onclick="lsRequestFullscreen()" title="Tela cheia"><i class="fa-solid fa-expand"></i><span class="btn-label-hide">Tela cheia</span></button>
       <button class="btn-action-top" id="btnTerrainLab" onclick="lsTerrainToggle()" title="Criar e editar terrenos"><i class="fa-solid fa-mountain-sun"></i> <span class="btn-label-hide">Terreno</span></button>
       <button class="btn-action-top" id="btnRoadStudio" onclick="lsRoadStudioToggle()" title="Abrir LS Road Studio"><i class="fa-solid fa-road"></i> <span class="btn-label-hide">Estradas</span></button>
+      <button class="btn-action-top" id="ls3SuiteLaunch" type="button" onclick="ls3SuiteToggle()" title="Abrir ferramentas avançadas"><i class="fa-solid fa-screwdriver-wrench"></i> <span class="btn-label-hide">Avançadas</span></button>
       <button class="btn-action-top" id="btnCollab" onclick="toggleCollabPanel()" title="Editar este projeto com outras pessoas"><i class="fa-solid fa-users"></i> Colaborar</button>
 
       <button class="btn-action-top" id="btnSpawnDropdown" onclick="toggleDropdown('primitivesDropdown')" title="Criar formas 3D">
@@ -3939,7 +3946,7 @@ window.addEventListener('load',()=>setTimeout(()=>{if(renderer?.domElement){rend
 #ls3Suite .suite-stat{font-size:11px;color:#c7d9e9;line-height:1.7;white-space:pre-line}
 @media(max-width:760px){#ls3Suite{top:48px;bottom:8px;width:min(350px,calc(100vw - 16px));right:8px}#ls3SuiteLaunch{top:8px;right:8px;padding:8px 10px}}
 </style>
-<button id="ls3SuiteLaunch" type="button" onclick="ls3SuiteToggle()">✦ FERRAMENTAS AVANÇADAS</button>
+
 <aside id="ls3Suite" aria-label="Ferramentas avançadas LS Studio">
  <div class="suite-head"><span>LS WORLD & SCENE STUDIO 3.0</span><button class="suite-close" onclick="ls3SuiteToggle(false)">Fechar</button></div>
  <div class="suite-tabs">
