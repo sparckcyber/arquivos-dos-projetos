@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#071321"/><stop offset=".55" stop-color="#102d43"/><stop offset="1" stop-color="#06101d"/></linearGradient>
+ <linearGradient id="cyan" x2="1" y2="1"><stop stop-color="#28e0ff"/><stop offset="1" stop-color="#0875dc"/></linearGradient>
+ <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#39c78b"/><stop offset="1" stop-color="#07504c"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<g opacity=".15" stroke="#39d9ff" fill="none"><path d="M0 80H1200M0 160H1200M0 240H1200M0 320H1200M0 400H1200M0 480H1200M0 560H1200"/><path d="M80 0V630M160 0V630M240 0V630M320 0V630M400 0V630M480 0V630M560 0V630M640 0V630M720 0V630M800 0V630M880 0V630M960 0V630M1040 0V630M1120 0V630"/></g>
+<circle cx="1010" cy="105" r="62" fill="#1aa9e7" opacity=".14"/>
+<path d="M560 420L745 175 840 292 945 135 1200 410V630H470Z" fill="#163d57"/>
+<path d="M710 220L745 175 785 225 753 214 738 236Z M910 180L945 135 990 194 956 177 940 203Z" fill="#c9f3ff"/>
+<path d="M490 470Q660 360 790 435T1200 385V630H430Z" fill="url(#hill)"/>
+<path d="M430 520Q630 420 760 510T1200 470" fill="none" stroke="#29d4ff" stroke-width="7" opacity=".7"/>
+<path d="M560 630Q720 505 860 545T1200 510" fill="none" stroke="#1b2935" stroke-width="72"/>
+<path d="M560 630Q720 505 860 545T1200 510" fill="none" stroke="#d7e8e8" stroke-width="3" stroke-dasharray="18 17"/>
+<g fill="#0c493e" stroke="#1ce0b3" stroke-width="2"><path d="M820 440l22-58 22 58zM832 420l10-52 10 52zM1035 420l26-70 26 70zM1050 390l11-62 11 62zM1140 445l22-60 22 60z"/></g>
+<g transform="translate(845 470)"><rect x="0" y="0" width="94" height="42" rx="8" fill="#eaf7ff"/><path d="M12 0l17-22h40L84 0" fill="#f04a3d"/><circle cx="21" cy="43" r="10" fill="#071321"/><circle cx="73" cy="43" r="10" fill="#071321"/></g>
+<g transform="translate(58 58)"><path d="M0 42L42 0H88L130 42 88 84H42Z" fill="none" stroke="url(#cyan)" stroke-width="8"/><path d="M42 42L65 19 88 42 65 65Z" fill="#28dfff" opacity=".8"/></g>
+<text x="220" y="100" fill="#f2fbff" font-family="Arial,sans-serif" font-size="54" font-weight="800" letter-spacing="1">LS STUDIO</text>
+<text x="220" y="158" fill="#28dfff" font-family="Arial,sans-serif" font-size="56" font-weight="900">3D MAKER</text>
+<text x="62" y="260" fill="#f6fbff" font-family="Arial,sans-serif" font-size="42" font-weight="700">Crie mundos 3D</text>
+<text x="62" y="310" fill="#f6fbff" font-family="Arial,sans-serif" font-size="42" font-weight="700">direto no navegador.</text>
+<g font-family="Arial,sans-serif" font-size="22" fill="#c6e6f4"><text x="70" y="382">✓ Terrenos e estradas</text><text x="70" y="423">✓ Modelos e componentes 3D</text><text x="70" y="464">✓ Materiais, texturas e edição</text><text x="70" y="505">✓ Ferramentas profissionais</text></g>
+<rect x="58" y="550" width="1084" height="54" rx="15" fill="#071b2b" stroke="#20cfff" stroke-width="2" filter="url(#glow)"/>
+<text x="600" y="585" text-anchor="middle" fill="#eafaff" font-family="Arial,sans-serif" font-size="23" font-weight="700">ls-studio-3d-workbench.vercel.app</text>
+</svg>
